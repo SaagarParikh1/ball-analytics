@@ -9,7 +9,7 @@ class HomePage extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
       decoration: const BoxDecoration(
-        color: Colors.white,
+        color: Colors.green,
         border: Border(
           bottom: BorderSide(color: Colors.black, width: 2),
         ),
