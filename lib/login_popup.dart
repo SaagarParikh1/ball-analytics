@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 // A global in-memory list to simulate saving users.
 List<Map<String, String>> users = [];
@@ -103,7 +104,7 @@ void showRegisterDialog(BuildContext context) {
   TextEditingController passwordController = TextEditingController();
   TextEditingController confirmPasswordController = TextEditingController();
 
-  showDialog(
+ showDialog(
     context: context,
     barrierDismissible: false,
     builder: (BuildContext context) {
@@ -147,14 +148,14 @@ void showRegisterDialog(BuildContext context) {
         ),
         actions: [
           TextButton(
-            onPressed: () {
-              registerUser(
+            onPressed: () async {
+              await registerUser(
                 context,
-                emailController.text,
-                organizationController.text,
-                nameController.text,
-                passwordController.text,
-                confirmPasswordController.text,
+                emailController.text.trim(),
+                organizationController.text.trim(),
+                nameController.text.trim(),
+                passwordController.text.trim(),
+                confirmPasswordController.text.trim(),
               );
             },
             style: TextButton.styleFrom(
@@ -233,20 +234,61 @@ void showRecoveryDialog(BuildContext context) {
   );
 }
 
+void showVerificationDialog(BuildContext context, String email) {
+  showDialog(
+    context: context,
+    barrierDismissible: false, // Prevent dismissing the dialog without user action
+    builder: (BuildContext context) {
+      return AlertDialog(
+        title: const Text(
+          'Verify Your Email',
+          style: TextStyle(
+            color: Color(0xFF15415F),
+            fontSize: 24,
+            decoration: TextDecoration.underline,
+          ),
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text(
+              "A verification email has been sent to your email address. Please check your inbox and click on the confirmation link to activate your account.",
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 20),
+            Text(
+              "Email: $email",
+              style: const TextStyle(fontWeight: FontWeight.bold),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context), // Close popup
+            child: const Text('Close'),
+          ),
+        ],
+      );
+    },
+  );
+}
+
+
+
+
 /// Attempts to register a user.
-void registerUser(
+Future<void> registerUser(
   BuildContext context,
   String email,
   String organization,
   String name,
   String password,
   String confirmPassword,
-) {
-  if (email.isEmpty ||
-      organization.isEmpty ||
-      name.isEmpty ||
-      password.isEmpty ||
-      confirmPassword.isEmpty) {
+) async {
+  final supabase = Supabase.instance.client;
+
+  // Validate inputs
+  if (email.isEmpty || organization.isEmpty || name.isEmpty || password.isEmpty || confirmPassword.isEmpty) {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text("All fields are required!")),
     );
@@ -260,55 +302,87 @@ void registerUser(
     return;
   }
 
-  bool userExists = users.any((user) => user['email'] == email);
-  if (userExists) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text("This email is already registered.")),
-    );
-    return;
-  }
+  try {
+    // 1️⃣ Sign up user in Supabase Authentication
+    final response = await supabase.auth.signUp(email: email, password: password);
+    final user = response.user;
 
-  users.add({
-    'email': email,
-    'organization': organization,
-    'name': name,
-    'password': password,
-  });
+    if (user == null) {
+      throw Exception("User creation failed.");
+    }
 
+    // 2️⃣ Check if the user needs to confirm their email
+   /* if (user.emailConfirmedAt == null || DateTime.parse(user.emailConfirmedAt!).isAfter(DateTime.now()) == false) {
   ScaffoldMessenger.of(context).showSnackBar(
-    const SnackBar(content: Text("Registration successful! You can now log in.")),
+    const SnackBar(content: Text("Check your email to confirm your account before logging in.")),
   );
-  Navigator.pop(context); // Close the register dialog
-  showLoginDialog(context);
+  return; // Stop login until email is confirmed
+  }*/
+
+    // 3️⃣ Store user details in 'profiles' table
+    await supabase.from('profiles').insert({
+      'id': user.id,
+      'email': email,
+      'organization': organization,
+      'name': name,
+      'created_at': DateTime.now().toIso8601String(),
+    });
+
+    // 3️⃣ Show verification popup
+    showVerificationDialog(context, email);
+
+    // 4️⃣ Log in user after successful registration
+    //await loginUser(context, email, password);
+
+  } catch (e) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("Error: ${e.toString()}")),
+    );
+  }
 }
+
+
 
 /// Attempts to log in a user.
-void loginUser(BuildContext context, String email, String password) {
-  if (email.isEmpty || password.isEmpty) {
+Future<void> loginUser(BuildContext context, String email, String password) async {
+  final supabase = Supabase.instance.client;
+
+  try {
+    // Sign in user
+    final response = await supabase.auth.signInWithPassword(email: email, password: password);
+
+    final user = response.user;
+    if (user == null) {
+      throw Exception("Login failed. Invalid credentials.");
+    }
+
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text("Both email and password are required!")),
+      SnackBar(content: Text("Welcome back, ${email}!")),
     );
-    return;
-  }
 
-  Map<String, String>? user;
-try {
-  user = users.firstWhere(
-    (user) => user['email'] == email && user['password'] == password,
-  );
-} catch (e) {
-  user = null;
-}
-
-
-  if (user != null) {
+    Navigator.pop(context); // Close the login/register dialog
+  } catch (e) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text("Welcome back, ${user['name']}!")),
-    );
-    Navigator.pop(context); // Close the login dialog
-  } else {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text("Invalid email or password.")),
+      SnackBar(content: Text("Error: ${e.toString()}")),
     );
   }
 }
+
+/*Future<void> resendVerificationEmail(String email) async {
+  final supabase = Supabase.instance.client;
+
+  try {
+    await supabase.auth.resend(
+      type: AuthResendType.signup, // ✅ Specify resend type
+      email: email, // ✅ Pass email as a named argument
+    );
+
+    ScaffoldMessenger.of(navigatorKey.currentContext!).showSnackBar(
+      const SnackBar(content: Text("Verification email resent! Check your inbox.")),
+    );
+  } catch (e) {
+    ScaffoldMessenger.of(navigatorKey.currentContext!).showSnackBar(
+      SnackBar(content: Text("Error: ${e  .toString()}")),
+    );
+  }
+}*/
