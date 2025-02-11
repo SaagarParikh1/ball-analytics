@@ -53,7 +53,14 @@ class _BallAnalyticsAppState extends State<BallAnalyticsApp> {
       title: 'Ball Analytics',
       debugShowCheckedModeBanner: false,
       navigatorKey: navigatorKey, // ✅ Use navigatorKey globally
-      home: HomePage(),
+      //home: HomePage(),
+      initialRoute: '/',
+      routes: {
+        '/': (context) => HomePage(),
+        '/about': (context) => AboutPage(),
+        '/contact': (context) => ContactPage(),
+        '/download': (context) => DownloadPage(),
+      },
     );
   }
 }
