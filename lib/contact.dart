@@ -1,95 +1,9 @@
 import 'package:flutter/material.dart';
 import 'login_popup.dart';
+import 'navbar.dart'; // Import navbar.dart
 
 class ContactPage extends StatelessWidget {
   const ContactPage({Key? key}) : super(key: key);
-
-  // Common header
-  Widget buildHeader(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        border: Border(
-          bottom: BorderSide(color: Colors.black, width: 2),
-        ),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          // Logo
-          Row(
-            children: [
-              Image.asset(
-                'logo.jpg',
-                height: 100,
-                width: 250,
-                fit: BoxFit.cover,
-              ),
-              const SizedBox(width: 30),
-            ],
-          ),
-          // Navigation and Login
-          Row(
-            children: [
-              TextButton(
-                onPressed: () {
-                  Navigator.pushReplacementNamed(context, '/');
-                },
-                child: const Text(
-                  'Home',
-                  style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Colors.grey),
-                ),
-              ),
-              const SizedBox(width: 70),
-              TextButton(
-                onPressed: () {
-                  Navigator.pushReplacementNamed(context, '/download');
-                },
-                child: const Text(
-                  'Download',
-                  style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Colors.grey),
-                ),
-              ),
-              const SizedBox(width: 70),
-              TextButton(
-                onPressed: () {
-                  Navigator.pushReplacementNamed(context, '/about');
-                },
-                child: const Text(
-                  'About',
-                  style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Colors.grey),
-                ),
-              ),
-              const SizedBox(width: 70),
-              TextButton(
-                onPressed: () {
-                  Navigator.pushReplacementNamed(context, '/contact');
-                },
-                child: const Text(
-                  'Contact Us',
-                  style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Colors.grey),
-                ),
-              ),
-              const SizedBox(width: 50),
-              ElevatedButton(
-                onPressed: () {
-                  showLoginDialog(context);
-                },
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(horizontal: 70, vertical: 15),
-                ),
-                child: const Text(
-                  'Login',
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
 
   // Build the content for the contact page
   @override
@@ -98,7 +12,9 @@ class ContactPage extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            buildHeader(context),
+            // Use the custom navbar here
+            Navbar(onLoginPressed: () => showLoginDialog(context)),  // Reusable Navbar
+
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 180, vertical: 40),
               child: Column(

@@ -1,116 +1,29 @@
 import 'package:flutter/material.dart';
-import 'login_popup.dart';
+import 'navbar.dart'; // Import the Navbar widget
+
+void showLoginDialog(BuildContext context) {
+  showDialog(
+    context: context,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        title: const Text('Login'),
+        content: const Text('Please enter your login credentials.'),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
+            child: const Text('Close'),
+          ),
+        ],
+      );
+    },
+  );
+}
 
 class HomePage extends StatelessWidget {
   const HomePage({Key? key}) : super(key: key);
 
-  // A helper method to create the common header (navigation bar)
-  Widget buildHeader(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-      decoration: const BoxDecoration(
-        color: Colors.green,
-        border: Border(
-          bottom: BorderSide(color: Colors.black, width: 2),
-        ),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          // Logo container
-          Row(
-            children: [
-              Image.asset(
-                'logo.jpg',
-                height: 100,
-                width: 250,
-                fit: BoxFit.cover,
-              ),
-              const SizedBox(width: 30),
-            ],
-          ),
-          // Navigation tabs and Login button
-          Row(
-            children: [
-              TextButton(
-                onPressed: () {
-                  Navigator.pushReplacementNamed(context, '/');
-                },
-                child: const Text(
-                  'Home',
-                  style: TextStyle(
-                    fontSize: 30,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.grey,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 70),
-              TextButton(
-                onPressed: () {
-                  Navigator.pushReplacementNamed(context, '/download');
-                },
-                child: const Text(
-                  'Download',
-                  style: TextStyle(
-                    fontSize: 30,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.grey,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 70),
-              TextButton(
-                onPressed: () {
-                  Navigator.pushReplacementNamed(context, '/about');
-                },
-                child: const Text(
-                  'About',
-                  style: TextStyle(
-                    fontSize: 30,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.grey,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 70),
-              TextButton(
-                onPressed: () {
-                  Navigator.pushReplacementNamed(context, '/contact');
-                },
-                child: const Text(
-                  'Contact Us',
-                  style: TextStyle(
-                    fontSize: 30,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.grey,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 50),
-              ElevatedButton(
-                onPressed: () {
-                  showLoginDialog(context);
-                },
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(horizontal: 70, vertical: 15),
-                ),
-                child: const Text(
-                  'Login',
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  // A helper method for content sections
   Widget contentSection(String title, String description) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 30),
@@ -141,9 +54,10 @@ class HomePage extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            buildHeader(context),
+            // Pass the showLoginDialog function to Navbar
+            Navbar(onLoginPressed: () => showLoginDialog(context)),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 180, vertical: 40),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
