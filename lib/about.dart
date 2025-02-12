@@ -1,17 +1,20 @@
 import 'package:flutter/material.dart';
+// The login dialog if you want to show it from anywhere
 import 'login_popup.dart';
-import 'navbar.dart';  // Import the navbar.dart file
+// The custom navbar
+import 'navbar.dart';
 
 class AboutPage extends StatelessWidget {
   const AboutPage({Key? key}) : super(key: key);
 
-  // A widget to build a section title and paragraph
+  /// A helper widget to build a titled section with content
   Widget section(String title, String content) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 30),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Section title
           Text(
             title,
             style: const TextStyle(
@@ -21,6 +24,7 @@ class AboutPage extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
+          // Section paragraph
           Text(
             content,
             style: const TextStyle(fontSize: 18),
@@ -33,10 +37,13 @@ class AboutPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // SingleChildScrollView lets us scroll if content is too large
       body: SingleChildScrollView(
         child: Column(
           children: [
-            Navbar(onLoginPressed: () => showLoginDialog(context)),  // Add the Navbar widget here
+            // Our reusable Navbar
+            Navbar(onLoginPressed: () => showLoginDialog(context)),
+            // Main content
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 180, vertical: 40),
               child: Column(
@@ -53,7 +60,7 @@ class AboutPage extends StatelessWidget {
                   const SizedBox(height: 30),
                   section(
                     "Our Story",
-                    "Ball Analytics was born from a desire to bring coaching back to the field—where it belongs. It started in a film room at Purdue University's Kozuch Football Performance Complex, where hours were wasted tediously entering data into spreadsheets. Week after week, graduate assistants and offensive coordinators spent their weekends hunched over keyboards, breaking down film play by play and copying endless formations into practice scripts. The process was slow, clunky, and took valuable time away from what mattered most: building a winning strategy and connecting with players on the field. Watching this frustration unfold, our founder knew there had to be a better way—one that merged efficiency with the realities of a coach’s workflow. A way to strip away the unnecessary clicks and keystrokes so coaches could focus on coaching, not clerical work.",
+                    "Ball Analytics was born from a desire to bring coaching back to the field—where it belongs. It started in a film room at Purdue University's Kozuch Football Performance Complex, where hours were wasted tediously entering data into spreadsheets. Week after week, graduate assistants and offensive coordinators spent their weekends hunched over keyboards, breaking down film play by play and copying endless formations into practice scripts. The process was slow, clunky, and took valuable time away from what mattered most: building a winning strategy and connecting with players on the field. Watching this frustration unfold, our founder knew there had to be a better way—one that merged efficiency with the realities of a coach’s workflow.",
                   ),
                   section(
                     "Our Founder",

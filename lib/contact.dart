@@ -1,25 +1,26 @@
 import 'package:flutter/material.dart';
 import 'login_popup.dart';
-import 'navbar.dart'; // Import navbar.dart
+import 'navbar.dart';
 
 class ContactPage extends StatelessWidget {
   const ContactPage({Key? key}) : super(key: key);
 
-  // Build the content for the contact page
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // Again, use SingleChildScrollView for smaller screens
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // Use the custom navbar here
-            Navbar(onLoginPressed: () => showLoginDialog(context)),  // Reusable Navbar
-
+            // Reusable Navbar
+            Navbar(onLoginPressed: () => showLoginDialog(context)),
+            // Main content area
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 180, vertical: 40),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // Title
                   const Text(
                     "Contact Us",
                     style: TextStyle(
@@ -29,6 +30,7 @@ class ContactPage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 30),
+
                   // Email
                   const Text(
                     "Email",
@@ -44,6 +46,7 @@ class ContactPage extends StatelessWidget {
                     style: TextStyle(fontSize: 18),
                   ),
                   const SizedBox(height: 30),
+
                   // Phone
                   const Text(
                     "Phone",
@@ -59,6 +62,7 @@ class ContactPage extends StatelessWidget {
                     style: TextStyle(fontSize: 18),
                   ),
                   const SizedBox(height: 30),
+
                   // Address
                   const Text(
                     "Address",
@@ -74,6 +78,7 @@ class ContactPage extends StatelessWidget {
                     style: TextStyle(fontSize: 18),
                   ),
                   const SizedBox(height: 30),
+
                   // Social Media
                   const Text(
                     "Social Media",
@@ -90,6 +95,7 @@ class ContactPage extends StatelessWidget {
                   const Text("• Threads:", style: TextStyle(fontSize: 18)),
                   const Text("• LinkedIn:", style: TextStyle(fontSize: 18)),
                   const SizedBox(height: 30),
+
                   // Join the Team
                   const Text(
                     "Join the Team",
@@ -100,9 +106,13 @@ class ContactPage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 10),
-                  const Text("• management@ball-analytics.com", style: TextStyle(fontSize: 18)),
+                  const Text(
+                    "• management@ball-analytics.com",
+                    style: TextStyle(fontSize: 18),
+                  ),
                   const SizedBox(height: 30),
-                  // Feature Suggestion
+
+                  // Feature Suggestions
                   const Text(
                     "Have a Feature We Should Add? Need Something Custom?",
                     style: TextStyle(
@@ -112,7 +122,10 @@ class ContactPage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 10),
-                  const Text("• management@ball-analytics.com", style: TextStyle(fontSize: 18)),
+                  const Text(
+                    "• management@ball-analytics.com",
+                    style: TextStyle(fontSize: 18),
+                  ),
                 ],
               ),
             ),

@@ -1,35 +1,19 @@
 import 'package:flutter/material.dart';
-import 'navbar.dart'; // Import the Navbar widget
-
-void showLoginDialog(BuildContext context) {
-  showDialog(
-    context: context,
-    builder: (BuildContext context) {
-      return AlertDialog(
-        title: const Text('Login'),
-        content: const Text('Please enter your login credentials.'),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
-            child: const Text('Close'),
-          ),
-        ],
-      );
-    },
-  );
-}
+// Import your Navbar widget
+import 'navbar.dart';
+import 'login_popup.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({Key? key}) : super(key: key);
 
+  /// A reusable section widget to display a title and descriptive text
   Widget contentSection(String title, String description) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 30),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Section Title
           Text(
             title,
             style: const TextStyle(
@@ -39,6 +23,7 @@ class HomePage extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
+          // Section Description
           Text(
             description,
             style: const TextStyle(fontSize: 18, color: Colors.black),
@@ -51,16 +36,20 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // By default, background is white. We use a SingleChildScrollView
+      // to allow vertical scrolling if content grows beyond screen size
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // Pass the showLoginDialog function to Navbar
+            // Our custom Navbar with a login button
             Navbar(onLoginPressed: () => showLoginDialog(context)),
+            // Main content padding
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // Main heading
                   const Text(
                     "Ball Analytics' Coaching Assistant",
                     style: TextStyle(
@@ -70,6 +59,8 @@ class HomePage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 30),
+
+                  // Display different sections
                   contentSection(
                     'Coaching Made Simple',
                     'Streamline your coaching workflow and focus on what truly matters—coaching your team on the field. Our all-in-one platform lets you effortlessly collaborate with multiple coaches, build playbooks from scratch, seamlessly analyze game film, and generate practice scripts and game plans with ease.',
@@ -86,8 +77,11 @@ class HomePage extends StatelessWidget {
                     'See It in Action',
                     'Watch our quick tutorial to discover how seamlessly we integrate with your current film tools, how efficiently we help you build your playbook, and how smoothly you can design scripts and call sheets—so you spend less time behind a screen and more time coaching on the field.',
                   ),
+
+                  // Spacing before video placeholder
                   const SizedBox(height: 30),
-                  // Video placeholder
+
+                  // Video link placeholder
                   Center(
                     child: Container(
                       width: 600,
