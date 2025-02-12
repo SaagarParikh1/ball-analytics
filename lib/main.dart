@@ -6,6 +6,11 @@ import 'about.dart';
 import 'contact.dart';
 import 'download.dart';
 import 'myteam.dart';
+import 'playbook.dart';
+import 'film.dart';
+import 'analytics.dart';
+import 'gameplan.dart';
+import 'account.dart';
 
 // A global key that allows navigation without needing a BuildContext
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
@@ -76,6 +81,11 @@ class _BallAnalyticsAppState extends State<BallAnalyticsApp> {
         '/contact': (context) => ContactPage(),
         '/download': (context) => DownloadPage(),
         '/myteam': (context) => MyTeamPage(), // <-- Register named route here
+        '/playbook': (context) => PlaybookPage(),
+        '/film': (context) => FilmPage(),
+        '/analytics': (context) => AnalyticsPage(),
+        '/gameplan': (context) => GameplanPage(),
+        '/account': (context) => AccountPage(),
       },
     );
   }
