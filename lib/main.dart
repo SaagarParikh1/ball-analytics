@@ -52,7 +52,7 @@ class _BallAnalyticsAppState extends State<BallAnalyticsApp> {
     if (session != null && session.user != null) {
       // User is already logged in, navigate directly to HomePage
       navigatorKey.currentState?.pushReplacement(
-        MaterialPageRoute(builder: (_) => HomePage()),
+        MaterialPageRoute(builder: (_) => MyTeamPage()),
       );
     } else {
       // If no session, listen for auth state changes (e.g., after successful email verification)
