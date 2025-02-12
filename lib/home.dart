@@ -1,34 +1,130 @@
 import 'package:flutter/material.dart';
-// Import your Navbar widget
 import 'navbar.dart';
 import 'login_popup.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({Key? key}) : super(key: key);
 
-  /// A reusable section widget to display a title and descriptive text
-  Widget contentSection(String title, String description) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 30),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Section Title
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 24,
-              fontFamily: 'Impact',
-              color: Color(0xFF15415F),
-            ),
-          ),
-          const SizedBox(height: 10),
-          // Section Description
-          Text(
-            description,
-            style: const TextStyle(fontSize: 18, color: Colors.black),
+  /// Reusable Feature Card
+  Widget featureCard(IconData icon, String title, String description) {
+    return AnimatedContainer(
+      duration: Duration(milliseconds: 400),
+      padding: EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(15),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black12,
+            blurRadius: 8,
+            spreadRadius: 2,
+            offset: Offset(2, 4),
           ),
         ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Icon(icon, size: 50, color: Color(0xFF0D3B66)),
+          SizedBox(height: 15),
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
+              color: Color(0xFF0D3B66),
+            ),
+          ),
+          SizedBox(height: 10),
+          Text(
+            description,
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 16, color: Colors.black87, height: 1.5),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Call-to-Action Download Section
+  Widget downloadSection() {
+    return Container(
+      padding: EdgeInsets.symmetric(vertical: 50, horizontal: 30),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [Color(0xFF0D3B66), Color(0xFF15415F)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      child: Column(
+        children: [
+          Text(
+            "Get Started Today",
+            style: TextStyle(
+              fontSize: 32,
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+            ),
+          ),
+          SizedBox(height: 10),
+          Text(
+            "Download Ball Analytics' Coaching Assistant and enhance your team's performance.",
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 18, color: Colors.white70),
+          ),
+          SizedBox(height: 20),
+          MouseRegion(
+            cursor: SystemMouseCursors.click,
+            child: ElevatedButton.icon(
+              onPressed: () {},
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.white,
+                foregroundColor: Color(0xFF0D3B66),
+                padding: EdgeInsets.symmetric(horizontal: 40, vertical: 18),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                textStyle: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                shadowColor: Colors.black26,
+                elevation: 5,
+              ),
+              icon: Icon(Icons.download),
+              label: Text("Download Now"),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Demo Video Section
+  Widget demoVideoSection() {
+    return Container(
+      width: 600,
+      height: 320,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12),
+        image: DecorationImage(
+          image: AssetImage('assets/demo_thumbnail.jpg'),
+          fit: BoxFit.cover,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black26,
+            blurRadius: 8,
+            spreadRadius: 2,
+            offset: Offset(2, 4),
+          ),
+        ],
+      ),
+      child: Center(
+        child: IconButton(
+          icon: Icon(Icons.play_circle_fill, size: 80, color: Colors.white),
+          onPressed: () {
+            // Open Video Player
+          },
+        ),
       ),
     );
   }
@@ -36,69 +132,102 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // By default, background is white. We use a SingleChildScrollView
-      // to allow vertical scrolling if content grows beyond screen size
+      backgroundColor: Colors.white,
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // Our custom Navbar with a login button
+            // Navbar
             Navbar(onLoginPressed: () => showLoginDialog(context)),
-            // Main content padding
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
+
+            // Hero Section
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 24, vertical: 80),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [Color(0xFF0D3B66), Color(0xFF15415F)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                borderRadius: BorderRadius.vertical(bottom: Radius.circular(30)),
+              ),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  // Main heading
-                  const Text(
+                  Text(
                     "Ball Analytics' Coaching Assistant",
+                    textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontSize: 32,
-                      fontFamily: 'Impact',
-                      color: Color(0xFF15415F),
+                      fontSize: 40,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
                     ),
                   ),
-                  const SizedBox(height: 30),
-
-                  // Display different sections
-                  contentSection(
-                    'Coaching Made Simple',
-                    'Streamline your coaching workflow and focus on what truly matters—coaching your team on the field. Our all-in-one platform lets you effortlessly collaborate with multiple coaches, build playbooks from scratch, seamlessly analyze game film, and generate practice scripts and game plans with ease.',
+                  SizedBox(height: 15),
+                  Text(
+                    "The all-in-one tool to simplify coaching, analyze game film, and elevate your team’s performance.",
+                    
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 20, color: Colors.white70),
                   ),
-                  contentSection(
-                    'Less Clicking, More Coaching',
-                    'No more wrestling with complicated data or spending hours on endless spreadsheets. Our intuitive tools let you mark up film quickly, apply insights directly from your custom playbook, and export your annotations to your existing video platforms like Hudl, Thundercloud XOS, and more.',
-                  ),
-                  contentSection(
-                    'A Return to What Matters',
-                    'Tired of software that’s heavy on analytics and light on practical application? We’re cutting out the fluff to bring you what you actually need: a streamlined coaching assistant that aligns with the way you work, not the other way around.',
-                  ),
-                  contentSection(
-                    'See It in Action',
-                    'Watch our quick tutorial to discover how seamlessly we integrate with your current film tools, how efficiently we help you build your playbook, and how smoothly you can design scripts and call sheets—so you spend less time behind a screen and more time coaching on the field.',
-                  ),
-
-                  // Spacing before video placeholder
-                  const SizedBox(height: 30),
-
-                  // Video link placeholder
-                  Center(
-                    child: Container(
-                      width: 600,
-                      height: 200,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFF0F0F0),
-                        border: Border.all(color: const Color(0xFF15415F), width: 2),
+                  SizedBox(height: 35),
+                  MouseRegion(
+                    cursor: SystemMouseCursors.click,
+                    child: ElevatedButton(
+                      onPressed: () {},
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: Color(0xFF0D3B66),
+                        padding: EdgeInsets.symmetric(horizontal: 30, vertical: 18),
+                        textStyle: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                       ),
-                      child: const Center(
-                        child: Text(
-                          "Video Link",
-                          style: TextStyle(fontSize: 20, color: Color(0xFF15415F)),
-                        ),
-                      ),
+                      child: Text("Download Now"),
                     ),
                   ),
                 ],
+              ),
+            ),
+
+            // Features Section
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 24, vertical: 60),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Text(
+                    "Why Choose Us?",
+                    style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Color(0xFF0D3B66)),
+                  ),
+                  SizedBox(height: 30),
+                  GridView.count(
+                    shrinkWrap: true,
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 20,
+                    mainAxisSpacing: 20,
+                    physics: NeverScrollableScrollPhysics(),
+                    children: [
+                      featureCard(Icons.sports, 'Coaching Made Simple', 'Easily collaborate, build playbooks, and analyze game film.'),
+                      featureCard(Icons.timeline, 'Less Clicking, More Coaching', 'Quickly mark up film and export insights seamlessly.'),
+                      featureCard(Icons.filter_list, 'Focus on What Matters', 'Forget bloated software—streamline your workflow.'),
+                      featureCard(Icons.video_library, 'See It in Action', 'Watch how we optimize your coaching process.'),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+
+            // Demo Section
+            demoVideoSection(),
+
+            // Download CTA
+            downloadSection(),
+
+            // Footer
+            Container(
+              padding: EdgeInsets.symmetric(vertical: 20),
+              color: Color(0xFF0D3B66),
+              child: Center(
+                child: Text("© 2025 Ball Analytics. All Rights Reserved.", style: TextStyle(color: Colors.white70)),
               ),
             ),
           ],
