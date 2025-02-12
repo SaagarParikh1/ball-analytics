@@ -1,22 +1,28 @@
 import 'package:flutter/material.dart';
 
 class Navbar extends StatelessWidget {
-  final VoidCallback onLoginPressed; // Add a callback for the login button
+  final VoidCallback onLoginPressed; // Callback for the login button
 
   const Navbar({Key? key, required this.onLoginPressed}) : super(key: key);
 
-  // Helper method to generate navigation buttons
+  // Helper method to generate navigation buttons with hover effects
   Widget buildNavButton(BuildContext context, String route, String title) {
-    return TextButton(
-      onPressed: () {
-        Navigator.pushReplacementNamed(context, route);
-      },
-      child: Text(
-        title,
-        style: const TextStyle(
-          fontSize: 20,
-          fontWeight: FontWeight.bold,
-          color: Colors.grey,
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: TextButton(
+        onPressed: () {
+          Navigator.pushReplacementNamed(context, route);
+        },
+        style: TextButton.styleFrom(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+        ),
+        child: Text(
+          title,
+          style: const TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
+            color: Colors.white,
+          ),
         ),
       ),
     );
@@ -25,13 +31,21 @@ class Navbar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: [Color.fromARGB(255, 24, 114, 204), Color.fromARGB(255, 13, 73, 162)], // Modern gradient
+      padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [Color(0xFF0D3B66), Color(0xFF15415F)], // Modern gradient
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.1),
+            blurRadius: 10,
+            spreadRadius: 5,
+            offset: const Offset(0, 5),
+          ),
+        ],
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -40,12 +54,11 @@ class Navbar extends StatelessWidget {
           Row(
             children: [
               Image.asset(
-                'logo.jpg', // Correct the path here
-                height: 100,
-                width: 250,
-                fit: BoxFit.cover,
+                'logo.png', // Ensure the path is correct
+                height: 50,
+                width: 150,
+                fit: BoxFit.contain,
               ),
-              const SizedBox(width: 30),
             ],
           ),
           // Navigation tabs and Login button
@@ -55,17 +68,27 @@ class Navbar extends StatelessWidget {
               buildNavButton(context, '/download', 'Download'),
               buildNavButton(context, '/about', 'About'),
               buildNavButton(context, '/contact', 'Contact Us'),
-              const SizedBox(width: 20),
-              ElevatedButton(
-                onPressed: onLoginPressed, // Use the callback
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(horizontal: 70, vertical: 15),
-                ),
-                child: const Text(
-                  'Login',
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
+              const SizedBox(width: 30),
+              MouseRegion(
+                cursor: SystemMouseCursors.click,
+                child: ElevatedButton(
+                  onPressed: onLoginPressed, // Use the callback
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    foregroundColor: Color(0xFF0D3B66),
+                    padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    elevation: 5,
+                    shadowColor: Colors.black.withOpacity(0.2),
+                  ),
+                  child: const Text(
+                    'Login',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
               ),
