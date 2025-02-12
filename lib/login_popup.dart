@@ -361,6 +361,10 @@ Future<void> loginUser(BuildContext context, String email, String password) asyn
     );
 
     Navigator.pop(context); // Close the login/register dialog
+
+    // Navigate to MyTeamPage via named route
+    Navigator.pushReplacementNamed(context, '/myteam');
+
   } catch (e) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text("Error: ${e.toString()}")),
@@ -368,21 +372,3 @@ Future<void> loginUser(BuildContext context, String email, String password) asyn
   }
 }
 
-/*Future<void> resendVerificationEmail(String email) async {
-  final supabase = Supabase.instance.client;
-
-  try {
-    await supabase.auth.resend(
-      type: AuthResendType.signup, // ✅ Specify resend type
-      email: email, // ✅ Pass email as a named argument
-    );
-
-    ScaffoldMessenger.of(navigatorKey.currentContext!).showSnackBar(
-      const SnackBar(content: Text("Verification email resent! Check your inbox.")),
-    );
-  } catch (e) {
-    ScaffoldMessenger.of(navigatorKey.currentContext!).showSnackBar(
-      SnackBar(content: Text("Error: ${e  .toString()}")),
-    );
-  }
-}*/
