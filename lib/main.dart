@@ -60,7 +60,7 @@ class _BallAnalyticsAppState extends State<BallAnalyticsApp> {
         final session = data.session;
         if (session != null && session.user != null) {
           navigatorKey.currentState?.pushReplacement(
-            MaterialPageRoute(builder: (_) => HomePage()),
+            MaterialPageRoute(builder: (_) => MyTeamPage()),
           );
         }
       });
