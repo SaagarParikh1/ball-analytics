@@ -5,20 +5,29 @@ import 'login_popup.dart';
 class HomePage extends StatelessWidget {
   const HomePage({Key? key}) : super(key: key);
 
-  /// A reusable section widget to display a title and descriptive text
   Widget contentSection(String title, String description, IconData icon) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 20),
-      child: Row(
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(10),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black26,
+            blurRadius: 6,
+            spreadRadius: 2,
+          ),
+        ],
+      ),
+      padding: const EdgeInsets.all(20),
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 40, color: const Color(0xFF15415F)),
-          const SizedBox(width: 15),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
+          Row(
+            children: [
+              Icon(icon, size: 40, color: const Color(0xFF15415F)),
+              const SizedBox(width: 15),
+              Expanded(
+                child: Text(
                   title,
                   style: const TextStyle(
                     fontSize: 26,
@@ -26,13 +35,13 @@ class HomePage extends StatelessWidget {
                     color: Color(0xFF15415F),
                   ),
                 ),
-                const SizedBox(height: 10),
-                Text(
-                  description,
-                  style: const TextStyle(fontSize: 18, color: Colors.black),
-                ),
-              ],
-            ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text(
+            description,
+            style: const TextStyle(fontSize: 18, color: Colors.black),
           ),
         ],
       ),
@@ -45,13 +54,11 @@ class HomePage extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // Custom Navbar
             Navbar(onLoginPressed: () => showLoginDialog(context)),
-
-            // Hero Section
+            
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 60, horizontal: 20),
+              padding: const EdgeInsets.symmetric(vertical: 60, horizontal: 30),
               color: const Color(0xFF15415F),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -73,90 +80,97 @@ class HomePage extends StatelessWidget {
                   ),
                   const SizedBox(height: 30),
                   ElevatedButton(
-                    onPressed: () {
-                      // Implement download action
-                    },
+                    onPressed: () {},
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.white,
                       foregroundColor: const Color(0xFF15415F),
-                      padding:
-                          const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+                      padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
                       textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(30),
+                      ),
                     ),
                     child: const Text("Download Now"),
                   ),
                 ],
               ),
             ),
-
-            // Main Content Sections
+            
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 50),
+              padding: const EdgeInsets.symmetric(horizontal: 60, vertical: 60),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   contentSection(
                     'Coaching Made Simple',
-                    'Streamline your workflow and focus on what truly matters—coaching your team. '
-                    'Collaborate with multiple coaches, build playbooks, analyze game film, and generate practice scripts effortlessly.',
+                    'Streamline your coaching workflow and focus on what truly matters — coaching your team on the field. Our all-in-one platform lets you collaborate with multiple coaches, build playbooks from scratch, analyze game film seamlessly, and generate practice scripts and game plans effortlessly.',
                     Icons.sports,
                   ),
+                  const SizedBox(height: 20),
                   contentSection(
                     'Less Clicking, More Coaching',
-                    'No more wrestling with complicated data or endless spreadsheets. '
-                    'Quickly mark up film, apply insights directly from your custom playbook, and export annotations to platforms like Hudl and XOS.',
+                    'No more wrestling with complicated data or spending hours on endless spreadsheets. Our intuitive tools let you mark up film quickly, apply insights directly from your custom playbook, and export your annotations to platforms like Hudl, Thundercloud XOS, and more.',
                     Icons.analytics,
                   ),
+                  const SizedBox(height: 20),
                   contentSection(
                     'A Return to What Matters',
-                    'Tired of software overloaded with analytics but lacking practicality? '
-                    'Our streamlined coaching assistant is built to match your workflow—no fluff, just what you need.',
+                    'Tired of software that’s heavy on analytics and light on practical application? We’re cutting out the fluff to bring you what you actually need: a streamlined coaching assistant that aligns with the way you work.',
                     Icons.tune,
                   ),
+                  const SizedBox(height: 20),
                   contentSection(
                     'See It in Action',
-                    'Watch our tutorial to see seamless integration with your film tools, '
-                    'efficient playbook building, and smooth practice planning.',
+                    'Watch our quick tutorial to discover how seamlessly we integrate with your current film tools, efficiently help you build your playbook, and smoothly design scripts and call sheets—so you spend less time behind a screen and more time coaching on the field.',
                     Icons.video_collection,
                   ),
-
-                  // Video Placeholder Section
-                  const SizedBox(height: 40),
-                  Center(
-                    child: Container(
-                      width: 600,
-                      height: 250,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFF0F0F0),
-                        border: Border.all(color: const Color(0xFF15415F), width: 2),
-                      ),
-                      child: const Center(
-                        child: Text(
-                          "Video Demo",
-                          style: TextStyle(fontSize: 22, color: Color(0xFF15415F)),
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  // Download Section
-                  const SizedBox(height: 50),
-                  Center(
-                    child: ElevatedButton(
-                      onPressed: () {
-                        // Implement download action
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF15415F),
-                        foregroundColor: Colors.white,
-                        padding:
-                            const EdgeInsets.symmetric(horizontal: 40, vertical: 20),
-                        textStyle: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                      ),
-                      child: const Text("Get Started Now"),
-                    ),
-                  ),
                 ],
+              ),
+            ),
+            
+            const SizedBox(height: 40),
+            Center(
+              child: Container(
+                width: 600,
+                height: 250,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF0F0F0),
+                  border: Border.all(color: const Color(0xFF15415F), width: 2),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: const Center(
+                  child: Text(
+                    "Video Demo Placeholder",
+                    style: TextStyle(fontSize: 22, color: Color(0xFF15415F)),
+                  ),
+                ),
+              ),
+            ),
+            
+            const SizedBox(height: 50),
+            Center(
+              child: ElevatedButton(
+                onPressed: () {},
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF15415F),
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 20),
+                  textStyle: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(30),
+                  ),
+                ),
+                child: const Text("Get Started Now"),
+              ),
+            ),
+            const SizedBox(height: 30),
+            Container(
+              color: const Color(0xFF15415F),
+              padding: const EdgeInsets.all(20),
+              child: const Center(
+                child: Text(
+                  "© 2024 Ball Analytics. All rights reserved.",
+                  style: TextStyle(color: Colors.white70, fontSize: 14),
+                ),
               ),
             ),
           ],
