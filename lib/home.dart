@@ -164,7 +164,7 @@ class HomePage extends StatelessWidget {
             ),
             const SizedBox(height: 30),
             Container(
-              color: const Color(0xFF15415F),
+              color:const Color.fromARGB(255, 16, 50, 73),
               padding: const EdgeInsets.all(20),
               child: const Center(
                 child: Text(
