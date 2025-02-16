@@ -1,18 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-// Import your pages
-import 'home.dart';
-import 'about.dart';
-import 'contact.dart';
-import 'download.dart';
-import 'myteam.dart';
-import 'playbook.dart';
-import 'film.dart';
-import 'analytics.dart';
-import 'gameplan.dart';
-import 'account.dart';
 
-// A global key that allows navigation without needing a BuildContext
+// Import your pages if needed (or you can access them via routes.dart)
+// import '/Views/home.dart';
+// ...
+
+// Import your routes file.
+import 'routes.dart';
+
+// A global key that allows navigation without needing a BuildContext.
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 void main() async {
@@ -42,26 +38,17 @@ class _BallAnalyticsAppState extends State<BallAnalyticsApp> {
     checkForSession();
   }
 
-  /// Checks if a user session already exists.
-  ///   - If yes, navigate to HomePage immediately.
-  ///   - If no, listen for changes in authentication state (e.g., after email verification).
   Future<void> checkForSession() async {
     final supabase = Supabase.instance.client;
     final session = supabase.auth.currentSession;
 
     if (session != null && session.user != null) {
-      // User is already logged in, navigate directly to HomePage
-      navigatorKey.currentState?.pushReplacement(
-        MaterialPageRoute(builder: (_) => MyTeamPage()),
-      );
+      navigatorKey.currentState?.pushReplacementNamed(AppRoutes.myteam);
     } else {
-      // If no session, listen for auth state changes (e.g., after successful email verification)
       supabase.auth.onAuthStateChange.listen((data) {
         final session = data.session;
         if (session != null && session.user != null) {
-          navigatorKey.currentState?.pushReplacement(
-            MaterialPageRoute(builder: (_) => MyTeamPage()),
-          );
+          navigatorKey.currentState?.pushReplacementNamed(AppRoutes.myteam);
         }
       });
     }
@@ -73,20 +60,8 @@ class _BallAnalyticsAppState extends State<BallAnalyticsApp> {
       title: 'Ball Analytics',
       debugShowCheckedModeBanner: false,
       navigatorKey: navigatorKey,
-      // We set the initial route to '/' and define routes for quick navigation
-      initialRoute: '/',
-      routes: {
-        '/': (context) => HomePage(),
-        '/about': (context) => AboutPage(),
-        '/contact': (context) => ContactPage(),
-        '/download': (context) => DownloadPage(),
-        '/myteam': (context) => MyTeamPage(), // <-- Register named route here
-        '/playbook': (context) => PlaybookPage(),
-        '/film': (context) => FilmPage(),
-        '/analytics': (context) => AnalyticsPage(),
-        '/gameplan': (context) => GameplanPage(),
-        '/account': (context) => AccountPage(),
-      },
+      initialRoute: AppRoutes.home,
+      routes: AppRoutes.getRoutes(),
     );
   }
 }

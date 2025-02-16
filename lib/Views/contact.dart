@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
-import 'login_popup.dart';
-import 'navbar.dart';
-
+// The login dialog if you want to show it from anywhere
+import '/Widgets/login_popup.dart';
+// The custom navbar
+import '/Widgets/navbar.dart';
 class ContactPage extends StatelessWidget {
-  const ContactPage({Key? key}) : super(key: key);
+  const ContactPage({super.key});
+
 
   @override
   Widget build(BuildContext context) {

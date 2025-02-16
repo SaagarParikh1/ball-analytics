@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 // The login dialog if you want to show it from anywhere
-import 'login_popup.dart';
+import '/Widgets/login_popup.dart';
 // The custom navbar
-import 'navbar.dart';
+import '/Widgets/navbar.dart';
 
 class AboutPage extends StatelessWidget {
-  const AboutPage({Key? key}) : super(key: key);
+  const AboutPage({super.key});
+
 
   /// A helper widget to build a titled section with content
   Widget section(String title, String content) {

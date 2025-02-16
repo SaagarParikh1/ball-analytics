@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
-import 'appnavbar.dart';
+// The login dialog if you want to show it from anywhere
+// The custom navbar
+import '/Widgets/appnavbar.dart';
 
 class AccountPage extends StatelessWidget {
-  const AccountPage({Key? key}) : super(key: key);
+  const AccountPage({super.key});
+
 
 @override
   Widget build(BuildContext context) {

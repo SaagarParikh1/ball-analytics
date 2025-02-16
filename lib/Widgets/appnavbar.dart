@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class AppNavbar extends StatelessWidget {
-  const AppNavbar({Key? key}) : super(key: key);
+  const AppNavbar({super.key});
 
   // A helper method to create navigation buttons
   // that pushReplacement to various routes.

@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
-import 'appnavbar.dart';
+// The login dialog if you want to show it from anywhere
+// The custom navbar
+import '/Widgets/appnavbar.dart';
 
-class GameplanPage extends StatelessWidget {
-  const GameplanPage({Key? key}) : super(key: key);
+class PlaybookPage extends StatelessWidget {
+  const PlaybookPage({super.key});
 
-@override
+
+ @override
   Widget build(BuildContext context) {
     return Scaffold(
       // We won't use the default AppBar, since we're including the AppNavbar at the top
@@ -19,7 +22,7 @@ class GameplanPage extends StatelessWidget {
               padding: const EdgeInsets.all(20.0),
               child: Center(
                 child: Text(
-                  'Create a Practice Script or Game Call Sheet Page',
+                  'Playbook Manager Page',
                   style: TextStyle(
                     fontSize: 24,
                     color: Colors.black87,

@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
-import 'navbar.dart';
-import 'login_popup.dart';
+// The login dialog if you want to show it from anywhere
+import '/Widgets/login_popup.dart';
+// The custom navbar
+import '/Widgets/navbar.dart';
+
 
 class HomePage extends StatelessWidget {
-  const HomePage({Key? key}) : super(key: key);
+  const HomePage({super.key});
+
 
   Widget contentSection(String title, String description, IconData icon) {
     return Container(

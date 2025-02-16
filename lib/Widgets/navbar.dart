@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class Navbar extends StatelessWidget {
   final VoidCallback onLoginPressed; // Callback for the login button
 
-  const Navbar({Key? key, required this.onLoginPressed}) : super(key: key);
+  const Navbar({super.key, required this.onLoginPressed});
 
   // Helper method to generate navigation buttons with hover effects
   Widget buildNavButton(BuildContext context, String route, String title) {
@@ -36,7 +36,7 @@ class Navbar extends StatelessWidget {
       color: const Color.fromARGB(255, 16, 50, 73), // Solid color
       boxShadow: [
         BoxShadow(
-          color: Colors.black.withOpacity(0.1),
+          color: Colors.black.withValues(),
           blurRadius: 10,
           spreadRadius: 5,
           offset: const Offset(0, 5),
@@ -77,7 +77,7 @@ class Navbar extends StatelessWidget {
                       borderRadius: BorderRadius.circular(8),
                     ),
                     elevation: 5,
-                    shadowColor: Colors.black.withOpacity(0.2),
+                    shadowColor: Colors.black.withValues(),
                   ),
                   child: const Text(
                     'Login',

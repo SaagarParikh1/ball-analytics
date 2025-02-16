@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
-import 'appnavbar.dart';
+// The login dialog if you want to show it from anywhere
+// The custom navbar
+import '/Widgets/appnavbar.dart';
 
-class PlaybookPage extends StatelessWidget {
-  const PlaybookPage({Key? key}) : super(key: key);
+class FilmPage extends StatelessWidget {
+  const FilmPage({super.key});
 
- @override
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       // We won't use the default AppBar, since we're including the AppNavbar at the top
@@ -19,7 +22,7 @@ class PlaybookPage extends StatelessWidget {
               padding: const EdgeInsets.all(20.0),
               child: Center(
                 child: Text(
-                  'Playbook Manager Page',
+                  'Film Analyzer Page',
                   style: TextStyle(
                     fontSize: 24,
                     color: Colors.black87,

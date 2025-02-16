@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
-import 'appnavbar.dart';
-
+// The login dialog if you want to show it from anywhere
+// The custom navbar
+import '/Widgets/appnavbar.dart';
 class MyTeamPage extends StatefulWidget {
-  const MyTeamPage({Key? key}) : super(key: key);
+  const MyTeamPage({super.key});
+
 
   @override
+  // ignore: library_private_types_in_public_api
   _MyTeamPageState createState() => _MyTeamPageState();
 }
 

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
-// Import your custom Navbar and the login dialog
-import 'navbar.dart';
-import 'login_popup.dart';
+// The login dialog if you want to show it from anywhere
+import '/Widgets/login_popup.dart';
+// The custom navbar
+import '/Widgets/navbar.dart';
 
 class DownloadPage extends StatelessWidget {
-  const DownloadPage({Key? key}) : super(key: key);
+  const DownloadPage({super.key});
+
 
   /// A helper widget that displays a platform name and a download button
   Widget downloadItem(String platform) {
@@ -25,7 +27,6 @@ class DownloadPage extends StatelessWidget {
           // Download button (currently a placeholder)
           ElevatedButton(
             onPressed: () {
-              // TODO: Implement actual download functionality
             },
             style: ElevatedButton.styleFrom(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
