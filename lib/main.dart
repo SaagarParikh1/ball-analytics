@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-// Import your pages if needed (or you can access them via routes.dart)
-// import '/Views/home.dart';
-// ...
-
 // Import your routes file.
 import 'routes.dart';
 
