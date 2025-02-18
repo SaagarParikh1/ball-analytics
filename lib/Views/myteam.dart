@@ -1,188 +1,101 @@
-import 'package:flutter/material.dart';
-// The login dialog if you want to show it from anywhere
-// The custom navbar
-import '/Widgets/appnavbar.dart';
-class MyTeamPage extends StatefulWidget {
-  const MyTeamPage({super.key});
+// My Team View: START
 
+
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// ----------------------------------------------------------------------------------------------
+// 1. IMPORT NECESSARY PACKAGES, FILES, OR WIDGETS =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+import 'package:flutter/material.dart'; // Imports Flutter Package Material
+import '/models/team_data.dart'; // Imports Team Data Logic Model for MyTeamPage
+import '/models/opponent_data.dart'; // Imports Opponent Data Logic for MyTeamPage
+import '/models/schedule_data.dart'; // Imports Schedule Data Logic for MyTeamPage
+import '/Widgets/appnavbar.dart'; // Custom Navigation Bar (Application Views)
+// ----------------------------------------------------------------------------------------------
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// ----------------------------------------------------------------------------------------------
+// 2. CREATE THE PAGE =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+class MyTeamPage extends StatefulWidget { // A widget that provides a UI for creating a new team.
+  const MyTeamPage({Key? key}) : super(key: key);
 
   @override
-  // ignore: library_private_types_in_public_api
   _MyTeamPageState createState() => _MyTeamPageState();
 }
+// ----------------------------------------------------------------------------------------------
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
+
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// ----------------------------------------------------------------------------------------------
+// 3. SET UP FUNCTIONS THAT LINK DATA ON UI TO MODEL FILES AND SUPABASE =-=-=-=-=-=-=-=-=-=-=-=-=
 class _MyTeamPageState extends State<MyTeamPage> {
-  final TextEditingController _teamNameController = TextEditingController();
-  final TextEditingController _locationController = TextEditingController();
-  final TextEditingController _yearController = TextEditingController();
-  final TextEditingController _opponentNameController = TextEditingController();
-  final List<String> _opponents = [];
-  final List<String> _schedule = [];
+  final _formKey = GlobalKey<FormState>();
 
-  void _addOpponent() {
-    if (_opponentNameController.text.isNotEmpty) {
-      setState(() {
-        _opponents.add(_opponentNameController.text);
-        _opponentNameController.clear();
-      });
+// 3.1 Define Variables
+  final TextEditingController _teamNameController = TextEditingController(); // Controller for the input fields.
+  final TextEditingController _teamLocationController = TextEditingController(); // Controller for the input fields.
+// 3.2 Supabase Interaction
+  final TeamDataService _teamDataService = TeamDataService(); // Instance of our service to interact with Supabase.
+// 3.3 Create Logic Functions 
+  Future<void> _submitTeamData() async { // Validates and submits the form, then creates a new team using Supabase.
+    if (_formKey.currentState!.validate()) {
+      // Create a new TeamData instance from form values.
+      final teamData = TeamData(
+        teamName: _teamNameController.text,
+        teamLocation: _teamLocationController.text,
+      );
+
+      try {
+        // Create a new team row in Supabase.
+        await _teamDataService.createTeam(teamData);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Team created successfully!')),
+        );
+        // Optionally, clear the form.
+        _teamNameController.clear();
+        _teamLocationController.clear();
+      } catch (error) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error creating team: $error')),
+        );
+      }
     }
   }
+// ----------------------------------------------------------------------------------------------
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-  void _addToSchedule(String opponent) {
-    setState(() {
-      _schedule.add(opponent);
-      _opponents.remove(opponent);
-    });
-  }
 
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// ----------------------------------------------------------------------------------------------
+// 4. BUILD OUT USER INTERFACE =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: SingleChildScrollView(
+  Widget build(BuildContext context) { // Begin Building UI of Page
+    return Scaffold( // return scaffold
+      body: SingleChildScrollView( // Allows Scrolling
         child: Column(
           children: [
-            // Custom App Navbar
-            const AppNavbar(),
-
-            // Page Header
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 40),
-              color: const Color(0xFF15415F),
-              child: const Center(
-                child: Text(
-                  "Manage Your Team",
-                  style: TextStyle(
-                    fontSize: 30,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
+            const AppNavbar(), // Creates Our Custom Navigation Bar On the Page (make sure import appnavbar.dart is used)
+           Padding(
+              padding: const EdgeInsets.all(20.0), // Build the UI of the page starting here!
+              child: Center( // Creates a child in the padding (center puts it in center)
+                child: Text( // Puts Text on Page
+                  'My Team Page', // Example Text
+                  style: TextStyle( // Styles Text
+                    fontSize: 24, // Text Font Size
+                    color: Colors.black87, //Text Color
                   ),
                 ),
               ),
             ),
-
-            // Team Info Section
-            Padding(
-              padding: const EdgeInsets.all(20.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _buildInputField("Team Name", _teamNameController),
-                  _buildInputField("Location", _locationController),
-                  _buildInputField("Year", _yearController),
-                ],
-              ),
-            ),
-
-            // Opponent Creation Section
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 10),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    "Create Opponent",
-                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 10),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: TextField(
-                          controller: _opponentNameController,
-                          decoration: _inputDecoration("Opponent Name"),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      ElevatedButton(
-                        onPressed: _addOpponent,
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF15415F),
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 20, vertical: 15),
-                        ),
-                        child: const Text("Add"),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-
-            // Opponents List
-            _buildSection("Available Opponents", _opponents, _addToSchedule),
-
-            // Game Schedule List
-            _buildSection("Game Schedule", _schedule, null),
-          ],
+          ], // NOTE: AS you can see everything is seeded within each other, and then entire widget build is within that class: _MyTeamPageState
         ),
       ),
     );
   }
-
-  /// Reusable method for input fields
-  Widget _buildInputField(String label, TextEditingController controller) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
-      child: TextField(
-        controller: controller,
-        decoration: _inputDecoration(label),
-      ),
-    );
-  }
-
-  /// Common Input Decoration
-  InputDecoration _inputDecoration(String hint) {
-    return InputDecoration(
-      labelText: hint,
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(8.0),
-        borderSide: const BorderSide(color: Colors.black),
-      ),
-      filled: true,
-      fillColor: Colors.white,
-    );
-  }
-
-  /// Reusable method to build opponent & schedule lists
-  Widget _buildSection(String title, List<String> items, Function(String)? onTap) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 15),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            title,
-            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 10),
-          Container(
-            decoration: BoxDecoration(
-              border: Border.all(color: const Color(0xFF15415F)),
-              borderRadius: BorderRadius.circular(8.0),
-            ),
-            padding: const EdgeInsets.all(10),
-            child: Column(
-              children: items.isEmpty
-                  ? [const Text("No items available")]
-                  : items
-                      .map(
-                        (item) => ListTile(
-                          title: Text(item),
-                          trailing: onTap != null
-                              ? IconButton(
-                                  icon: const Icon(Icons.add),
-                                  onPressed: () => onTap(item),
-                                )
-                              : null,
-                        ),
-                      )
-                      .toList(),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 }
+// ----------------------------------------------------------------------------------------------
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+// My Team View: END

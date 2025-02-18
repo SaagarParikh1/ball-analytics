@@ -1,0 +1,28 @@
+// 4. BUILD OUT USER INTERFACE =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+  @override
+  Widget build(BuildContext context) { // Begin Building UI of Page
+    return Scaffold( // return scaffold
+      body: SingleChildScrollView( // Allows Scrolling
+        child: Column(
+          children: [
+            const AppNavbar(), // Creates Our Custom Navigation Bar On the Page (make sure import appnavbar.dart is used)
+           Padding(
+              padding: const EdgeInsets.all(20.0), // Build the UI of the page starting here!
+              child: Center( // Creates a child in the padding (center puts it in center)
+                child: Text( // Puts Text on Page
+                  'My Team Page', // Example Text
+                  style: TextStyle( // Styles Text
+                    fontSize: 24, // Text Font Size
+                    color: Colors.black87, //Text Color
+                  ),
+                ),
+              ),
+            ),
+          ], // NOTE: AS you can see everything is seeded within each other, and then entire widget build is within that class: _MyTeamPageState
+        ),
+      ),
+    );
+  }
+}
+// ----------------------------------------------------------------------------------------------
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
