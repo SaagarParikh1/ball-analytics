@@ -1,12 +1,12 @@
 // Team Data Model: START
 
+
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 // ----------------------------------------------------------------------------------------------
-// 1. IMPORT SUPABASE PACKAGE =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
-import 'package:supabase_flutter/supabase_flutter.dart';
+// 1. IMPORT SERVICES =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+import '/services/team_services.dart';
 /// ---------------------------------------------------------------------------------------------
-//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 // ----------------------------------------------------------------------------------------------
@@ -49,61 +49,21 @@ class TeamData {
 /// ---------------------------------------------------------------------------------------------
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 // ----------------------------------------------------------------------------------------------
-// 3. CREATE A SERVICE CLASS TO COMMUNICATE WITH SUPABASE AND PERFORM OPERATIONS =-=-=-=-=-=-=-=-
-class TeamDataService {
-  final SupabaseClient _client = Supabase.instance.client;
+// 3. CREATE CLASS FOR LOGIC OF UI =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+class MyTeamViewModel {
+  final TeamDataService _teamDataService = TeamDataService();
 
-  /// Inserts a new team into the `team_data` table.
-  Future<TeamData> createTeam(TeamData teamData) async {
-    final response = await _client
-        .from('team_data')
-        .insert(teamData.toJson())
-        .select()
-        .maybeSingle();
-
-    if (response == null) {
-      throw Exception("Failed to create team");
-    }
-    return TeamData.fromJson(response as Map<String, dynamic>);
-  }
-
-  /// Retrieves all team rows from the `team_data` table.
-  Future<List<TeamData>> getTeamData() async {
-    final response = await _client.from('team_data').select();
-    final data = response as List<dynamic>;
-    return data
-        .map((json) => TeamData.fromJson(json as Map<String, dynamic>))
-        .toList();
-  }
-
-  /// Updates an existing team row in the `team_data` table.
-  Future<TeamData> updateTeam(TeamData teamData) async {
-    if (teamData.id == null) {
-      throw Exception('Team id cannot be null when updating a team.');
-    }
-    final response = await _client
-        .from('team_data')
-        .update(teamData.toJson())
-        .eq('id', teamData.id!)
-        .select()
-        .maybeSingle();
-
-    if (response == null) {
-      throw Exception("Failed to update team");
-    }
-    return TeamData.fromJson(response as Map<String, dynamic>);
-  }
-
-  /// Deletes a team row from the `team_data` table using its [id].
-  Future<void> deleteTeam(int id) async {
-    await _client.from('team_data').delete().eq('id', id);
+  Future<void> createTeam({required String teamName, required String teamLocation}) async {
+    final teamData = TeamData(
+      teamName: teamName,
+      teamLocation: teamLocation,
+    );
+    await _teamDataService.createTeam(teamData);
   }
 }
 /// ---------------------------------------------------------------------------------------------
-//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 // Team Data Model: END
