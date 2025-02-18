@@ -2,12 +2,15 @@
 
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 // ----------------------------------------------------------------------------------------------
-// 1. IMPORT SUPABASE PACKAGE =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+// 1. IMPORT SUPABASE PACKAGE =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 import 'package:supabase_flutter/supabase_flutter.dart';
 /// ---------------------------------------------------------------------------------------------
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-/// A model class representing a row in the `team_data` table.
+
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// ----------------------------------------------------------------------------------------------
+// 2. CREATE MODEL CLASS TO REPRESENT SUPABASE =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 class TeamData {
   final int? id;
   final DateTime? createdAt;
@@ -21,6 +24,7 @@ class TeamData {
     required this.teamLocation,
   });
 
+// 2.1 CREATE A DATA INSTANCE FROM A JSON MAP
   /// Creates a [TeamData] instance from a JSON map.
   factory TeamData.fromJson(Map<String, dynamic> json) {
     return TeamData(
@@ -33,6 +37,7 @@ class TeamData {
     );
   }
 
+// 2.2 CONVERTS A DATA INSTANCE INTO A JSON MAP
   /// Converts this [TeamData] instance into a JSON map.
   Map<String, dynamic> toJson() {
     return {
@@ -41,8 +46,13 @@ class TeamData {
     };
   }
 }
+/// ---------------------------------------------------------------------------------------------
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-/// A service class that communicates with Supabase to perform CRUD operations.
+
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// ----------------------------------------------------------------------------------------------
+// 3. CREATE A SERVICE CLASS TO COMMUNICATE WITH SUPABASE AND PERFORM OPERATIONS =-=-=-=-=-=-=-=-
 class TeamDataService {
   final SupabaseClient _client = Supabase.instance.client;
 
@@ -92,3 +102,8 @@ class TeamDataService {
     await _client.from('team_data').delete().eq('id', id);
   }
 }
+/// ---------------------------------------------------------------------------------------------
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+// Team Data Model: END
