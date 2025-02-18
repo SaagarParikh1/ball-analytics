@@ -11,8 +11,8 @@ import '/Services/team_services.dart';
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 // ----------------------------------------------------------------------------------------------
 // 2. DEFINE CLASS OF DATA AND MAPPING FROM AND TO JSON (GET SUPABASE NAMES CORRECT) =-=-=-=-=-=-
-// 2.1 DEFINE CLASS OF DATA THAT REPRESENTS DATA TABLES IN SUPABASE
 class TeamData {
+  // 2.1 DEFINE CLASS OF DATA THAT REPRESENTS DATA TABLES IN SUPABASE
   final int? id;
   final DateTime? createdAt;
   final String name;
@@ -28,7 +28,7 @@ class TeamData {
     this.logo,
     this.year,
   });
-// 2.2 MAPPING DATA FROM JSON TO JSON SO DATA IS READBALE BY SUPABASE
+  // 2.2 MAPPING DATA FROM JSON TO JSON SO DATA IS READBALE BY SUPABASE
   factory TeamData.fromJson(Map<String, dynamic> json) {
     return TeamData(
       id: json['id'] as int?,

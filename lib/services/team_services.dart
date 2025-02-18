@@ -4,7 +4,9 @@
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 // ----------------------------------------------------------------------------------------------
 // 1. IMPORT SUPABASE PACKAGE AND MODEL FILE =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+// 1.1 IMPORT SUPABASE PACKAGE
 import 'package:supabase_flutter/supabase_flutter.dart'; // Connects Flutter with Supabase to App
+// 1.2 IMPORT MODELS
 import '/Models/team_data.dart';                         // Imports Model Team Data to Connect with Supabase
 /// ---------------------------------------------------------------------------------------------
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
