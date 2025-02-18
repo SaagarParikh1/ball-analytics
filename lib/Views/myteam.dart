@@ -1,15 +1,25 @@
-// myteam.dart (Views Folder)
+// myteam.dart (Views)
+// My Team Views: START
 
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// ----------------------------------------------------------------------------------------------
+// 1. IMPORT PACKAGES, MODELS, WIDGETS =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+// 1.1 IMPORT PACKAGES
 import 'package:flutter/material.dart';
-
-import '/Models/team_data.dart';
 import 'package:provider/provider.dart';
-
-// Import dialog widgets (if you’ve separated them out)
+// 1.2 IMPORT CONTROLLERS
+import '/Controllers/team_controller.dart';
+// 1.3 IMPORT WIDGETS
+import '/Widgets/appnavbar.dart';
 import '/Widgets/add_opponent_dialog.dart';
 import '/Widgets/add_schedule_dialog.dart';
-import '/Widgets/appnavbar.dart';
+/// ---------------------------------------------------------------------------------------------
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
+
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// ----------------------------------------------------------------------------------------------
+// 2. BUILD OUT THE USER INTERFACE REFERENCING IMPORTED WIDGETS AND DATA IN MODELS =-=-=-=-=-=-=-
 class MyTeamPage extends StatelessWidget {
   const MyTeamPage({Key? key}) : super(key: key);
 
@@ -254,3 +264,7 @@ class MyTeamPage extends StatelessWidget {
     );
   }
 }
+/// ---------------------------------------------------------------------------------------------
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+// My Team View: END
