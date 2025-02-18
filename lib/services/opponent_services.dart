@@ -1,0 +1,54 @@
+// opponent_services.dart
+
+import 'package:supabase_flutter/supabase_flutter.dart';
+import '/Models/opponent_data.dart';
+
+class OpponentService {
+  final SupabaseClient _client = Supabase.instance.client;
+
+  /// Inserts a new opponent into the `opponent_data` table.
+  Future<OpponentData> createOpponent(OpponentData data) async {
+    final response = await _client
+        .from('opponent_data')
+        .insert(data.toJson())
+        .select()
+        .maybeSingle();
+
+    if (response == null) {
+      throw Exception("Failed to create opponent");
+    }
+    return OpponentData.fromJson(response as Map<String, dynamic>);
+  }
+
+  /// Retrieves all opponents from the `opponent_data` table.
+  Future<List<OpponentData>> getOpponentData() async {
+    final response = await _client.from('opponent_data').select();
+    final data = response as List<dynamic>;
+    return data
+        .map((json) => OpponentData.fromJson(json as Map<String, dynamic>))
+        .toList();
+  }
+
+  /// Updates an existing opponent row in the `opponent_data` table.
+  Future<OpponentData> updateOpponent(OpponentData data) async {
+    if (data.id == null) {
+      throw Exception('Opponent id cannot be null when updating an opponent.');
+    }
+    final response = await _client
+        .from('opponent_data')
+        .update(data.toJson())
+        .eq('id', data.id!)
+        .select()
+        .maybeSingle();
+
+    if (response == null) {
+      throw Exception("Failed to update opponent");
+    }
+    return OpponentData.fromJson(response as Map<String, dynamic>);
+  }
+
+  /// Deletes an opponent row from the `opponent_data` table using its [id].
+  Future<void> deleteOpponent(int id) async {
+    await _client.from('opponent_data').delete().eq('id', id);
+  }
+}
