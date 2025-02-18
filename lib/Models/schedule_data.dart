@@ -1,17 +1,15 @@
 // schedule_data.dart
-// Schedule Data Model: START
 
 import '/Services/schedule_services.dart';
 
 class ScheduleData {
   final int? id;
   final DateTime? createdAt;
-  final String opponent; // from OpponentData
-  final DateTime? date;  // date/time of the game
+  final String opponent;
+  final DateTime? date;
   final bool? homeOrAway;
-  final String? result;  // e.g. 'Win', 'Loss'
-  final String? location; // optional if you want a separate location field
-  // Add any other fields you like: 'type', 'time', etc.
+  final String? result;
+  final String? location;
 
   ScheduleData({
     this.id,
@@ -26,9 +24,7 @@ class ScheduleData {
   factory ScheduleData.fromJson(Map<String, dynamic> json) {
     return ScheduleData(
       id: json['id'] as int?,
-      createdAt: json['created_at'] != null
-          ? DateTime.parse(json['created_at'])
-          : null,
+      createdAt: json['created_at'] != null ? DateTime.parse(json['created_at']) : null,
       opponent: json['opponent'] as String,
       date: json['date'] != null ? DateTime.parse(json['date']) : null,
       homeOrAway: json['home_or_away'] as bool?,
@@ -51,13 +47,27 @@ class ScheduleData {
 class ScheduleViewModel {
   final ScheduleService _scheduleService = ScheduleService();
 
-  Future<ScheduleData> createSchedule(ScheduleData data) async {
-    return _scheduleService.createSchedule(data);
+    // Expose the service via a getter
+  ScheduleService get scheduleService => _scheduleService;
+
+  Future<List<ScheduleData>> getSchedules() async {
+    return await _scheduleService.getAllSchedules();
   }
 
-  Future<List<ScheduleData>> getScheduleData() async {
-    return _scheduleService.getAllSchedules();
+  Future<ScheduleData> createSchedule({
+    required String opponent,
+    DateTime? date,
+    bool? homeOrAway,
+    String? result,
+    String? location,
+  }) async {
+    final schedule = ScheduleData(
+      opponent: opponent,
+      date: date,
+      homeOrAway: homeOrAway,
+      result: result,
+      location: location,
+    );
+    return await _scheduleService.createSchedule(schedule);
   }
-
-  // etc. for update, delete
 }

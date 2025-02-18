@@ -1,24 +1,14 @@
 // team_data.dart
-// Team Data Model: START
 
-//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-// ----------------------------------------------------------------------------------------------
-// 1. IMPORT SERVICES =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 import '/Services/team_services.dart';
 
-/// ---------------------------------------------------------------------------------------------
-// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-// ----------------------------------------------------------------------------------------------
-// 2. CREATE MODEL CLASS TO REPRESENT SUPABASE =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 class TeamData {
   final int? id;
   final DateTime? createdAt;
   final String name;
   final String location;
-  final String? logo; // If you want to store a URL or base64 string for the logo
-  final String? year; // Example: 2023, 2024, etc.
+  final String? logo;
+  final String? year;
 
   TeamData({
     this.id,
@@ -29,7 +19,6 @@ class TeamData {
     this.year,
   });
 
-  // 2.1 CREATE A DATA INSTANCE FROM A JSON MAP
   factory TeamData.fromJson(Map<String, dynamic> json) {
     return TeamData(
       id: json['id'] as int?,
@@ -43,7 +32,6 @@ class TeamData {
     );
   }
 
-  // 2.2 CONVERTS A DATA INSTANCE INTO A JSON MAP
   Map<String, dynamic> toJson() {
     return {
       'name': name,
@@ -53,14 +41,17 @@ class TeamData {
     };
   }
 }
-/// ---------------------------------------------------------------------------------------------
-//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-// ----------------------------------------------------------------------------------------------
-// 3. CREATE CLASS FOR LOGIC OF UI =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 class MyTeamViewModel {
   final TeamDataService _teamDataService = TeamDataService();
+
+  Future<TeamData?> getTeam() async {
+    final teams = await _teamDataService.getTeamData();
+    if (teams.isNotEmpty) {
+      return teams.first;
+    }
+    return null;
+  }
 
   Future<TeamData> createTeam({
     required String name,
@@ -68,28 +59,11 @@ class MyTeamViewModel {
     String? logo,
     String? year,
   }) async {
-    final teamData = TeamData(
-      name: name,
-      location: location,
-      logo: logo,
-      year: year,
-    );
+    final teamData = TeamData(name: name, location: location, logo: logo, year: year);
     return await _teamDataService.createTeam(teamData);
   }
 
-  Future<List<TeamData>> getTeams() async {
-    return await _teamDataService.getTeamData();
-  }
-
-  Future<TeamData> updateTeam(TeamData updatedTeam) async {
-    return await _teamDataService.updateTeam(updatedTeam);
-  }
-
-  Future<void> deleteTeam(int id) async {
-    await _teamDataService.deleteTeam(id);
+  Future<TeamData> updateTeam(TeamData teamData) async {
+    return await _teamDataService.updateTeam(teamData);
   }
 }
-/// ---------------------------------------------------------------------------------------------
-// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-// Team Data Model: END

@@ -1,5 +1,4 @@
 // opponent_data.dart
-// Opponent Data Model: START
 
 import '/Services/opponent_services.dart';
 
@@ -38,13 +37,18 @@ class OpponentData {
 class OpponentViewModel {
   final OpponentService _opponentService = OpponentService();
 
-  Future<OpponentData> createOpponent(OpponentData data) async {
-    return _opponentService.createOpponent(data);
-  }
+    // Expose the service via a getter
+  OpponentService get opponentService => _opponentService;
 
   Future<List<OpponentData>> getOpponents() async {
-    return _opponentService.getOpponentData();
+    return await _opponentService.getOpponentData();
   }
 
-  // etc. for update, delete
+  Future<OpponentData> createOpponent({
+    required String name,
+    String? year,
+  }) async {
+    final opponent = OpponentData(name: name, year: year);
+    return await _opponentService.createOpponent(opponent);
+  }
 }
