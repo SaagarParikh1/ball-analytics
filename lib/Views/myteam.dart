@@ -4,14 +4,13 @@
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 // ----------------------------------------------------------------------------------------------
 // 1. IMPORT NECESSARY PACKAGES, FILES, OR WIDGETS =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
-import 'package:flutter/material.dart'; // Imports Flutter Package Material
-import '/models/team_data.dart'; // Imports Team Data Logic Model for MyTeamPage
-import '/models/opponent_data.dart'; // Imports Opponent Data Logic for MyTeamPage
-import '/models/schedule_data.dart'; // Imports Schedule Data Logic for MyTeamPage
-import '/Widgets/appnavbar.dart'; // Custom Navigation Bar (Application Views)
-// ----------------------------------------------------------------------------------------------
+import 'package:flutter/material.dart';   // Imports Flutter Package Material
+import '/models/team_data.dart';          // Imports Team Data Logic Model for MyTeamPage
+import '/models/opponent_data.dart';      // Imports Opponent Data Logic for MyTeamPage
+import '/models/schedule_data.dart';      // Imports Schedule Data Logic for MyTeamPage
+import '/Widgets/appnavbar.dart';         // Custom Navigation Bar (Application Views)
+/// ---------------------------------------------------------------------------------------------
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
 
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 // ----------------------------------------------------------------------------------------------
@@ -22,7 +21,7 @@ class MyTeamPage extends StatefulWidget { // A widget that provides a UI for cre
   @override
   _MyTeamPageState createState() => _MyTeamPageState();
 }
-// ----------------------------------------------------------------------------------------------
+/// ----------------------------------------------------------------------------------------------
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 
@@ -94,7 +93,7 @@ class _MyTeamPageState extends State<MyTeamPage> {
     );
   }
 }
-// ----------------------------------------------------------------------------------------------
+/// ----------------------------------------------------------------------------------------------
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 
