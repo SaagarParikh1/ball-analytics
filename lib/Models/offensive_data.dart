@@ -1,4 +1,4 @@
-// offensive_data.dart (FOLDER LOCATION)
+/*// offensive_data.dart (FOLDER LOCATION)
 // Offensive Data Models: START
 
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -123,3 +123,4 @@ class OffensiveViewModel {
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 // Offensive Data Models: END
+*/
