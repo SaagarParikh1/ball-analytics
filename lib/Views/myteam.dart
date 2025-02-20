@@ -39,100 +39,119 @@ class MyTeamPage extends StatelessWidget {
                 children: [
                   const AppNavbar(),
                   // Team Info Form
-                  // 2. Team Info Form
-            Padding(
-              padding: const EdgeInsets.all(20.0),
-              child: Form(
-                key: controller.formKey,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Title
-                    Text(
-                      'My Team',
-                      style: Theme.of(context).textTheme.headlineSmall,
-                    ),
-                    const SizedBox(height: 20),
-                    // Team Name
-                    Row(
-                      children: [
-                        const Text('Team Name: '),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: TextFormField(
-                            controller: controller.teamNameController,
-                            decoration: const InputDecoration(
-                              hintText: 'Enter Team Name',
-                              border: OutlineInputBorder(),
-                            ),
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return 'Please enter a team name';
-                              }
-                              return null;
-                            },
+                  Padding(
+                    padding: const EdgeInsets.all(20.0),
+                    child: Form(
+                      key: controller.formKey,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Title
+                          Text(
+                            'My Team',
+                            style: Theme.of(context).textTheme.headlineSmall,
                           ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    // Location
-                    Row(
-                      children: [
-                        const Text('Location: '),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: TextFormField(
-                            controller: controller.teamLocationController,
-                            decoration: const InputDecoration(
-                              hintText: 'Enter Location',
-                              border: OutlineInputBorder(),
+                          const SizedBox(height: 20),
+                          // Display Team Logo if available
+                          if (controller.teamLogoController.text.isNotEmpty)
+                            Column(
+                              children: [
+                                Center(
+                                  child: Image.network(
+                                    controller.teamLogoController.text,
+                                    height: 150, // adjust size as needed
+                                    width: 150,
+                                    fit: BoxFit.contain,
+                                    errorBuilder: (context, error, stackTrace) {
+                                      return const Icon(Icons.error,
+                                          size: 50, color: Colors.red);
+                                    },
+                                  ),
+                                ),
+                                const SizedBox(height: 20),
+                              ],
                             ),
+                          // Team Name
+                          Row(
+                            children: [
+                              const Text('Team Name: '),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: TextFormField(
+                                  controller: controller.teamNameController,
+                                  decoration: const InputDecoration(
+                                    hintText: 'Enter Team Name',
+                                    border: OutlineInputBorder(),
+                                  ),
+                                  validator: (value) {
+                                    if (value == null || value.isEmpty) {
+                                      return 'Please enter a team name';
+                                    }
+                                    return null;
+                                  },
+                                ),
+                              ),
+                            ],
                           ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    // Year
-                    Row(
-                      children: [
-                        const Text('Year: '),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: TextFormField(
-                            controller: controller.teamYearController,
-                            decoration: const InputDecoration(
-                              hintText: '2023, 2024, etc.',
-                              border: OutlineInputBorder(),
-                            ),
+                          const SizedBox(height: 10),
+                          // Location
+                          Row(
+                            children: [
+                              const Text('Location: '),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: TextFormField(
+                                  controller: controller.teamLocationController,
+                                  decoration: const InputDecoration(
+                                    hintText: 'Enter Location',
+                                    border: OutlineInputBorder(),
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    // Logo
-                    Row(
-                      children: [
-                        const Text('Logo URL: '),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: TextFormField(
-                            controller: controller.teamLogoController,
-                            decoration: const InputDecoration(
-                              hintText: 'Enter logo URL or path',
-                              border: OutlineInputBorder(),
-                            ),
+                          const SizedBox(height: 10),
+                          // Year
+                          Row(
+                            children: [
+                              const Text('Year: '),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: TextFormField(
+                                  controller: controller.teamYearController,
+                                  decoration: const InputDecoration(
+                                    hintText: '2023, 2024, etc.',
+                                    border: OutlineInputBorder(),
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
+                          const SizedBox(height: 10),
+                          // Logo URL input
+                          Row(
+                            children: [
+                              const Text('Logo URL: '),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: TextFormField(
+                                  controller: controller.teamLogoController,
+                                  decoration: const InputDecoration(
+                                    hintText: 'Enter logo URL or path',
+                                    border: OutlineInputBorder(),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 10),
                           ElevatedButton(
                             onPressed: () async {
                               await controller.createOrUpdateTeam();
                               ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(
-                                    content: Text('Team saved successfully!')),
+                                  content: Text('Team saved successfully!'),
+                                ),
                               );
                             },
                             child: Text(controller.myTeam == null
@@ -154,8 +173,10 @@ class MyTeamPage extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('Opponents',
-                                  style: Theme.of(context).textTheme.titleLarge),
+                              Text(
+                                'Opponents',
+                                style: Theme.of(context).textTheme.titleLarge,
+                              ),
                               const SizedBox(height: 10),
                               _buildOpponentTable(controller),
                               const SizedBox(height: 10),
@@ -165,10 +186,10 @@ class MyTeamPage extends StatelessWidget {
                                     context: context,
                                     builder: (ctx) {
                                       return AddOpponentDialog(
-                                        opponentService:
-                                            controller.opponentViewModel
-                                                .opponentService,
-                                        onOpponentAdded: controller.fetchOpponents,
+                                        opponentService: controller
+                                            .opponentViewModel.opponentService,
+                                        onOpponentAdded:
+                                            controller.fetchOpponents,
                                       );
                                     },
                                   );
@@ -184,8 +205,10 @@ class MyTeamPage extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('Schedule',
-                                  style: Theme.of(context).textTheme.titleLarge),
+                              Text(
+                                'Schedule',
+                                style: Theme.of(context).textTheme.titleLarge,
+                              ),
                               const SizedBox(height: 10),
                               _buildScheduleTable(controller),
                               const SizedBox(height: 10),
@@ -195,10 +218,10 @@ class MyTeamPage extends StatelessWidget {
                                     context: context,
                                     builder: (ctx) {
                                       return AddScheduleDialog(
-                                        scheduleService:
-                                            controller.scheduleViewModel
-                                                .scheduleService,
-                                        onScheduleAdded: controller.fetchSchedules,
+                                        scheduleService: controller
+                                            .scheduleViewModel.scheduleService,
+                                        onScheduleAdded:
+                                            controller.fetchSchedules,
                                       );
                                     },
                                   );
