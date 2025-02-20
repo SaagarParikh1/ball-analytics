@@ -38,130 +38,75 @@ class MyTeamPage extends StatelessWidget {
               child: Column(
                 children: [
                   const AppNavbar(),
-                  // Team Info Form
-                  Padding(
-                    padding: const EdgeInsets.all(20.0),
-                    child: Form(
-                      key: controller.formKey,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          // Title
-                          Text(
-                            'My Team',
-                            style: Theme.of(context).textTheme.headlineSmall,
-                          ),
-                          const SizedBox(height: 20),
-                          // Display Team Logo if available
-                          if (controller.teamLogoController.text.isNotEmpty)
-                            Column(
-                              children: [
-                                Center(
-                                  child: Image.network(
-                                    controller.teamLogoController.text,
-                                    height: 150, // adjust size as needed
-                                    width: 150,
-                                    fit: BoxFit.contain,
-                                    errorBuilder: (context, error, stackTrace) {
-                                      return const Icon(Icons.error,
-                                          size: 50, color: Colors.red);
-                                    },
-                                  ),
-                                ),
-                                const SizedBox(height: 20),
-                              ],
-                            ),
-                          // Team Name
-                          Row(
-                            children: [
-                              const Text('Team Name: '),
-                              const SizedBox(width: 10),
-                              Expanded(
-                                child: TextFormField(
-                                  controller: controller.teamNameController,
-                                  decoration: const InputDecoration(
-                                    hintText: 'Enter Team Name',
-                                    border: OutlineInputBorder(),
-                                  ),
-                                  validator: (value) {
-                                    if (value == null || value.isEmpty) {
-                                      return 'Please enter a team name';
-                                    }
-                                    return null;
-                                  },
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 10),
-                          // Location
-                          Row(
-                            children: [
-                              const Text('Location: '),
-                              const SizedBox(width: 10),
-                              Expanded(
-                                child: TextFormField(
-                                  controller: controller.teamLocationController,
-                                  decoration: const InputDecoration(
-                                    hintText: 'Enter Location',
-                                    border: OutlineInputBorder(),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 10),
-                          // Year
-                          Row(
-                            children: [
-                              const Text('Year: '),
-                              const SizedBox(width: 10),
-                              Expanded(
-                                child: TextFormField(
-                                  controller: controller.teamYearController,
-                                  decoration: const InputDecoration(
-                                    hintText: '2023, 2024, etc.',
-                                    border: OutlineInputBorder(),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 10),
-                          // Logo URL input
-                          Row(
-                            children: [
-                              const Text('Logo URL: '),
-                              const SizedBox(width: 10),
-                              Expanded(
-                                child: TextFormField(
-                                  controller: controller.teamLogoController,
-                                  decoration: const InputDecoration(
-                                    hintText: 'Enter logo URL or path',
-                                    border: OutlineInputBorder(),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 10),
-                          ElevatedButton(
-                            onPressed: () async {
-                              await controller.createOrUpdateTeam();
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('Team saved successfully!'),
-                                ),
-                              );
-                            },
-                            child: Text(controller.myTeam == null
-                                ? 'Create Team'
-                                : 'Update Team'),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
+                  // Team Info Section (Rearranged with logo on the left)
+                  // Team Info Section with Category Bar
+Padding(
+  padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 10.0),
+  child: Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      // Category Bar
+      Container(
+        padding: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 15.0),
+        decoration: BoxDecoration(
+          color: Colors.grey[200], // Light grey background
+          borderRadius: BorderRadius.circular(8.0),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text("Team Logo", style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold)),
+            Text("Team Name", style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold)),
+            Text("Location", style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold)),
+            Text("Year", style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold)),
+          ],
+        ),
+      ),
+      const SizedBox(height: 10),
+
+      // Team Info Row
+      Container(
+        padding: const EdgeInsets.symmetric(vertical: 15.0, horizontal: 15.0),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(8.0),
+          boxShadow: [
+            BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 2))
+          ],
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            // Team Logo
+            if (controller.myTeam?.logo != null)
+              Image.network(controller.myTeam?.logo ?? '', width: 60, height: 60, fit: BoxFit.cover)
+            else
+              const Icon(Icons.error, size: 60),
+
+            // Team Name
+            Text(
+              controller.myTeam?.name ?? 'N/A',
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+            ),
+
+            // Location
+            Text(
+              controller.myTeam?.location ?? 'N/A',
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+
+            // Year
+            Text(
+              controller.myTeam?.year ?? 'N/A',
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontStyle: FontStyle.italic),
+            ),
+          ],
+        ),
+      ),
+    ],
+  ),
+),
+
                   // Opponents and Schedule sections
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20.0),
@@ -173,10 +118,8 @@ class MyTeamPage extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
-                                'Opponents',
-                                style: Theme.of(context).textTheme.titleLarge,
-                              ),
+                              Text('Opponents',
+                                  style: Theme.of(context).textTheme.titleLarge),
                               const SizedBox(height: 10),
                               _buildOpponentTable(controller),
                               const SizedBox(height: 10),
@@ -186,10 +129,10 @@ class MyTeamPage extends StatelessWidget {
                                     context: context,
                                     builder: (ctx) {
                                       return AddOpponentDialog(
-                                        opponentService: controller
-                                            .opponentViewModel.opponentService,
-                                        onOpponentAdded:
-                                            controller.fetchOpponents,
+                                        opponentService:
+                                            controller.opponentViewModel
+                                                .opponentService,
+                                        onOpponentAdded: controller.fetchOpponents,
                                       );
                                     },
                                   );
@@ -205,10 +148,8 @@ class MyTeamPage extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
-                                'Schedule',
-                                style: Theme.of(context).textTheme.titleLarge,
-                              ),
+                              Text('Schedule',
+                                  style: Theme.of(context).textTheme.titleLarge),
                               const SizedBox(height: 10),
                               _buildScheduleTable(controller),
                               const SizedBox(height: 10),
@@ -218,10 +159,10 @@ class MyTeamPage extends StatelessWidget {
                                     context: context,
                                     builder: (ctx) {
                                       return AddScheduleDialog(
-                                        scheduleService: controller
-                                            .scheduleViewModel.scheduleService,
-                                        onScheduleAdded:
-                                            controller.fetchSchedules,
+                                        scheduleService:
+                                            controller.scheduleViewModel
+                                                .scheduleService,
+                                        onScheduleAdded: controller.fetchSchedules,
                                       );
                                     },
                                   );
@@ -243,7 +184,7 @@ class MyTeamPage extends StatelessWidget {
     );
   }
 
-  // Helper method to build opponents table
+ // Helper method to build opponents table
   Widget _buildOpponentTable(MyTeamController controller) {
     if (controller.opponents.isEmpty) {
       return const Text('No opponents found.');
