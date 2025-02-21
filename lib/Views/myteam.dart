@@ -40,73 +40,72 @@ class MyTeamPage extends StatelessWidget {
                   const AppNavbar(),
                   // Team Info Section (Rearranged with logo on the left)
                   // Team Info Section with Category Bar
-Padding(
-  padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 10.0),
-  child: Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      // Category Bar
-      Container(
-        padding: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 15.0),
-        decoration: BoxDecoration(
-          color: Colors.grey[200], // Light grey background
-          borderRadius: BorderRadius.circular(8.0),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text("Team Logo", style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold)),
-            Text("Team Name", style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold)),
-            Text("Location", style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold)),
-            Text("Year", style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold)),
-          ],
-        ),
-      ),
-      const SizedBox(height: 10),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 10.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Category Bar
+                        Container(
+                          padding: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 15.0),
+                          decoration: BoxDecoration(
+                            color: Colors.grey[200], // Light grey background
+                            borderRadius: BorderRadius.circular(8.0),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text("Team Logo", style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold)),
+                              Text("Team Name", style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold)),
+                              Text("Location", style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold)),
+                              Text("Year", style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold)),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 10),
 
-      // Team Info Row
-      Container(
-        padding: const EdgeInsets.symmetric(vertical: 15.0, horizontal: 15.0),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(8.0),
-          boxShadow: [
-            BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 2))
-          ],
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            // Team Logo
-            if (controller.myTeam?.logo != null)
-              Image.network(controller.myTeam?.logo ?? '', width: 60, height: 60, fit: BoxFit.cover)
-            else
-              const Icon(Icons.error, size: 60),
+                        // Team Info Row
+                        Container(
+                          padding: const EdgeInsets.symmetric(vertical: 15.0, horizontal: 15.0),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(8.0),
+                            boxShadow: [
+                              BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 2))
+                            ],
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              // Team Logo
+                              if (controller.myTeam?.logo != null)
+                                Image.network(controller.myTeam?.logo ?? '', width: 60, height: 60, fit: BoxFit.cover)
+                              else
+                                const Icon(Icons.error, size: 60),
 
-            // Team Name
-            Text(
-              controller.myTeam?.name ?? 'N/A',
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
-            ),
+                              // Team Name
+                              Text(
+                                controller.myTeam?.name ?? 'N/A',
+                                style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                              ),
 
-            // Location
-            Text(
-              controller.myTeam?.location ?? 'N/A',
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
+                              // Location
+                              Text(
+                                controller.myTeam?.location ?? 'N/A',
+                                style: Theme.of(context).textTheme.bodyMedium,
+                              ),
 
-            // Year
-            Text(
-              controller.myTeam?.year ?? 'N/A',
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontStyle: FontStyle.italic),
-            ),
-          ],
-        ),
-      ),
-    ],
-  ),
-),
-
+                              // Year
+                              Text(
+                                controller.myTeam?.year ?? 'N/A',
+                                style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontStyle: FontStyle.italic),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                   // Opponents and Schedule sections
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20.0),
