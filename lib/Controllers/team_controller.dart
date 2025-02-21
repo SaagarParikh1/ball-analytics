@@ -6,10 +6,12 @@
 // 1. IMPORT PACKAGES AND MODELS =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 // 1.1 IMPORT PACKAGES
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart'; 
 // 1.2 IMPORT MODELS
 import '/Models/opponent_data.dart';
 import '/Models/schedule_data.dart';
 import '/Models/team_data.dart';
+
 /// ---------------------------------------------------------------------------------------------
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
@@ -31,44 +33,109 @@ class MyTeamController extends ChangeNotifier {
   List<ScheduleData> schedules = [];
 
 
+
 // 2.3 Create View Model Instances
   final MyTeamViewModel teamViewModel = MyTeamViewModel();
   final OpponentViewModel opponentViewModel = OpponentViewModel();
   final ScheduleViewModel scheduleViewModel = ScheduleViewModel();
 
+  String teamId = "";
+
 // 2.4 FUNCTIONS: Fetch Data from SUPABASE (SUPABASE->SERVICES->MODELS->CONTROLLERS->UI)
   // 2.4.1 Fetches Team Data
   Future<void> fetchTeamData() async {
+
+    final supabase = Supabase.instance.client;
+    final user = supabase.auth.currentUser;
+
+    if (user == null) {
+      print("Error: No user is logged in.");
+      return;
+    }
+
+
     try {
-      final team = await teamViewModel.getTeam();
-      if (team != null) {
+      final profileResponse = await supabase
+        .from('profiles')
+        .select('team_id')
+        .eq('id', user.id)
+        .maybeSingle();
+      
+      if (profileResponse == null) {
+        print("No user Found.");
+        return; // Exit if no team is assigned
+      }
+
+       if (profileResponse['team_id'] == null){
+        //final String teamId = profileResponse['team_id']; // ✅ Get `team_id`
+        print("No team assigned to this user. Skipping team data population.");
+        return;
+       }
+
+       teamId = profileResponse['team_id'];
+
+
+      final teamResponse = await supabase
+        .from('team_data')
+        .select()
+        .eq('id', teamId)
+        .maybeSingle();
+
+      if (teamResponse != null) {
+        myTeam = TeamData.fromJson(teamResponse);
+        teamNameController.text = myTeam!.name;
+        teamLocationController.text = myTeam!.location;
+        teamYearController.text = myTeam!.year ?? '';
+        teamLogoController.text = myTeam!.logo ?? '';
+
+        await fetchOpponents();
+        await fetchSchedules();
+        notifyListeners();
+      }
+
+      
+
+      /*if (team != null) {
         myTeam = team;
         teamNameController.text = team.name;
         teamLocationController.text = team.location;
         teamYearController.text = team.year ?? '';
         teamLogoController.text = team.logo ?? '';
         notifyListeners();
-      }
+      }*/
     } catch (e) {
       print('Error fetching team data: $e');
     }
   }
 
   // 2.4.2 Fetches Opponent List
-  Future<void> fetchOpponents() async {
+  Future<void> fetchOpponents(/*String teamId*/) async {
     try {
-      opponents = await opponentViewModel.getOpponents();
+      final response = await Supabase.instance.client
+        .from('opponent_data')
+        .select()
+        .eq('team_id', teamId);
+      opponents = response.map((json) => OpponentData.fromJson(json as Map<String, dynamic>)).toList();
       notifyListeners();
+      /*opponents = await opponentViewModel.getOpponents();
+      notifyListeners();*/
     } catch (e) {
       print('Error fetching opponents: $e');
     }
   }
 
   // 2.4.3 Fetches Schedule List
-  Future<void> fetchSchedules() async {
+  Future<void> fetchSchedules(/*String teamId*/) async {
     try {
-      schedules = await scheduleViewModel.getSchedules();
-      notifyListeners();
+      //schedules = await scheduleViewModel.getSchedules();
+      //notifyListeners();
+      final response = await Supabase.instance.client
+        .from('schedule_data')
+        .select()
+        .eq('team_id', teamId); // ✅ Fetch only schedules for this team
+
+    schedules = response.map((json) => ScheduleData.fromJson(json as Map<String, dynamic>)).toList();
+    notifyListeners();
     } catch (e) {
       print('Error fetching schedules: $e');
     }

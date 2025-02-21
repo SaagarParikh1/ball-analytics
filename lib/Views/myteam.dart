@@ -28,9 +28,9 @@ class MyTeamPage extends StatelessWidget {
     // Wrap with ChangeNotifierProvider
     return ChangeNotifierProvider<MyTeamController>(
       create: (_) => MyTeamController()
-        ..fetchTeamData()
-        ..fetchOpponents()
-        ..fetchSchedules(),
+        ..fetchTeamData(),
+        //..fetchOpponents()
+        //..fetchSchedules(),
       child: Scaffold(
         body: Consumer<MyTeamController>(
           builder: (context, controller, child) {
@@ -189,7 +189,7 @@ class MyTeamPage extends StatelessWidget {
                                         opponentService: controller
                                             .opponentViewModel.opponentService,
                                         onOpponentAdded:
-                                            controller.fetchOpponents,
+                                            () => controller.fetchOpponents(),
                                       );
                                     },
                                   );

@@ -14,7 +14,7 @@ import '/Services/schedule_services.dart';
 // 2. DEFINE CLASS OF DATA AND MAPPING FROM AND TO JSON (GET SUPABASE NAMES CORRECT) =-=-=-=-=-=-
 class ScheduleData {
   // 2.1 DEFINE CLASS OF DATA THAT REPRESENTS DATA TABLES IN SUPABASE
-  final int? id;
+  final String? id;
   final DateTime? createdAt;
   final String opponent;
   final DateTime? date;
@@ -34,7 +34,7 @@ class ScheduleData {
   // 2.2 MAPPING DATA FROM JSON TO JSON SO DATA IS READABLE BY SUPABASE
   factory ScheduleData.fromJson(Map<String, dynamic> json) {
     return ScheduleData(
-      id: json['id'] as int?,
+      id: json['id'] as String?,
       createdAt: json['created_at'] != null ? DateTime.parse(json['created_at']) : null,
       opponent: json['opponent'] as String,
       date: json['date'] != null ? DateTime.parse(json['date']) : null,

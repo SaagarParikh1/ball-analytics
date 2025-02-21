@@ -20,6 +20,14 @@ class TeamDataService {
 
   /// Inserts a new team into the `team_data` table.
   Future<TeamData> createTeam(TeamData teamData) async {
+
+    final supabase = Supabase.instance.client;
+    final user = supabase.auth.currentUser;
+
+    if (user == null) {
+      throw Exception("No user is logged in.");
+    }
+
     final response = await _client
         .from('team_data')
         .insert(teamData.toJson())
@@ -29,6 +37,18 @@ class TeamDataService {
     if (response == null) {
       throw Exception("Failed to create team");
     }
+
+    final String teamId = response['id']; // ✅ Get the newly created team's ID
+
+    final updateResponse = await supabase
+      .from('profiles')
+      .update({'team_id': teamId}) 
+      .eq('id', user.id); 
+
+    if (updateResponse == null) {
+      throw Exception("Failed to update user profile with team_id.");
+    }
+
     return TeamData.fromJson(response as Map<String, dynamic>);
   }
 

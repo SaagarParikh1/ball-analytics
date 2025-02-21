@@ -13,7 +13,7 @@ import '/Services/team_services.dart';
 // 2. DEFINE CLASS OF DATA AND MAPPING FROM AND TO JSON (GET SUPABASE NAMES CORRECT) =-=-=-=-=-=-
 class TeamData {
   // 2.1 DEFINE CLASS OF DATA THAT REPRESENTS DATA TABLES IN SUPABASE
-  final int? id;
+  final String? id;
   final DateTime? createdAt;
   final String name;
   final String location;
@@ -31,7 +31,7 @@ class TeamData {
   // 2.2 MAPPING DATA FROM JSON TO JSON SO DATA IS READBALE BY SUPABASE
   factory TeamData.fromJson(Map<String, dynamic> json) {
     return TeamData(
-      id: json['id'] as int?,
+      id: json['id'] as String?,
       createdAt: json['created_at'] != null
           ? DateTime.parse(json['created_at'])
           : null,
@@ -67,6 +67,9 @@ class MyTeamViewModel {
     }
     return null;
   }
+
+
+
 
   Future<TeamData> createTeam({
     required String name,

@@ -21,9 +21,32 @@ class OpponentService {
 
   /// Inserts a new opponent into the `opponent_data` table.
   Future<OpponentData> createOpponent(OpponentData data) async {
+    final supabase = Supabase.instance.client;
+    final user = supabase.auth.currentUser;
+
+    if (user == null) {
+      throw Exception('User must be authenticated to create an opponent.');
+    }
+
+    final profileResponse = await supabase
+      .from('profiles')
+      .select('team_id')
+      .eq('id', user.id)
+      .maybeSingle();
+
+    if (profileResponse == null || profileResponse['team_id'] == null) {
+      throw Exception("No team assigned to this user.");
+    }
+
+    final String teamId = profileResponse['team_id'];
+
     final response = await _client
         .from('opponent_data')
-        .insert(data.toJson())
+        .insert({
+        'name': data.name,
+        'year': data.year,
+        'team_id': teamId,
+        })
         .select()
         .maybeSingle();
 
