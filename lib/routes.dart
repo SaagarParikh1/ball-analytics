@@ -34,7 +34,7 @@ class AppRoutes {
       contact: (context) => ContactPage(),
       download: (context) => DownloadPage(),
       myteam: (context) => MyTeamPage(),
-      playbook: (context) => PlaybookPage(),
+      //playbook: (context) => PlaybookPage(),
       film: (context) => FilmPage(),
       analytics: (context) => AnalyticsPage(),
       gameplan: (context) => GameplanPage(),

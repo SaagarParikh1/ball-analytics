@@ -6,9 +6,6 @@
 // 1. IMPORT NECESSARY PACKAGES, FILES, OR WIDGETS =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 import 'package:flutter/material.dart';   // Imports Flutter Package Material
 import '/Widgets/appnavbar.dart';         // Custom Navigation Bar (Application Views)
-import '/models/offensive_data.dart';     // Imports Offensive Data Logic for FilmPage
-import '/models/defensive_data.dart';     // Imports Defensive Data Logic for FilmPage
-import '/models/game_data.dart';          // Imports Team Data Logic Model for FilmPage
 /// ----------------------------------------------------------------------------------------------
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
