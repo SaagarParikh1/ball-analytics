@@ -61,6 +61,14 @@ class TeamDataService {
         .toList();
   }
 
+  Future<List<TeamData>> getTeamDataByID(String id) async {
+    final response = await _client.from('team_data').select().eq('id', id);
+    final data = response as List<dynamic>;
+    return data
+        .map((json) => TeamData.fromJson(json as Map<String, dynamic>))
+        .toList();
+  }
+
   /// Updates an existing team row in the `team_data` table.
   Future<TeamData> updateTeam(TeamData teamData) async {
     if (teamData.id == null) {
@@ -82,6 +90,39 @@ class TeamDataService {
   /// Deletes a team row from the `team_data` table using its [id].
   Future<void> deleteTeam(int id) async {
     await _client.from('team_data').delete().eq('id', id);
+  }
+
+  Future<String?> getCurrTeamID() async {
+    final supabase = Supabase.instance.client;
+    final user = supabase.auth.currentUser;
+
+    if (user == null) {
+      throw Exception("No user is logged in.");
+    }
+    try {
+    final profileResponse = await supabase
+        .from('profiles')
+        .select('team_id')
+        .eq('id', user.id)
+        .maybeSingle();
+      
+    if (profileResponse == null) {
+      return null; // Exit if no team is assigned
+    }
+
+    if (profileResponse['team_id'] == null){
+      print("No team assigned to this user. Skipping team data population.");
+      return null;
+    }
+
+    return profileResponse['team_id'];
+    }
+    catch (e) {
+      print('Error fetching team id: $e');
+      return null;
+    }
+
+    
   }
 }
 /// ---------------------------------------------------------------------------------------------

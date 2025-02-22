@@ -4,7 +4,7 @@
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 // ----------------------------------------------------------------------------------------------
 // 1. IMPORT SERVICES =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
-import '/Services/team_services.dart';
+import '../services/team_services.dart';
 /// ---------------------------------------------------------------------------------------------
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
@@ -67,6 +67,15 @@ class MyTeamViewModel {
     }
     return null;
   }
+
+  Future<String?> getTeamID() async {
+    return await _teamDataService.getCurrTeamID(); 
+  }
+
+  Future<List<TeamData>> getTeamDataByID(String id) async {
+    return await _teamDataService.getTeamDataByID(id); 
+  }
+
 
 
 

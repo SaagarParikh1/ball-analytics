@@ -1,4 +1,4 @@
-/*
+
 // offensive_controller.dart (FOLDER LOCATION)
 // Offensive Controller: START
 
@@ -7,8 +7,11 @@
 // 1. IMPORT PACKAGES AND MODELS =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 // 1.1 IMPORT PACKAGES
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart'; 
 // 1.2 IMPORT MODELS
 import '/Models/offensive_data.dart';
+import '/Models/team_data.dart';
+
 /// ---------------------------------------------------------------------------------------------
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
@@ -32,33 +35,39 @@ class OffensiveController extends ChangeNotifier {
 
 // 2.2 Add Local State Variables (IMPORTED FROM DATA MODELS)
   OffensiveData? myOffense;
+  String? teamId;
+  String? offenseId;
+  List<OffensiveData?> offense = <OffensiveData>[];
 
 
 // 2.3 Create View Model Instances
   final OffensiveViewModel offensiveViewModel = OffensiveViewModel();
+  final MyTeamViewModel teamViewModel = MyTeamViewModel();
 
 // 2.4 FUNCTIONS: Fetch Data from SUPABASE (SUPABASE->SERVICES->MODELS->CONTROLLERS->UI)
   // 2.4.1 Fetches Offensive Data
   Future<void> fetchOffensiveData() async {
     try {
-      final offense = await offensiveViewModel.getOffensiveData();
-      if (offense != null) {
-        myOffense = offense;
-        personnelController.text = offense.personnel!;
-        formationController.text = offense.formation!;
-        adjustmentController.text = offense.adjustment!;
-        shiftController.text = offense.shift!;
-        motionController.text = offense.motion!;
-        runController.text = offense.run!;
-        protectionController.text = offense.protection!;
-        passController.text = offense.pass!;
-        specialController.text = offense.special!;
-        notifyListeners();
-      }
+      teamId = await teamViewModel.getTeamID();
+      offense = await offensiveViewModel.getOffensiveData(teamId ?? '');
+      // if (offense != null) {
+      //   myOffense = offense;
+      //   personnelController.text = offense.personnel!;
+      //   formationController.text = offense.formation!;
+      //   adjustmentController.text = offense.adjustment!;
+      //   shiftController.text = offense.shift!;
+      //   motionController.text = offense.motion!;
+      //   runController.text = offense.run!;
+      //   protectionController.text = offense.protection!;
+      //   passController.text = offense.pass!;
+      //   specialController.text = offense.special!;
+      //   notifyListeners();
+      // }
     } catch (e) {
       print('Error fetching Offensive data: $e');
     }
   }
+
 
 // 2.5 FUNCTIONS Creates or Updates to SUPABASE (UI->CONTROLLERS->MODELS->SERVICES->SUPABASE)
   // 2.5.1 Sends Team Data
@@ -86,6 +95,7 @@ class OffensiveController extends ChangeNotifier {
           protection: protection,
           pass: pass,
           special: special,
+          team_id: teamId,
         );
         myOffense = newOffense;
       } else {
@@ -101,6 +111,7 @@ class OffensiveController extends ChangeNotifier {
           protection: protection,
           pass: pass,
           special: special,
+          team_id: teamId ?? '', 
         );
         final result = await offensiveViewModel.updateOffensivePlay(updatedOffense);
         myOffense = result;
@@ -132,4 +143,3 @@ class OffensiveController extends ChangeNotifier {
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 // Team Controllers: END
-*/

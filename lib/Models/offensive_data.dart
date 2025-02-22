@@ -1,10 +1,11 @@
-/*// offensive_data.dart (FOLDER LOCATION)
+// offensive_data.dart (FOLDER LOCATION)
 // Offensive Data Models: START
 
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 // ----------------------------------------------------------------------------------------------
 // 1. IMPORT SERVICES =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
-import '/Services/offensive_services.dart';
+import '/services/offensive_services.dart';
+
 /// ---------------------------------------------------------------------------------------------
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
@@ -14,7 +15,7 @@ import '/Services/offensive_services.dart';
 // 2. DEFINE CLASS OF DATA AND MAPPING FROM AND TO JSON (GET SUPABASE NAMES CORRECT) =-=-=-=-=-=-
 class OffensiveData {
   // 2.1 DEFINE CLASS OF DATA THAT REPRESENTS DATA TABLES IN SUPABASE
-  final int? id;
+  final String? id;
   final DateTime? createdAt;
   final String? personnel;
   final String? formation;
@@ -25,6 +26,7 @@ class OffensiveData {
   final String? protection;
   final String? pass;
   final String? special;
+  final String team_id;
 
   OffensiveData({
     this.id,
@@ -38,12 +40,13 @@ class OffensiveData {
     this.protection,
     this.pass,
     this.special,
+    this.team_id = '',
 
   });
   // 2.2 MAPPING DATA FROM JSON TO JSON SO DATA IS READABLE BY SUPABASE
     factory OffensiveData.fromJson(Map<String, dynamic> json) {
     return OffensiveData(
-      id: json['id'] as int?,
+      id: json['id'] as String?,
       createdAt: json['created_at'] != null
           ? DateTime.parse(json['created_at'])
           : null,
@@ -70,6 +73,7 @@ class OffensiveData {
       'protection': protection,
       'pass': pass,
       'special': special,
+      'team_id': team_id,
     };
   }
 }
@@ -82,12 +86,12 @@ class OffensiveData {
 class OffensiveViewModel {
   final OffensiveDataService _offensiveDataService = OffensiveDataService();
 
-  Future<OffensiveData?> getOffensiveData() async {
-    final offensive = await _offensiveDataService.getOffensiveData();
-    if (offensive.isNotEmpty) {
+  Future<List<OffensiveData?>> getOffensiveData(String team) async {
+    return await _offensiveDataService.getOffensiveData(team);
+    /*if (offensive.isNotEmpty) {
       return offensive.first;
     }
-    return null;
+    return null;*/
   }
 
   Future<OffensiveData> createOffensivePlay({
@@ -100,6 +104,7 @@ class OffensiveViewModel {
     String? protection,
     String? pass,
     String? special,
+    String? team_id,
   }) async {
     final offensiveData = OffensiveData(
       personnel: personnel,
@@ -111,6 +116,7 @@ class OffensiveViewModel {
       protection: protection,
       pass: pass,
       special: special,
+      team_id: team_id!,
       );
     return await _offensiveDataService.createOffensivePlay(offensiveData);
   }
@@ -123,4 +129,3 @@ class OffensiveViewModel {
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 // Offensive Data Models: END
-*/

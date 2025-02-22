@@ -144,3 +144,100 @@ class PlaybookPage extends StatelessWidget {
 /// ---------------------------------------------------------------------------------------------
 // Playbook Views: END
 */
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '/Controllers/offensive_controller.dart';
+
+class PlaybookPage extends StatefulWidget {
+  @override
+  _PlaybookPage createState() => _PlaybookPage();
+}
+
+class _PlaybookPage extends State<PlaybookPage> {
+  late OffensiveController offensiveController;
+
+  @override
+  void initState() {
+    super.initState();
+    // Initialize the offensive controller
+    offensiveController = OffensiveController();
+    offensiveController.fetchOffensiveData();
+  }
+
+  @override
+  void dispose() {
+    offensiveController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ChangeNotifierProvider(
+      create: (_) => offensiveController,
+      child: Scaffold(
+        appBar: AppBar(title: Text('Offensive Playbook')),
+        body: Consumer<OffensiveController>(
+          builder: (context, controller, child) {
+            return Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Form(
+                key: controller.formKey,
+                child: Column(
+                  children: [
+                    TextFormField(
+                      controller: controller.personnelController,
+                      decoration: InputDecoration(labelText: 'Personnel'),
+                    ),
+                    TextFormField(
+                      controller: controller.formationController,
+                      decoration: InputDecoration(labelText: 'Formation'),
+                    ),
+                    TextFormField(
+                      controller: controller.adjustmentController,
+                      decoration: InputDecoration(labelText: 'Adjustment'),
+                    ),
+                    TextFormField(
+                      controller: controller.shiftController,
+                      decoration: InputDecoration(labelText: 'Shift'),
+                    ),
+                    TextFormField(
+                      controller: controller.motionController,
+                      decoration: InputDecoration(labelText: 'Motion'),
+                    ),
+                    TextFormField(
+                      controller: controller.runController,
+                      decoration: InputDecoration(labelText: 'Run'),
+                    ),
+                    TextFormField(
+                      controller: controller.protectionController,
+                      decoration: InputDecoration(labelText: 'Protection'),
+                    ),
+                    TextFormField(
+                      controller: controller.passController,
+                      decoration: InputDecoration(labelText: 'Pass'),
+                    ),
+                    TextFormField(
+                      controller: controller.specialController,
+                      decoration: InputDecoration(labelText: 'Special'),
+                    ),
+                    SizedBox(height: 20),
+                    ElevatedButton(
+                      onPressed: () async {
+                        await controller.createOrUpdateOffensivePlay();
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text('Play Updated Successfully!')),
+                        );
+                      },
+                      child: Text('Save Play'),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+

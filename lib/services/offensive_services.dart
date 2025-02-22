@@ -1,4 +1,4 @@
-/*
+
 // offensive_services.dart (FOLDER LOCATION)
 // Offensive Services: START
 
@@ -9,6 +9,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart'; // Connects Flutter with Supabase to App
 // 1.2 IMPORT MODELS
 import '/Models/offensive_data.dart';         // Imports Model Team Data to Connect with Supabase
+import '/Models/team_data.dart';
 /// ---------------------------------------------------------------------------------------------
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 /// ---------------------------------------------------------------------------------------------
@@ -20,6 +21,8 @@ import '/Models/offensive_data.dart';         // Imports Model Team Data to Conn
 // 2. CREATE A SERVICE CLASS TO COMMUNICATE WITH SUPABASE AND PERFORM OPERATIONS =-=-=-=-=-=-=-=-
 class OffensiveDataService {
   final SupabaseClient _client = Supabase.instance.client;
+
+
 
   /// Inserts a new play into the `offensive_data` table.
   Future<OffensiveData> createOffensivePlay(OffensiveData offensiveData) async {
@@ -36,8 +39,8 @@ class OffensiveDataService {
   }
 
   /// Retrieves all play rows from the `offensive_data` table.
-  Future<List<OffensiveData>> getOffensiveData() async {
-    final response = await _client.from('offensive_data').select();
+  Future<List<OffensiveData>> getOffensiveData(String team) async {
+    final response = await _client.from('offensive_data').select().eq('team_id', team);
     final data = response as List<dynamic>;
     return data
         .map((json) => OffensiveData.fromJson(json as Map<String, dynamic>))
@@ -72,4 +75,3 @@ class OffensiveDataService {
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 // +FILE+ Services: END
-*/

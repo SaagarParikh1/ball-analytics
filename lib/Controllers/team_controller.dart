@@ -30,6 +30,8 @@ class MyTeamController extends ChangeNotifier {
   TeamData? myTeam;
   List<OpponentData> opponents = [];
   List<ScheduleData> schedules = [];
+  String? teamId = "";
+  List<TeamData> teamResponse = <TeamData>[];
 
 
 
@@ -38,50 +40,23 @@ class MyTeamController extends ChangeNotifier {
   final OpponentViewModel opponentViewModel = OpponentViewModel();
   final ScheduleViewModel scheduleViewModel = ScheduleViewModel();
 
-  String teamId = "";
+ 
 
 // 2.4 FUNCTIONS: Fetch Data from SUPABASE (SUPABASE->SERVICES->MODELS->CONTROLLERS->UI)
   // 2.4.1 Fetches Team Data
   Future<void> fetchTeamData() async {
 
-    final supabase = Supabase.instance.client;
-    final user = supabase.auth.currentUser;
+    
 
-    if (user == null) {
-      print("Error: No user is logged in.");
-      return;
-    }
+      teamId = await teamViewModel.getTeamID();
 
-
-    try {
-      final profileResponse = await supabase
-        .from('profiles')
-        .select('team_id')
-        .eq('id', user.id)
-        .maybeSingle();
-      
-      if (profileResponse == null) {
-        print("No user Found.");
-        return; // Exit if no team is assigned
+      if (teamId != null) {
+        teamResponse = await teamViewModel.getTeamDataByID(teamId ?? '');
       }
-
-       if (profileResponse['team_id'] == null){
-        //final String teamId = profileResponse['team_id']; // ✅ Get `team_id`
-        print("No team assigned to this user. Skipping team data population.");
-        return;
-       }
-
-       teamId = profileResponse['team_id'];
-
-
-      final teamResponse = await supabase
-        .from('team_data')
-        .select()
-        .eq('id', teamId)
-        .maybeSingle();
+      
 
       if (teamResponse != null) {
-        myTeam = TeamData.fromJson(teamResponse);
+        myTeam = teamResponse.first;
         teamNameController.text = myTeam!.name;
         teamLocationController.text = myTeam!.location;
         teamYearController.text = myTeam!.year ?? '';
@@ -102,9 +77,7 @@ class MyTeamController extends ChangeNotifier {
         teamLogoController.text = team.logo ?? '';
         notifyListeners();
       }*/
-    } catch (e) {
-      print('Error fetching team data: $e');
-    }
+    
   }
 
   // 2.4.2 Fetches Opponent List
@@ -113,7 +86,7 @@ class MyTeamController extends ChangeNotifier {
       final response = await Supabase.instance.client
         .from('opponent_data')
         .select()
-        .eq('team_id', teamId);
+        .eq('team_id', teamId ?? '');
       opponents = response.map((json) => OpponentData.fromJson(json as Map<String, dynamic>)).toList();
       notifyListeners();
       /*opponents = await opponentViewModel.getOpponents();
@@ -131,7 +104,7 @@ class MyTeamController extends ChangeNotifier {
       final response = await Supabase.instance.client
         .from('schedule_data')
         .select()
-        .eq('team_id', teamId); // ✅ Fetch only schedules for this team
+        .eq('team_id', teamId ?? ''); // ✅ Fetch only schedules for this team
 
     schedules = response.map((json) => ScheduleData.fromJson(json as Map<String, dynamic>)).toList();
     notifyListeners();
