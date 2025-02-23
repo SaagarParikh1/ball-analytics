@@ -9,7 +9,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart'; // Connects Flutter with Supabase to App
 // 1.2 IMPORT MODELS
 import '/Models/offensive_data.dart';         // Imports Model Team Data to Connect with Supabase
-import '/Models/team_data.dart';
 /// ---------------------------------------------------------------------------------------------
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 /// ---------------------------------------------------------------------------------------------

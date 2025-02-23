@@ -46,19 +46,20 @@ class OffensiveData {
   // 2.2 MAPPING DATA FROM JSON TO JSON SO DATA IS READABLE BY SUPABASE
     factory OffensiveData.fromJson(Map<String, dynamic> json) {
     return OffensiveData(
-      id: json['id'] as String?,
+      id: json['id']?.toString(),
       createdAt: json['created_at'] != null
           ? DateTime.parse(json['created_at'])
           : null,
-      personnel: json['personnel'] as String,
-      formation: json['formation'] as String,
-      adjustment: json['adjustment'] as String,
-      shift: json['shift'] as String,
-      motion: json['motion'] as String,
-      run: json['run'] as String,
-      protection: json['protection'] as String,
-      pass: json['pass'] as String,
-      special: json['special'] as String,
+      personnel: json['personnel']?.toString(),
+      formation: json['formation']?.toString(),
+      adjustment: json['adjustment']?.toString(),
+      shift: json['shift']?.toString(),
+      motion: json['motion']?.toString(),
+      run: json['run']?.toString(),
+      protection: json['protection']?.toString(),
+      pass: json['pass']?.toString(),
+      special: json['special']?.toString(),
+      team_id: json['team_id']?.toString() ?? '',
     );
   }
 
@@ -88,10 +89,6 @@ class OffensiveViewModel {
 
   Future<List<OffensiveData?>> getOffensiveData(String team) async {
     return await _offensiveDataService.getOffensiveData(team);
-    /*if (offensive.isNotEmpty) {
-      return offensive.first;
-    }
-    return null;*/
   }
 
   Future<OffensiveData> createOffensivePlay({
