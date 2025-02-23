@@ -6,10 +6,9 @@
 // ----------------------------------------------------------------------------------------------
 // 1. IMPORT SUPABASE PACKAGE AND MODEL FILE =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 // 1.1 IMPORT PACKAGES
-import 'package:supabase_flutter/supabase_flutter.dart'; // Connects Flutter with Supabase to App
+import 'package:supabase_flutter/supabase_flutter.dart';
 // 1.2 IMPORT MODELS
-import '/Models/offensive_data.dart';         // Imports Model Team Data to Connect with Supabase
-import '/Models/team_data.dart';
+import '/Models/offensive_data.dart';
 /// ---------------------------------------------------------------------------------------------
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 /// ---------------------------------------------------------------------------------------------
@@ -34,6 +33,9 @@ class OffensiveDataService {
 
     if (response == null) {
       throw Exception("Failed to create offensive play");
+    }
+    else {
+      updateOffensiveSubData(offensiveData);
     }
     return OffensiveData.fromJson(response as Map<String, dynamic>);
   }
@@ -61,8 +63,136 @@ class OffensiveDataService {
 
     if (response == null) {
       throw Exception("Failed to update team");
+    } 
+    else {
+      updateOffensiveSubData(offensiveData);
     }
+
+
     return OffensiveData.fromJson(response as Map<String, dynamic>);
+  }
+
+  Future<void> updateOffensiveSubData(OffensiveData offensiveData) async {
+    if (offensiveData.id == null) {
+      throw Exception('Offensive Play id cannot be null when updating a team.');
+      return;
+    }
+    final personnelResponse = await Supabase.instance.client
+        .from('personnel')
+        .select('personnel')
+        .eq('personnel', offensiveData.personnel ?? '')
+        .maybeSingle();
+
+    if (personnelResponse == null) {
+      await Supabase.instance.client.from('personnel').insert({'personnel':  offensiveData.personnel ?? '', 'offensive_id': offensiveData.id, 'team_id':offensiveData.team_id});
+    }
+
+    // Personnel
+    final personnelResponses = await Supabase.instance.client
+        .from('personnel')
+        .select('personnel')
+        .eq('personnel', offensiveData.personnel ?? '')
+        .maybeSingle();
+
+    if (personnelResponses == null) {
+      await Supabase.instance.client.from('personnel').insert({'personnel':  offensiveData.personnel ?? '', 'offensive_play_id': offensiveData.id, 'team_id':offensiveData.team_id});
+    }
+
+    //Formation
+    final formationResponse = await Supabase.instance.client
+        .from('formation')
+        .select('formation')
+        .eq('formation', offensiveData.formation ?? '')
+        .maybeSingle();
+    if (formationResponse == null) {
+        await Supabase.instance.client.from('formation').insert({
+          'formation':  offensiveData.formation ?? '',
+          'type': offensiveData.formation ?? '', //CHANGE
+          'strength': offensiveData.formation ?? '', //CHANGE
+          'offensive_play_id': offensiveData.id,
+          'team_id':offensiveData.team_id});
+
+
+    }
+
+    //Adjustment
+    final adjustmentResponse = await Supabase.instance.client
+        .from('adjustment')
+        .select('adjustment')
+        .eq('adjustment', offensiveData.adjustment ?? '')
+        .maybeSingle();
+    if (adjustmentResponse == null) {
+        await Supabase.instance.client.from('adjustment').insert({
+          'adjustment':  offensiveData.adjustment ?? '',
+          'offensive_play_id': offensiveData.id,
+          'team_id':offensiveData.team_id});
+
+    }
+
+    //Shift
+    final shiftResponse = await Supabase.instance.client
+        .from('shift')
+        .select('shift')
+        .eq('shift', offensiveData.shift ?? '')
+        .maybeSingle();
+    if (shiftResponse == null) {
+        await Supabase.instance.client.from('shift').insert({
+          'shift':  offensiveData.shift ?? '',
+          'offensive_play_id': offensiveData.id,
+          'team_id':offensiveData.team_id});
+    }
+
+    //Motion
+    final motionResponse = await Supabase.instance.client
+        .from('motion')
+        .select('motion')
+        .eq('motion', offensiveData.motion ?? '')
+        .maybeSingle();
+    if (motionResponse == null) {
+        await Supabase.instance.client.from('motion').insert({
+          'motion':  offensiveData.motion ?? '',
+          'offensive_play_id': offensiveData.id,
+          'team_id':offensiveData.team_id});
+    }
+
+    //Run
+    final runResponse = await Supabase.instance.client
+        .from('run')
+        .select('run')
+        .eq('run', offensiveData.run ?? '')
+        .maybeSingle();
+    if (runResponse == null) {
+        await Supabase.instance.client.from('run').insert({
+          'run':  offensiveData.run ?? '',
+          'offensive_play_id': offensiveData.id,
+          'team_id':offensiveData.team_id});
+    }
+
+    //protection
+    final protectionResponse = await Supabase.instance.client
+        .from('protection')
+        .select('protection')
+        .eq('protection', offensiveData.protection ?? '')
+        .maybeSingle();
+    if (protectionResponse == null) {
+        await Supabase.instance.client.from('protection').insert({
+          'protection':  offensiveData.protection ?? '',
+          'offensive_play_id': offensiveData.id,
+          'team_id':offensiveData.team_id});
+    }
+
+    //Pass
+    final specialResponse = await Supabase.instance.client
+        .from('special_offense')
+        .select('special')
+        .eq('special', offensiveData.special ?? '')
+        .maybeSingle();
+    if (specialResponse == null) {
+        await Supabase.instance.client.from('special_offense').insert({
+          'special':  offensiveData.special ?? '',
+          'offensive_play_id': offensiveData.id,
+          'team_id':offensiveData.team_id});
+    }
   }
 
   /// Deletes a team row from the `team_data` table using its [id].
@@ -70,6 +200,8 @@ class OffensiveDataService {
     await _client.from('offensive_data').delete().eq('id', id);
   }
 }
+
+
 
 /// ---------------------------------------------------------------------------------------------
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++

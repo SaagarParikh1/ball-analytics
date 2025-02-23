@@ -55,7 +55,7 @@ class OffensiveController extends ChangeNotifier {
       //   personnelController.text = offense.personnel!;
       //   formationController.text = offense.formation!;
       //   adjustmentController.text = offense.adjustment!;
-      //   shiftController.text = offense.shift!;
+      //   shiftController.tex  t = offense.shift!;
       //   motionController.text = offense.motion!;
       //   runController.text = offense.run!;
       //   protectionController.text = offense.protection!;
