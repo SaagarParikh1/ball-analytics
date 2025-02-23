@@ -147,6 +147,7 @@ class PlaybookPage extends StatelessWidget {
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '/Controllers/offensive_controller.dart';
+import '/Widgets/appnavbar.dart';
 
 class PlaybookPage extends StatefulWidget {
   @override
@@ -159,7 +160,6 @@ class _PlaybookPage extends State<PlaybookPage> {
   @override
   void initState() {
     super.initState();
-    // Initialize the offensive controller
     offensiveController = OffensiveController();
     offensiveController.fetchOffensiveData();
   }
@@ -175,69 +175,74 @@ class _PlaybookPage extends State<PlaybookPage> {
     return ChangeNotifierProvider(
       create: (_) => offensiveController,
       child: Scaffold(
-        appBar: AppBar(title: Text('Offensive Playbook')),
-        body: Consumer<OffensiveController>(
-          builder: (context, controller, child) {
-            return Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: Form(
-                key: controller.formKey,
-                child: Column(
-                  children: [
-                    TextFormField(
-                      controller: controller.personnelController,
-                      decoration: InputDecoration(labelText: 'Personnel'),
+        body: Column(
+          children: [
+            const AppNavbar(), // Navbar at the top
+            AppBar(title: const Text('Offensive Playbook')),
+            Expanded(
+              child: Consumer<OffensiveController>(
+                builder: (context, controller, child) {
+                  return Padding(
+                    padding: const EdgeInsets.all(20.0),
+                    child: Column(
+                      children: [
+                        ElevatedButton(
+                          onPressed: () {
+                            // Logic to add a new play (to be implemented)
+                          },
+                          child: const Text('Add Play'),
+                        ),
+                        const SizedBox(height: 20),
+                        SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: DataTable(
+                            columns: const [
+                              DataColumn(label: Text('Personnel')),
+                              DataColumn(label: Text('Formation')),
+                              DataColumn(label: Text('Adjustment')),
+                              DataColumn(label: Text('Shift')),
+                              DataColumn(label: Text('Motion')),
+                              DataColumn(label: Text('Run')),
+                              DataColumn(label: Text('Protection')),
+                              DataColumn(label: Text('Pass')),
+                              DataColumn(label: Text('Special')),
+                            ],
+                            rows: controller.offense.isNotEmpty
+                                ? controller.offense.map((play) {
+                                    return DataRow(cells: [
+                                      DataCell(Text(play?.personnel ?? '')),
+                                      DataCell(Text(play?.formation ?? '')),
+                                      DataCell(Text(play?.adjustment ?? '')),
+                                      DataCell(Text(play?.shift ?? '')),
+                                      DataCell(Text(play?.motion ?? '')),
+                                      DataCell(Text(play?.run ?? '')),
+                                      DataCell(Text(play?.protection ?? '')),
+                                      DataCell(Text(play?.pass ?? '')),
+                                      DataCell(Text(play?.special ?? '')),
+                                    ]);
+                                  }).toList()
+                                : [],
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        ElevatedButton(
+                          onPressed: () async {
+                            await controller.createOrUpdateOffensivePlay();
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text('Play Updated Successfully!')),
+                            );
+                          },
+                          child: Text('Save Play'),
+                        ),
+                      ],
                     ),
-                    TextFormField(
-                      controller: controller.formationController,
-                      decoration: InputDecoration(labelText: 'Formation'),
-                    ),
-                    TextFormField(
-                      controller: controller.adjustmentController,
-                      decoration: InputDecoration(labelText: 'Adjustment'),
-                    ),
-                    TextFormField(
-                      controller: controller.shiftController,
-                      decoration: InputDecoration(labelText: 'Shift'),
-                    ),
-                    TextFormField(
-                      controller: controller.motionController,
-                      decoration: InputDecoration(labelText: 'Motion'),
-                    ),
-                    TextFormField(
-                      controller: controller.runController,
-                      decoration: InputDecoration(labelText: 'Run'),
-                    ),
-                    TextFormField(
-                      controller: controller.protectionController,
-                      decoration: InputDecoration(labelText: 'Protection'),
-                    ),
-                    TextFormField(
-                      controller: controller.passController,
-                      decoration: InputDecoration(labelText: 'Pass'),
-                    ),
-                    TextFormField(
-                      controller: controller.specialController,
-                      decoration: InputDecoration(labelText: 'Special'),
-                    ),
-                    SizedBox(height: 20),
-                    ElevatedButton(
-                      onPressed: () async {
-                        await controller.createOrUpdateOffensivePlay();
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('Play Updated Successfully!')),
-                        );
-                      },
-                      child: Text('Save Play'),
-                    ),
-                  ],
-                ),
+                  );
+                },
               ),
-            );
-          },
+            ),
+          ],
         ),
       ),
     );
   }
 }
-
