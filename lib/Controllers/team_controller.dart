@@ -45,9 +45,6 @@ class MyTeamController extends ChangeNotifier {
 // 2.4 FUNCTIONS: Fetch Data from SUPABASE (SUPABASE->SERVICES->MODELS->CONTROLLERS->UI)
   // 2.4.1 Fetches Team Data
   Future<void> fetchTeamData() async {
-
-    
-
       teamId = await teamViewModel.getTeamID();
 
       if (teamId != null) {
@@ -66,18 +63,6 @@ class MyTeamController extends ChangeNotifier {
         await fetchSchedules();
         notifyListeners();
       }
-
-      
-
-      /*if (team != null) {
-        myTeam = team;
-        teamNameController.text = team.name;
-        teamLocationController.text = team.location;
-        teamYearController.text = team.year ?? '';
-        teamLogoController.text = team.logo ?? '';
-        notifyListeners();
-      }*/
-    
   }
 
   // 2.4.2 Fetches Opponent List
