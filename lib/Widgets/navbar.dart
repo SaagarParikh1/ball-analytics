@@ -51,8 +51,7 @@ class Navbar extends StatelessWidget {
             children: [
               Image.asset(
                 'logo.jpg', // Ensure the path is correct
-                height: 50,
-                width: 150,
+                height: 60,
                 fit: BoxFit.contain,
               ),
             ],

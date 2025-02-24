@@ -37,58 +37,36 @@ class MyTeamPage extends StatelessWidget {
                   const AppNavbar(),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 10.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 15.0),
-                          decoration: BoxDecoration(
-                            color: Colors.grey[200],
-                            borderRadius: BorderRadius.circular(8.0),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: 15.0, horizontal: 15.0),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(8.0),
+                        boxShadow: [
+                          BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 2))
+                        ],
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          if (controller.myTeam?.logo != null)
+                            Image.network(controller.myTeam?.logo ?? '', width: 60, height: 60, fit: BoxFit.cover)
+                          else
+                            const Icon(Icons.error, size: 60),
+                          Text(
+                            controller.myTeam?.name ?? 'N/A',
+                            style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
                           ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text("Team Logo", style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold)),
-                              Text("Team Name", style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold)),
-                              Text("Location", style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold)),
-                              Text("Year", style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold)),
-                            ],
+                          Text(
+                            controller.myTeam?.location ?? 'N/A',
+                            style: Theme.of(context).textTheme.bodyMedium,
                           ),
-                        ),
-                        const SizedBox(height: 10),
-                        Container(
-                          padding: const EdgeInsets.symmetric(vertical: 15.0, horizontal: 15.0),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(8.0),
-                            boxShadow: [
-                              BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 2))
-                            ],
+                          Text(
+                            controller.myTeam?.year ?? 'N/A',
+                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontStyle: FontStyle.italic),
                           ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              if (controller.myTeam?.logo != null)
-                                Image.network(controller.myTeam?.logo ?? '', width: 60, height: 60, fit: BoxFit.cover)
-                              else
-                                const Icon(Icons.error, size: 60),
-                              Text(
-                                controller.myTeam?.name ?? 'N/A',
-                                style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
-                              ),
-                              Text(
-                                controller.myTeam?.location ?? 'N/A',
-                                style: Theme.of(context).textTheme.bodyMedium,
-                              ),
-                              Text(
-                                controller.myTeam?.year ?? 'N/A',
-                                style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontStyle: FontStyle.italic),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                   Padding(
@@ -98,7 +76,7 @@ class MyTeamPage extends StatelessWidget {
                       children: [
                         // Opponents Box
                         Expanded(
-                          flex: 1, // Smaller flex value for the opponents box
+                          flex: 1,
                           child: Container(
                             padding: const EdgeInsets.all(15.0),
                             decoration: BoxDecoration(
@@ -133,7 +111,7 @@ class MyTeamPage extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const SizedBox(width: 20), // Space between the two boxes
+                        const SizedBox(width: 20),
                         // Schedule Box
                         Expanded(
                           flex: 2,
@@ -182,6 +160,8 @@ class MyTeamPage extends StatelessWidget {
       ),
     );
   }
+}
+
 
   Widget _buildOpponentTable(MyTeamController controller) {
     if (controller.opponents.isEmpty) {
@@ -258,4 +238,4 @@ class MyTeamPage extends StatelessWidget {
       }).toList(),
     );
   }
-}
+

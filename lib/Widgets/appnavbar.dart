@@ -3,20 +3,26 @@ import 'package:flutter/material.dart';
 class AppNavbar extends StatelessWidget {
   const AppNavbar({super.key});
 
-  // A helper method to create navigation buttons
-  // that pushReplacement to various routes.
+  // Helper method to generate navigation buttons with hover effects
   Widget buildNavButton(BuildContext context, String route, String title) {
-    return TextButton(
-      onPressed: () {
-        // Navigate to the specified route
-        Navigator.pushReplacementNamed(context, route);
-      },
-      child: Text(
-        title,
-        style: const TextStyle(
-          fontSize: 20,
-          fontWeight: FontWeight.bold,
-          color: Colors.grey, // Text color
+    final String? currentRoute = ModalRoute.of(context)?.settings.name;
+    final bool isActive = currentRoute == route;
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: TextButton(
+        onPressed: () {
+          Navigator.pushReplacementNamed(context, route);
+        },
+        style: TextButton.styleFrom(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+        ),
+        child: Text(
+          title,
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
+            color: isActive ? Colors.white : Colors.grey.shade300,
+          ),
         ),
       ),
     );
@@ -25,37 +31,32 @@ class AppNavbar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      // Adjust padding, alignment, and decoration to match your style
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-      decoration: const BoxDecoration(
-        // Example gradient
-        gradient: LinearGradient(
-          colors: [
-            Color.fromARGB(255, 24, 114, 204),
-            Color.fromARGB(255, 13, 73, 162)
-          ],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+      padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
+      decoration: BoxDecoration(
+        color: const Color(0xFF0D3B66),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black26,
+            blurRadius: 10,
+            spreadRadius: 5,
+            offset: const Offset(0, 5),
+          ),
+        ],
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          // Logo or Title Section
+          // Logo container
           Row(
             children: [
-              // Provide a path to your image asset or remove if not needed
               Image.asset(
                 'logo.jpg',
-                height: 80,
-                width: 200,
-                fit: BoxFit.cover,
+                height: 60,
+                fit: BoxFit.contain,
               ),
-              const SizedBox(width: 30),
             ],
           ),
-
-          // Navigation Buttons
+          // Navigation tabs
           Row(
             children: [
               buildNavButton(context, '/myteam', 'My Team'),
