@@ -42,11 +42,22 @@ class OffensiveDataService {
 
   /// Retrieves all play rows from the `offensive_data` table.
   Future<List<OffensiveData>> getOffensiveData(String team) async {
-    final response = await _client.from('offensive_data').select().eq('team_id', team);
+    try{
+      final response = await _client.from('offensive_data').select().eq('team_id', team);
+      final data = response as List<dynamic>;
+      //print(data);
+      return data
+          .map((json) => OffensiveData.fromJson(json as Map<String, dynamic>))
+          .toList();
+    } catch (e) {
+      print('Error fetching Offensive data: $e');
+      return [];
+    }
+    /*final response = await _client.from('offensive_data').select().eq('team_id', team);
     final data = response as List<dynamic>;
     return data
         .map((json) => OffensiveData.fromJson(json as Map<String, dynamic>))
-        .toList();
+        .toList();*/
   }
 
   /// Updates an existing team row in the `team_data` table.

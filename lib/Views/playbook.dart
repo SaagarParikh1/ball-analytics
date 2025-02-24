@@ -45,7 +45,7 @@ class _PlaybookPage extends State<PlaybookPage> {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider<OffensiveController>(
-      create: (_) => offensiveController,
+      create: (_) => OffensiveController()..fetchOffensiveData(),
 
       child: Scaffold(
         body: Column(
@@ -101,10 +101,10 @@ class _PlaybookPage extends State<PlaybookPage> {
                 children: [
                   ElevatedButton(
                     onPressed: () {
-                      showDialog(
-                        context: context,
-                        builder: (context) => AddPlayDialog(),
-                      );
+                      //showDialog(
+                        //context: context,
+                        //builder: (context) => AddPlayDialog(),
+                      //);
                     },
                     child: const Text('Add Play'),
                   ),

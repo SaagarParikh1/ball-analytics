@@ -88,7 +88,13 @@ class OffensiveViewModel {
   final OffensiveDataService _offensiveDataService = OffensiveDataService();
 
   Future<List<OffensiveData?>> getOffensiveData(String team) async {
-    return await _offensiveDataService.getOffensiveData(team);
+    try {
+      return await _offensiveDataService.getOffensiveData(team);
+    } catch (e) {
+      print('Error fetching Offensive data model: $e');
+      return [];
+    }
+    //return await _offensiveDataService.getOffensiveData(team);
   }
 
   Future<OffensiveData> createOffensivePlay({
