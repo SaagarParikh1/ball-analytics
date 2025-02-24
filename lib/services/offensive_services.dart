@@ -207,7 +207,7 @@ class OffensiveDataService {
         .maybeSingle();
     if (protectionResponse == null) {
         await Supabase.instance.client.from('pass').insert({
-          'protection':  offensiveData.protection ?? '',
+          'pass':  offensiveData.protection ?? '',
           'type': offensiveData.formation ?? '', //CHANGE
           'direction': offensiveData.formation ?? '', //CHANGE
           //'offensive_play_id': offensiveData.id,
