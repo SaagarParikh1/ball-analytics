@@ -50,6 +50,7 @@ class PlaybookPage extends StatelessWidget {
                           DataColumn(label: Text('Protection')),
                           DataColumn(label: Text('Pass')),
                           DataColumn(label: Text('Special')),
+                          DataColumn(label: Text('Actions')), // New Actions column
                         ],
                         rows: controller.offense.isNotEmpty
                             ? controller.offense.map((play) {
@@ -64,6 +65,70 @@ class PlaybookPage extends StatelessWidget {
                                     DataCell(Text(play?.protection ?? '')),
                                     DataCell(Text(play?.pass ?? '')),
                                     DataCell(Text(play?.special ?? '')),
+                                    DataCell(
+                                      Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          IconButton(
+                                            icon: const Icon(Icons.edit, color: Colors.blue),
+                                            onPressed: () {
+                                              // Implement edit functionality here, e.g. open an edit dialog:
+                                              showDialog(
+                                                context: context,
+                                                builder: (ctx) {
+                                                  return AlertDialog(
+                                                    title: const Text('Edit Play'),
+                                                    content: const Text('Implement your edit form here'),
+                                                    actions: [
+                                                      TextButton(
+                                                        onPressed: () => Navigator.of(ctx).pop(),
+                                                        child: const Text('Cancel'),
+                                                      ),
+                                                      ElevatedButton(
+                                                        onPressed: () {
+                                                          // Save changes logic
+                                                          Navigator.of(ctx).pop();
+                                                        },
+                                                        child: const Text('Save'),
+                                                      ),
+                                                    ],
+                                                  );
+                                                },
+                                              );
+                                            },
+                                          ),
+                                          IconButton(
+                                            icon: const Icon(Icons.delete, color: Colors.red),
+                                            onPressed: () {
+                                              // Implement delete functionality here, e.g. confirmation dialog:
+                                              showDialog(
+                                                context: context,
+                                                builder: (ctx) {
+                                                  return AlertDialog(
+                                                    title: const Text('Delete Play'),
+                                                    content: const Text('Are you sure you want to delete this play?'),
+                                                    actions: [
+                                                      TextButton(
+                                                        onPressed: () => Navigator.of(ctx).pop(),
+                                                        child: const Text('Cancel'),
+                                                      ),
+                                                      ElevatedButton(
+                                                        onPressed: () {
+                                                          // Call your delete method here, e.g.:
+                                                          // controller.deletePlay(play);
+                                                          Navigator.of(ctx).pop();
+                                                        },
+                                                        child: const Text('Delete'),
+                                                      ),
+                                                    ],
+                                                  );
+                                                },
+                                              );
+                                            },
+                                          ),
+                                        ],
+                                      ),
+                                    ),
                                   ],
                                 );
                               }).toList()
