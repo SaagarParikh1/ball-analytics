@@ -98,6 +98,7 @@ class MyTeamPage extends StatelessWidget {
                       children: [
                         // Opponents Box
                         Expanded(
+                          flex: 1, // Smaller flex value for the opponents box
                           child: Container(
                             padding: const EdgeInsets.all(15.0),
                             decoration: BoxDecoration(
@@ -135,6 +136,7 @@ class MyTeamPage extends StatelessWidget {
                         const SizedBox(width: 20), // Space between the two boxes
                         // Schedule Box
                         Expanded(
+                          flex: 2,
                           child: Container(
                             padding: const EdgeInsets.all(15.0),
                             decoration: BoxDecoration(
@@ -187,14 +189,27 @@ class MyTeamPage extends StatelessWidget {
     }
     return DataTable(
       columns: const [
-        DataColumn(label: Text('Name')),
+        DataColumn(label: Text('Opponent')),
         DataColumn(label: Text('Year')),
       ],
       rows: controller.opponents.map((opp) {
-        return DataRow(cells: [
-          DataCell(Text(opp.name)),
-          DataCell(Text(opp.year ?? '')),
-        ]);
+    return DataRow(cells: [
+      DataCell(
+        Row(
+          children: [
+            Image.network(
+              opp.logo ?? '',
+              width:60,
+              height: 60,
+              fit: BoxFit.cover,
+            ),
+            const SizedBox(width: 8), // Adjust this for desired spacing
+            Text(opp.name),
+          ],
+        )
+      ),
+      DataCell(Text(opp.year ?? '')),
+    ]);
       }).toList(),
     );
   }
@@ -213,7 +228,28 @@ class MyTeamPage extends StatelessWidget {
       ],
       rows: controller.schedules.map((sch) {
         return DataRow(cells: [
-          DataCell(Text(sch.opponent)),
+          DataCell(
+            Container(
+              width: 300, // Adjust this width as needed
+              child: Row(
+                children: [
+                  Image.network(
+                    sch.logo ?? '',
+                    width: 60,
+                    height: 60,
+                    fit: BoxFit.cover,
+                  ),
+                  const SizedBox(width: 8), // Spacing between logo and text
+                  Expanded(
+                    child: Text(
+                      sch.opponent,
+                      overflow: TextOverflow.ellipsis, // Optional: handle long text gracefully
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
           DataCell(Text(sch.date?.toString() ?? '')),
           DataCell(Text(sch.location ?? '')),
           DataCell(Text(sch.homeOrAway == true ? 'Home' : 'Away')),

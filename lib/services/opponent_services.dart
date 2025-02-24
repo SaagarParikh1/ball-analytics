@@ -43,6 +43,7 @@ class OpponentService {
     final response = await _client
         .from('opponent_data')
         .insert({
+        'logo': data.logo,
         'name': data.name,
         'year': data.year,
         'team_id': teamId,

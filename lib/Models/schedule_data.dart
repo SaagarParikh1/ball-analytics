@@ -21,6 +21,7 @@ class ScheduleData {
   final bool? homeOrAway;
   final String? result;
   final String? location;
+  final String? logo;
 
   ScheduleData({
     this.id,
@@ -30,6 +31,7 @@ class ScheduleData {
     this.homeOrAway,
     this.result,
     this.location,
+    this.logo,
   });
   // 2.2 MAPPING DATA FROM JSON TO JSON SO DATA IS READABLE BY SUPABASE
   factory ScheduleData.fromJson(Map<String, dynamic> json) {
@@ -41,6 +43,7 @@ class ScheduleData {
       homeOrAway: json['home_or_away'] as bool?,
       result: json['result'] as String?,
       location: json['location'] as String?,
+      logo: json['logo'] as String?
     );
   }
 
@@ -51,6 +54,7 @@ class ScheduleData {
       'home_or_away': homeOrAway,
       'result': result,
       'location': location,
+      'logo': logo,
     };
   }
 }

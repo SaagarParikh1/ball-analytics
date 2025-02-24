@@ -19,6 +19,7 @@ class OpponentData {
   final String name;
   final String? year;
   final  String? team_id;
+  final String? logo;
 
   OpponentData({
     this.id,
@@ -26,6 +27,7 @@ class OpponentData {
     required this.name,
     this.year,
     this.team_id,
+    this.logo,
   });
   // 2.2 MAPPING DATA FROM JSON TO JSON SO DATA IS READABLE BY SUPABASE
   factory OpponentData.fromJson(Map<String, dynamic> json) {
@@ -37,6 +39,7 @@ class OpponentData {
       name: json['name'] as String,
       year: json['year'] as String?,
       team_id: json['team_id'] as String,
+      logo: json['logo'] as String,
     );
   }
 
@@ -45,6 +48,7 @@ class OpponentData {
       'name': name,
       'year': year,
       'team_id': team_id,
+      'logo': logo,
     };
   }
 }
@@ -67,8 +71,9 @@ class OpponentViewModel {
   Future<OpponentData> createOpponent({
     required String name,
     String? year,
+    String? logo,
   }) async {
-    final opponent = OpponentData(name: name, year: year);
+    final opponent = OpponentData(name: name, year: year, logo: logo,);
     return await _opponentService.createOpponent(opponent);
   }
 }
