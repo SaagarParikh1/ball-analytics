@@ -101,10 +101,10 @@ class _PlaybookPage extends State<PlaybookPage> {
                 children: [
                   ElevatedButton(
                     onPressed: () {
-                      //showDialog(
-                        //context: context,
-                        //builder: (context) => AddPlayDialog(),
-                      //);
+                      showDialog(
+                        context: context,
+                        builder: (context) => AddPlayDialog(),
+                      );
                     },
                     child: const Text('Add Play'),
                   ),

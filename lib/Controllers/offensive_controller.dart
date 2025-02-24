@@ -49,8 +49,8 @@ class OffensiveController extends ChangeNotifier {
     try {
       teamId = await teamViewModel.getTeamID();
       offense = await offensiveViewModel.getOffensiveData(teamId ?? '');
-      print(teamId);
-      print(offense);
+      //print(teamId);
+      //print(offense);
       notifyListeners();
     } catch (e) {
       print('Error fetching Offensive data: $e');

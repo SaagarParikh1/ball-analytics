@@ -4,17 +4,20 @@
 import 'package:flutter/material.dart';
 import '/Models/offensive_data.dart';
 import '/Services/offensive_services.dart';
+import '/Controllers/offensive_controller.dart';
+import '/Services/team_services.dart';
 
 class AddPlayDialog extends StatefulWidget {
-  final OffensiveDataService offensiveDataService;
-  final VoidCallback onPlayAdded;
-  final String teamId;
+  final OffensiveDataService offensiveDataService = OffensiveDataService();
+  final TeamDataService teamcontrol = TeamDataService();
+  //sfinal VoidCallback onPlayAdded;
+  final String teamId = "8872de69-a52d-4b8d-8727-081441f4d03e";
 
-  const AddPlayDialog({
+  AddPlayDialog({
     Key? key,
-    required this.offensiveDataService,
-    required this.onPlayAdded,
-    required this.teamId,
+    // required this.offensiveDataService,
+    // required this.onPlayAdded,
+    // required this.teamId,
   }) : super(key: key);
 
   @override
@@ -69,7 +72,7 @@ class _AddPlayDialogState extends State<AddPlayDialog> {
         // Save the play to Supabase
         await widget.offensiveDataService.createOffensivePlay(newPlay);
         Navigator.of(context).pop(); // Close the dialog
-        widget.onPlayAdded(); // Callback to refresh data
+        //widget.onPlayAdded(); // Callback to refresh data
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Play Saved Successfully!')),
         );

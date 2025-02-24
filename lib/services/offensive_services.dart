@@ -84,7 +84,7 @@ class OffensiveDataService {
   }
 
   Future<void> updateOffensiveSubData(OffensiveData offensiveData) async {
-    if (offensiveData.id == null) {
+    if (offensiveData.team_id == null) {
       throw Exception('Offensive Play id cannot be null when updating a team.');
       return;
     }
@@ -92,14 +92,15 @@ class OffensiveDataService {
         .from('personnel')
         .select('personnel')
         .eq('personnel', offensiveData.personnel ?? '')
+        .eq('team_id', offensiveData.team_id)
         .maybeSingle();
 
     if (personnelResponse == null) {
-      await Supabase.instance.client.from('personnel').insert({'personnel':  offensiveData.personnel ?? '', 'offensive_id': offensiveData.id, 'team_id':offensiveData.team_id});
+      await Supabase.instance.client.from('personnel').insert({'personnel':  offensiveData.personnel ?? '', 'team_id':offensiveData.team_id});
     }
 
     // Personnel
-    final personnelResponses = await Supabase.instance.client
+    /*final personnelResponses = await Supabase.instance.client
         .from('personnel')
         .select('personnel')
         .eq('personnel', offensiveData.personnel ?? '')
@@ -107,20 +108,21 @@ class OffensiveDataService {
 
     if (personnelResponses == null) {
       await Supabase.instance.client.from('personnel').insert({'personnel':  offensiveData.personnel ?? '', 'offensive_play_id': offensiveData.id, 'team_id':offensiveData.team_id});
-    }
+    }*/
 
     //Formation
     final formationResponse = await Supabase.instance.client
-        .from('formation')
+        .from('formations')
         .select('formation')
         .eq('formation', offensiveData.formation ?? '')
+        .eq('team_id', offensiveData.team_id)
         .maybeSingle();
     if (formationResponse == null) {
-        await Supabase.instance.client.from('formation').insert({
+        await Supabase.instance.client.from('formations').insert({
           'formation':  offensiveData.formation ?? '',
           'type': offensiveData.formation ?? '', //CHANGE
           'strength': offensiveData.formation ?? '', //CHANGE
-          'offensive_play_id': offensiveData.id,
+          //'offensive_play_id': offensiveData.id,
           'team_id':offensiveData.team_id});
 
 
@@ -131,11 +133,12 @@ class OffensiveDataService {
         .from('adjustment')
         .select('adjustment')
         .eq('adjustment', offensiveData.adjustment ?? '')
+        .eq('team_id', offensiveData.team_id)
         .maybeSingle();
     if (adjustmentResponse == null) {
         await Supabase.instance.client.from('adjustment').insert({
           'adjustment':  offensiveData.adjustment ?? '',
-          'offensive_play_id': offensiveData.id,
+          //'offensive_play_id': offensiveData.id,
           'team_id':offensiveData.team_id});
 
     }
@@ -145,11 +148,12 @@ class OffensiveDataService {
         .from('shift')
         .select('shift')
         .eq('shift', offensiveData.shift ?? '')
+        .eq('team_id', offensiveData.team_id)
         .maybeSingle();
     if (shiftResponse == null) {
         await Supabase.instance.client.from('shift').insert({
           'shift':  offensiveData.shift ?? '',
-          'offensive_play_id': offensiveData.id,
+          //'offensive_play_id': offensiveData.id,
           'team_id':offensiveData.team_id});
     }
 
@@ -158,11 +162,12 @@ class OffensiveDataService {
         .from('motion')
         .select('motion')
         .eq('motion', offensiveData.motion ?? '')
+        .eq('team_id', offensiveData.team_id)
         .maybeSingle();
     if (motionResponse == null) {
         await Supabase.instance.client.from('motion').insert({
           'motion':  offensiveData.motion ?? '',
-          'offensive_play_id': offensiveData.id,
+          //'offensive_play_id': offensiveData.id,
           'team_id':offensiveData.team_id});
     }
 
@@ -171,11 +176,12 @@ class OffensiveDataService {
         .from('run')
         .select('run')
         .eq('run', offensiveData.run ?? '')
+        .eq('team_id', offensiveData.team_id)
         .maybeSingle();
     if (runResponse == null) {
         await Supabase.instance.client.from('run').insert({
           'run':  offensiveData.run ?? '',
-          'offensive_play_id': offensiveData.id,
+          //'offensive_play_id': offensiveData.id,
           'team_id':offensiveData.team_id});
     }
 
@@ -184,24 +190,41 @@ class OffensiveDataService {
         .from('protection')
         .select('protection')
         .eq('protection', offensiveData.protection ?? '')
+        .eq('team_id', offensiveData.team_id)
         .maybeSingle();
     if (protectionResponse == null) {
         await Supabase.instance.client.from('protection').insert({
           'protection':  offensiveData.protection ?? '',
-          'offensive_play_id': offensiveData.id,
+          //'offensive_play_id': offensiveData.id,
           'team_id':offensiveData.team_id});
     }
 
-    //Pass
+    final passResponse = await Supabase.instance.client
+        .from('pass')
+        .select('pass')
+        .eq('pass', offensiveData.pass ?? '')
+        .eq('team_id', offensiveData.team_id)
+        .maybeSingle();
+    if (protectionResponse == null) {
+        await Supabase.instance.client.from('pass').insert({
+          'protection':  offensiveData.protection ?? '',
+          'type': offensiveData.formation ?? '', //CHANGE
+          'direction': offensiveData.formation ?? '', //CHANGE
+          //'offensive_play_id': offensiveData.id,
+          'team_id':offensiveData.team_id});
+    }
+
+    //Special
     final specialResponse = await Supabase.instance.client
         .from('special_offense')
         .select('special')
         .eq('special', offensiveData.special ?? '')
+        .eq('team_id', offensiveData.team_id)
         .maybeSingle();
     if (specialResponse == null) {
         await Supabase.instance.client.from('special_offense').insert({
           'special':  offensiveData.special ?? '',
-          'offensive_play_id': offensiveData.id,
+          //'offensive_play_id': offensiveData.id,
           'team_id':offensiveData.team_id});
     }
   }
