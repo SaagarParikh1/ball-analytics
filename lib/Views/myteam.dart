@@ -7,6 +7,7 @@
 // 1.1 IMPORT PACKAGES
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:intl/intl.dart';
 // 1.2 IMPORT CONTROLLERS
 import '/Controllers/team_controller.dart';
 // 1.3 IMPORT WIDGETS
@@ -179,9 +180,8 @@ class MyTeamPage extends StatelessWidget {
           children: [
             Image.network(
               opp.logo ?? '',
-              width:60,
-              height: 60,
-              fit: BoxFit.cover,
+              width:50,
+              height: 50,
             ),
             const SizedBox(width: 8), // Adjust this for desired spacing
             Text(opp.name),
@@ -198,6 +198,17 @@ class MyTeamPage extends StatelessWidget {
     if (controller.schedules.isEmpty) {
       return const Text('No schedule data found.');
     }
+
+    // Create a sorted copy of the schedules list
+  final sortedSchedules = List.from(controller.schedules)
+    ..sort((a, b) {
+      // Handle potential null dates: putting nulls at the end
+      if (a.date == null && b.date == null) return 0;
+      if (a.date == null) return 1;
+      if (b.date == null) return -1;
+      return a.date!.compareTo(b.date!);
+    });
+
     return DataTable(
       columns: const [
         DataColumn(label: Text('Opponent')),
@@ -206,7 +217,7 @@ class MyTeamPage extends StatelessWidget {
         DataColumn(label: Text('Home/Away')),
         DataColumn(label: Text('Result')),
       ],
-      rows: controller.schedules.map((sch) {
+      rows: sortedSchedules.map((sch) {
         return DataRow(cells: [
           DataCell(
             Container(
@@ -215,9 +226,8 @@ class MyTeamPage extends StatelessWidget {
                 children: [
                   Image.network(
                     sch.logo ?? '',
-                    width: 60,
-                    height: 60,
-                    fit: BoxFit.cover,
+                    width: 50,
+                    height: 50,
                   ),
                   const SizedBox(width: 8), // Spacing between logo and text
                   Expanded(
@@ -230,7 +240,13 @@ class MyTeamPage extends StatelessWidget {
               ),
             ),
           ),
-          DataCell(Text(sch.date?.toString() ?? '')),
+          DataCell(
+            Text(
+              sch.date != null
+                ? DateFormat('EEE, MMM d, yyyy').format(sch.date!) 
+                : 'N/A',
+            ),
+          ),
           DataCell(Text(sch.location ?? '')),
           DataCell(Text(sch.homeOrAway == true ? 'Home' : 'Away')),
           DataCell(Text(sch.result ?? '')),
