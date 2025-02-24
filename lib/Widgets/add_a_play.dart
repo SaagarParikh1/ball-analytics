@@ -26,7 +26,7 @@ class AddPlayDialog extends StatefulWidget {
 
 class _AddPlayDialogState extends State<AddPlayDialog> {
   final _formKey = GlobalKey<FormState>();
-  late Future<String?> teamId;
+  late Future<String?> teamId = widget.teamcontrol.getCurrTeamID();
 
   // Local controllers for input fields
   final TextEditingController _personnelController = TextEditingController();
@@ -43,6 +43,7 @@ class _AddPlayDialogState extends State<AddPlayDialog> {
   void initState() {
     super.initState();
     teamId = widget.teamcontrol.getCurrTeamID();
+    //print(teamId);
   }
 
   @override
@@ -61,12 +62,13 @@ class _AddPlayDialogState extends State<AddPlayDialog> {
 
   Future<void> _savePlay() async {
     if (_formKey.currentState!.validate()) {
+      String? resolvedTeamId = await teamId;
       // Create an OffensiveData instance with local values
       final newPlay = OffensiveData(
         personnel: _personnelController.text.trim(),
         formation: _formationController.text.trim(),
         adjustment: _adjustmentController.text.trim(),
-        team_id: (await widget.teamId) ?? '',
+        team_id: resolvedTeamId ?? '',
         motion: _motionController.text.trim(),
         run: _runController.text.trim(),
         protection: _protectionController.text.trim(),
