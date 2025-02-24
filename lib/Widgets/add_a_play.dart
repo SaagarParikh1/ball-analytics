@@ -11,7 +11,7 @@ class AddPlayDialog extends StatefulWidget {
   final OffensiveDataService offensiveDataService = OffensiveDataService();
   final TeamDataService teamcontrol = TeamDataService();
   //sfinal VoidCallback onPlayAdded;
-  final String teamId = "8872de69-a52d-4b8d-8727-081441f4d03e";
+  late Future<String?> teamId;
 
   AddPlayDialog({
     Key? key,
@@ -26,6 +26,7 @@ class AddPlayDialog extends StatefulWidget {
 
 class _AddPlayDialogState extends State<AddPlayDialog> {
   final _formKey = GlobalKey<FormState>();
+  late Future<String?> teamId;
 
   // Local controllers for input fields
   final TextEditingController _personnelController = TextEditingController();
@@ -37,6 +38,12 @@ class _AddPlayDialogState extends State<AddPlayDialog> {
   final TextEditingController _protectionController = TextEditingController();
   final TextEditingController _passController = TextEditingController();
   final TextEditingController _specialController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    teamId = widget.teamcontrol.getCurrTeamID();
+  }
 
   @override
   void dispose() {
@@ -59,13 +66,13 @@ class _AddPlayDialogState extends State<AddPlayDialog> {
         personnel: _personnelController.text.trim(),
         formation: _formationController.text.trim(),
         adjustment: _adjustmentController.text.trim(),
-        shift: _shiftController.text.trim(),
+        team_id: (await widget.teamId) ?? '',
         motion: _motionController.text.trim(),
         run: _runController.text.trim(),
         protection: _protectionController.text.trim(),
         pass: _passController.text.trim(),
         special: _specialController.text.trim(),
-        team_id: widget.teamId,
+        //team_id: (await widget.teamId) ?? '',
       );
 
       try {
