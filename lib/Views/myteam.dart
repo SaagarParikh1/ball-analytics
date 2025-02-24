@@ -13,7 +13,7 @@ import '/Controllers/team_controller.dart';
 import '/Widgets/appnavbar.dart';
 import '/Widgets/add_opponent_dialog.dart';
 import '/Widgets/add_schedule_dialog.dart';
-/// ---------------------------------------------------------------------------------------------
+// ---------------------------------------------------------------------------------------------
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 
@@ -27,10 +27,7 @@ class MyTeamPage extends StatelessWidget {
   Widget build(BuildContext context) {
     // Wrap with ChangeNotifierProvider
     return ChangeNotifierProvider<MyTeamController>(
-      create: (_) => MyTeamController()
-        ..fetchTeamData(),
-        //..fetchOpponents()
-        //..fetchSchedules(),
+      create: (_) => MyTeamController()..fetchTeamData(),
       child: Scaffold(
         body: Consumer<MyTeamController>(
           builder: (context, controller, child) {
@@ -38,18 +35,15 @@ class MyTeamPage extends StatelessWidget {
               child: Column(
                 children: [
                   const AppNavbar(),
-                  // Team Info Section (Rearranged with logo on the left)
-                  // Team Info Section with Category Bar
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 10.0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // Category Bar
                         Container(
                           padding: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 15.0),
                           decoration: BoxDecoration(
-                            color: Colors.grey[200], // Light grey background
+                            color: Colors.grey[200],
                             borderRadius: BorderRadius.circular(8.0),
                           ),
                           child: Row(
@@ -63,8 +57,6 @@ class MyTeamPage extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 10),
-
-                        // Team Info Row
                         Container(
                           padding: const EdgeInsets.symmetric(vertical: 15.0, horizontal: 15.0),
                           decoration: BoxDecoration(
@@ -77,25 +69,18 @@ class MyTeamPage extends StatelessWidget {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              // Team Logo
                               if (controller.myTeam?.logo != null)
                                 Image.network(controller.myTeam?.logo ?? '', width: 60, height: 60, fit: BoxFit.cover)
                               else
                                 const Icon(Icons.error, size: 60),
-
-                              // Team Name
                               Text(
                                 controller.myTeam?.name ?? 'N/A',
                                 style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
                               ),
-
-                              // Location
                               Text(
                                 controller.myTeam?.location ?? 'N/A',
                                 style: Theme.of(context).textTheme.bodyMedium,
                               ),
-
-                              // Year
                               Text(
                                 controller.myTeam?.year ?? 'N/A',
                                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontStyle: FontStyle.italic),
@@ -106,69 +91,82 @@ class MyTeamPage extends StatelessWidget {
                       ],
                     ),
                   ),
-                  // Opponents and Schedule sections
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                    padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
                     child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        // Opponents
+                        // Opponents Box
                         Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text('Opponents',
-                                  style: Theme.of(context).textTheme.titleLarge),
-                              const SizedBox(height: 10),
-                              _buildOpponentTable(controller),
-                              const SizedBox(height: 10),
-                              ElevatedButton(
-                                onPressed: () {
-                                  showDialog(
-                                    context: context,
-                                    builder: (ctx) {
-                                      return AddOpponentDialog(
-                                        opponentService: controller
-                                            .opponentViewModel.opponentService,
-                                        onOpponentAdded:
-                                            () => controller.fetchOpponents(),
-                                      );
-                                    },
-                                  );
-                                },
-                                child: const Text('Create a new Opponent'),
-                              ),
-                            ],
+                          child: Container(
+                            padding: const EdgeInsets.all(15.0),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(8.0),
+                              boxShadow: [
+                                BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 2))
+                              ],
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text('Opponents', style: Theme.of(context).textTheme.titleLarge),
+                                const SizedBox(height: 10),
+                                _buildOpponentTable(controller),
+                                const SizedBox(height: 10),
+                                ElevatedButton(
+                                  onPressed: () {
+                                    showDialog(
+                                      context: context,
+                                      builder: (ctx) {
+                                        return AddOpponentDialog(
+                                          opponentService: controller.opponentViewModel.opponentService,
+                                          onOpponentAdded: () => controller.fetchOpponents(),
+                                        );
+                                      },
+                                    );
+                                  },
+                                  child: const Text('Create a new Opponent'),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
-                        const SizedBox(width: 20),
-                        // Schedule
+                        const SizedBox(width: 20), // Space between the two boxes
+                        // Schedule Box
                         Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text('Schedule',
-                                  style: Theme.of(context).textTheme.titleLarge),
-                              const SizedBox(height: 10),
-                              _buildScheduleTable(controller),
-                              const SizedBox(height: 10),
-                              ElevatedButton(
-                                onPressed: () {
-                                  showDialog(
-                                    context: context,
-                                    builder: (ctx) {
-                                      return AddScheduleDialog(
-                                        scheduleService:
-                                            controller.scheduleViewModel
-                                                .scheduleService,
-                                        onScheduleAdded: controller.fetchSchedules,
-                                      );
-                                    },
-                                  );
-                                },
-                                child: const Text('Add a Game to Schedule'),
-                              ),
-                            ],
+                          child: Container(
+                            padding: const EdgeInsets.all(15.0),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(8.0),
+                              boxShadow: [
+                                BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 2))
+                              ],
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text('Schedule', style: Theme.of(context).textTheme.titleLarge),
+                                const SizedBox(height: 10),
+                                _buildScheduleTable(controller),
+                                const SizedBox(height: 10),
+                                ElevatedButton(
+                                  onPressed: () {
+                                    showDialog(
+                                      context: context,
+                                      builder: (ctx) {
+                                        return AddScheduleDialog(
+                                          scheduleService: controller.scheduleViewModel.scheduleService,
+                                          onScheduleAdded: controller.fetchSchedules,
+                                        );
+                                      },
+                                    );
+                                  },
+                                  child: const Text('Add a Game to Schedule'),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ],
@@ -183,7 +181,6 @@ class MyTeamPage extends StatelessWidget {
     );
   }
 
- // Helper method to build opponents table
   Widget _buildOpponentTable(MyTeamController controller) {
     if (controller.opponents.isEmpty) {
       return const Text('No opponents found.');
@@ -202,7 +199,6 @@ class MyTeamPage extends StatelessWidget {
     );
   }
 
-  // Helper method to build schedule table
   Widget _buildScheduleTable(MyTeamController controller) {
     if (controller.schedules.isEmpty) {
       return const Text('No schedule data found.');
@@ -227,7 +223,3 @@ class MyTeamPage extends StatelessWidget {
     );
   }
 }
-/// ---------------------------------------------------------------------------------------------
-//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-// My Team View: END
