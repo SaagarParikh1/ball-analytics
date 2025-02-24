@@ -1,4 +1,3 @@
-
 // playbook.dart (FOLDER LOCATION)
 // Playbook Views: START
 
@@ -21,40 +20,22 @@ import '/Widgets/add_a_component.dart';
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 // ----------------------------------------------------------------------------------------------
 // 2. BUILD OUT THE USER INTERFACE REFERENCING IMPORTED WIDGETS AND DATA IN MODELS =-=-=-=-=-=-=-
-class PlaybookPage extends StatefulWidget {
-  @override
-  _PlaybookPage createState() => _PlaybookPage();
-}
 
-class _PlaybookPage extends State<PlaybookPage> {
-  late OffensiveController offensiveController;
-
-  @override
-  void initState() {
-    super.initState();
-    offensiveController = OffensiveController();
-    offensiveController.fetchOffensiveData();
-  }
-
-  @override
-  void dispose() {
-    offensiveController.dispose();
-    super.dispose();
-  }
+class PlaybookPage extends StatelessWidget {
+  const PlaybookPage({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider<OffensiveController>(
       create: (_) => OffensiveController()..fetchOffensiveData(),
-
       child: Scaffold(
-        body: Column(
-          children: [
-            const AppNavbar(),
-            Expanded(
-              child: Consumer<OffensiveController>(
-                builder: (context, controller, child) {
-                  return Padding(
+        body: Consumer<OffensiveController>(
+          builder: (context, controller, child) {
+            return SingleChildScrollView(
+              child: Column(
+                children: [
+                  const AppNavbar(),
+                  Padding(
                     padding: const EdgeInsets.all(20.0),
                     child: SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
@@ -89,38 +70,41 @@ class _PlaybookPage extends State<PlaybookPage> {
                             : [],
                       ),
                     ),
-                  );
-                },
-              ),
-            ),
-            // Buttons below the table
-            Padding(
-              padding: const EdgeInsets.all(20.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  ElevatedButton(
-                    onPressed: () {
-                      showDialog(
-                        context: context,
-                        builder: (context) => AddPlayDialog(),
-                      );
-                    },
-                    child: const Text('Add Play'),
                   ),
-                  ElevatedButton(
-                    onPressed: () {
-                      showDialog(
-                        context: context,
-                        builder: (context) => AddComponentDialog(),
-                      );
-                    },
-                    child: const Text('Add Component'),
+                  // Buttons below the table
+                  Padding(
+                    padding: const EdgeInsets.all(20.0),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        ElevatedButton(
+                          onPressed: () {
+                            showDialog(
+                              context: context,
+                              builder: (ctx) {
+                                return AddPlayDialog(
+                                );
+                              },
+                            );
+                          },
+                          child: const Text('Add Play'),
+                        ),
+                        ElevatedButton(
+                          onPressed: () {
+                            showDialog(
+                              context: context,
+                              builder: (context) => AddComponentDialog(),
+                            );
+                          },
+                          child: const Text('Add Component'),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
-            ),
-          ],
+            );
+          },
         ),
       ),
     );
