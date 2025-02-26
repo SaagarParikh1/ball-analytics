@@ -4,21 +4,14 @@
 import 'package:flutter/material.dart';
 import '/Models/offensive_data.dart';
 import '/Services/offensive_services.dart';
-import '/Controllers/offensive_controller.dart';
 import '/Services/team_services.dart';
 
 class AddPlayDialog extends StatefulWidget {
   final OffensiveDataService offensiveDataService = OffensiveDataService();
   final TeamDataService teamcontrol = TeamDataService();
-  //sfinal VoidCallback onPlayAdded;
   late Future<String?> teamId;
 
-  AddPlayDialog({
-    Key? key,
-    // required this.offensiveDataService,
-    // required this.onPlayAdded,
-    // required this.teamId,
-  }) : super(key: key);
+  AddPlayDialog({Key? key}) : super(key: key);
 
   @override
   _AddPlayDialogState createState() => _AddPlayDialogState();
@@ -28,7 +21,7 @@ class _AddPlayDialogState extends State<AddPlayDialog> {
   final _formKey = GlobalKey<FormState>();
   late Future<String?> teamId = widget.teamcontrol.getCurrTeamID();
 
-  // Local controllers for input fields
+  // Controllers for input fields
   final TextEditingController _personnelController = TextEditingController();
   final TextEditingController _formationController = TextEditingController();
   final TextEditingController _adjustmentController = TextEditingController();
@@ -43,7 +36,6 @@ class _AddPlayDialogState extends State<AddPlayDialog> {
   void initState() {
     super.initState();
     teamId = widget.teamcontrol.getCurrTeamID();
-    //print(teamId);
   }
 
   @override
@@ -63,7 +55,6 @@ class _AddPlayDialogState extends State<AddPlayDialog> {
   Future<void> _savePlay() async {
     if (_formKey.currentState!.validate()) {
       String? resolvedTeamId = await teamId;
-      // Create an OffensiveData instance with local values
       final newPlay = OffensiveData(
         personnel: _personnelController.text.trim(),
         formation: _formationController.text.trim(),
@@ -74,14 +65,11 @@ class _AddPlayDialogState extends State<AddPlayDialog> {
         protection: _protectionController.text.trim(),
         pass: _passController.text.trim(),
         special: _specialController.text.trim(),
-        //team_id: (await widget.teamId) ?? '',
       );
 
       try {
-        // Save the play to Supabase
         await widget.offensiveDataService.createOffensivePlay(newPlay);
-        Navigator.of(context).pop(); // Close the dialog
-        //widget.onPlayAdded(); // Callback to refresh data
+        Navigator.of(context).pop();
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Play Saved Successfully!')),
         );
@@ -95,68 +83,61 @@ class _AddPlayDialogState extends State<AddPlayDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Add Play'),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+      title: const Text(
+        'Add New Play',
+        style: TextStyle(fontWeight: FontWeight.bold),
+      ),
       content: SingleChildScrollView(
-        child: Form(
-          key: _formKey,
-          child: Column(
-            children: [
-              TextFormField(
-                controller: _personnelController,
-                decoration: const InputDecoration(labelText: 'Personnel'),
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Please enter personnel';
-                  }
-                  return null;
-                },
-              ),
-              TextFormField(
-                controller: _formationController,
-                decoration: const InputDecoration(labelText: 'Formation'),
-              ),
-              TextFormField(
-                controller: _adjustmentController,
-                decoration: const InputDecoration(labelText: 'Adjustment'),
-              ),
-              TextFormField(
-                controller: _shiftController,
-                decoration: const InputDecoration(labelText: 'Shift'),
-              ),
-              TextFormField(
-                controller: _motionController,
-                decoration: const InputDecoration(labelText: 'Motion'),
-              ),
-              TextFormField(
-                controller: _runController,
-                decoration: const InputDecoration(labelText: 'Run'),
-              ),
-              TextFormField(
-                controller: _protectionController,
-                decoration: const InputDecoration(labelText: 'Protection'),
-              ),
-              TextFormField(
-                controller: _passController,
-                decoration: const InputDecoration(labelText: 'Pass'),
-              ),
-              TextFormField(
-                controller: _specialController,
-                decoration: const InputDecoration(labelText: 'Special'),
-              ),
-            ],
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8.0),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildTextField(_personnelController, 'Personnel', true),
+                _buildTextField(_formationController, 'Formation'),
+                _buildTextField(_adjustmentController, 'Adjustment'),
+                _buildTextField(_shiftController, 'Shift'),
+                _buildTextField(_motionController, 'Motion'),
+                _buildTextField(_runController, 'Run'),
+                _buildTextField(_protectionController, 'Protection'),
+                _buildTextField(_passController, 'Pass'),
+                _buildTextField(_specialController, 'Special'),
+              ],
+            ),
           ),
         ),
       ),
       actions: [
         TextButton(
-          onPressed: () => Navigator.of(context).pop(), 
-          child: const Text('Cancel'),
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text('Cancel', style: TextStyle(color: Colors.red)),
         ),
         ElevatedButton(
           onPressed: _savePlay,
           child: const Text('Save'),
         ),
       ],
+    );
+  }
+
+  /// Helper method to create text fields with consistent styling
+  Widget _buildTextField(TextEditingController controller, String label, [bool isRequired = false]) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6.0),
+      child: TextFormField(
+        controller: controller,
+        decoration: InputDecoration(
+          labelText: label,
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        ),
+        validator: isRequired
+            ? (value) => (value == null || value.isEmpty) ? 'Please enter $label' : null
+            : null,
+      ),
     );
   }
 }
