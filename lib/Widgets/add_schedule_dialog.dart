@@ -19,70 +19,84 @@ class AddScheduleDialog extends StatefulWidget {
 
 class _AddScheduleDialogState extends State<AddScheduleDialog> {
   final TextEditingController _opponentCtrl = TextEditingController();
-  final TextEditingController _dateCtrl = TextEditingController();
   final TextEditingController _locationCtrl = TextEditingController();
   final TextEditingController _resultCtrl = TextEditingController();
-  bool _homeAway = true; // default to home
+  DateTime? _selectedDateTime;
+  bool _homeAway = true; // Default to home
+
+  Future<void> _pickDateTime(BuildContext context) async {
+    DateTime? pickedDate = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2100),
+    );
+
+    if (pickedDate != null) {
+      TimeOfDay? pickedTime = await showTimePicker(
+        context: context,
+        initialTime: TimeOfDay.now(),
+      );
+
+      if (pickedTime != null) {
+        setState(() {
+          _selectedDateTime = DateTime(
+            pickedDate.year,
+            pickedDate.month,
+            pickedDate.day,
+            pickedTime.hour,
+            pickedTime.minute,
+          );
+        });
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Add Game to Schedule'),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+      title: const Text(
+        'Add Game to Schedule',
+        style: TextStyle(fontWeight: FontWeight.bold),
+      ),
       content: SingleChildScrollView(
-        child: Column(
-          children: [
-            TextField(
-              controller: _opponentCtrl,
-              decoration: const InputDecoration(labelText: 'Opponent Name'),
-            ),
-            TextField(
-              controller: _dateCtrl,
-              decoration: const InputDecoration(
-                labelText: 'Date (YYYY-MM-DD HH:mm)',
-              ),
-            ),
-            TextField(
-              controller: _locationCtrl,
-              decoration: const InputDecoration(labelText: 'Location'),
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Text('Home or Away'),
-                Switch(
-                  value: _homeAway,
-                  onChanged: (val) {
-                    setState(() {
-                      _homeAway = val;
-                    });
-                  },
-                ),
-                Text(_homeAway ? 'Home' : 'Away'),
-              ],
-            ),
-            TextField(
-              controller: _resultCtrl,
-              decoration: const InputDecoration(labelText: 'Result'),
-            ),
-          ],
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildTextField(_opponentCtrl, 'Opponent Name'),
+              const SizedBox(height: 12),
+              _buildDateTimePicker(context),
+              const SizedBox(height: 12),
+              _buildTextField(_locationCtrl, 'Location'),
+              const SizedBox(height: 12),
+              _buildHomeAwayToggle(),
+              const SizedBox(height: 12),
+              _buildTextField(_resultCtrl, 'Result'),
+            ],
+          ),
         ),
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: const Text('Cancel', style: TextStyle(color: Colors.red)),
         ),
         ElevatedButton(
           onPressed: () async {
-            try {
-              DateTime? parsedDate;
-              if (_dateCtrl.text.isNotEmpty) {
-                parsedDate = DateTime.tryParse(_dateCtrl.text.trim());
-              }
+            if (_selectedDateTime == null) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Please select a date and time')),
+              );
+              return;
+            }
 
+            try {
               final scheduleData = ScheduleData(
                 opponent: _opponentCtrl.text.trim(),
-                date: parsedDate,
+                date: _selectedDateTime,
                 location: _locationCtrl.text.trim(),
                 homeOrAway: _homeAway,
                 result: _resultCtrl.text.trim(),
@@ -97,6 +111,72 @@ class _AddScheduleDialogState extends State<AddScheduleDialog> {
             }
           },
           child: const Text('Add'),
+        ),
+      ],
+    );
+  }
+
+  /// Helper function to create text fields with padding
+  Widget _buildTextField(TextEditingController controller, String label) {
+    return TextField(
+      controller: controller,
+      decoration: InputDecoration(
+        labelText: label,
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      ),
+    );
+  }
+
+  /// Widget for the date/time picker
+  Widget _buildDateTimePicker(BuildContext context) {
+    return GestureDetector(
+      onTap: () => _pickDateTime(context),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.grey),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Icon(Icons.calendar_today, color: Colors.blueAccent),
+            Expanded(
+              child: Text(
+                _selectedDateTime == null
+                    ? 'Select Date & Time'
+                    :'${_selectedDateTime!.toLocal()}'.split('.')[0],
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 16),
+              ),
+            ),
+            Icon(Icons.arrow_drop_down, color: Colors.blueAccent),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Toggle switch for Home/Away selection
+  Widget _buildHomeAwayToggle() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        const Text('Game Location:  ', style: TextStyle(fontSize: 16)),
+        Row(
+          children: [
+            const Text('Away'),
+            Switch(
+              value: _homeAway,
+              onChanged: (val) {
+                setState(() {
+                  _homeAway = val;
+                });
+              },
+            ),
+            const Text('Home'),
+          ],
         ),
       ],
     );
