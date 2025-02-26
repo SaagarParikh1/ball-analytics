@@ -1,24 +1,46 @@
 import 'package:flutter/material.dart';
-// The login dialog if you want to show it from anywhere
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '/Widgets/login_popup.dart';
-// The custom navbar
 import '/Widgets/navbar.dart';
+
 class ContactPage extends StatelessWidget {
   const ContactPage({super.key});
 
+  /// Helper function to create section headers
+  Widget sectionHeader(String title) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 20, bottom: 10),
+      child: Text(
+        title,
+        style: const TextStyle(
+          fontSize: 24,
+          fontWeight: FontWeight.bold,
+          color: Color(0xFF15415F),
+        ),
+      ),
+    );
+  }
+
+  /// Helper function for social media links
+  Widget socialMediaIcon(IconData icon, String platform) {
+    return Row(
+      children: [
+        Icon(icon, size: 24, color: const Color(0xFF15415F)),
+        const SizedBox(width: 10),
+        Text(platform, style: const TextStyle(fontSize: 18)),
+      ],
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // Again, use SingleChildScrollView for smaller screens
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // Reusable Navbar
             Navbar(onLoginPressed: () => showLoginDialog(context)),
-            // Main content area
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 180, vertical: 40),
+              padding: const EdgeInsets.symmetric(horizontal: 60, vertical: 40),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -26,107 +48,110 @@ class ContactPage extends StatelessWidget {
                   const Text(
                     "Contact Us",
                     style: TextStyle(
-                      fontSize: 32,
-                      fontFamily: 'Impact',
-                      color: Color(0xFF15415F),
-                    ),
-                  ),
-                  const SizedBox(height: 30),
-
-                  // Email
-                  const Text(
-                    "Email",
-                    style: TextStyle(
-                      fontSize: 24,
-                      fontFamily: 'Impact',
+                      fontSize: 36,
+                      fontWeight: FontWeight.bold,
                       color: Color(0xFF15415F),
                     ),
                   ),
                   const SizedBox(height: 10),
                   const Text(
-                    "• management@ball-analytics.com",
+                    "Have questions? Need support? Want to join our team? We're here to help!",
+                    style: TextStyle(fontSize: 18, color: Colors.black87),
+                  ),
+                  const SizedBox(height: 30),
+
+                  // Email Section
+                  sectionHeader("Email"),
+                  ElevatedButton.icon(
+                    onPressed: () {},
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF15415F),
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                    icon: const Icon(Icons.email),
+                    label: const Text("management@ball-analytics.com"),
+                  ),
+
+                  // Phone Section
+                  sectionHeader("Phone"),
+                  ElevatedButton.icon(
+                    onPressed: () {},
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      foregroundColor: const Color(0xFF15415F),
+                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        side: const BorderSide(color: Color(0xFF15415F)),
+                      ),
+                    ),
+                    icon: const Icon(Icons.phone),
+                    label: const Text("(317)-674-2352"),
+                  ),
+
+                  // Address Section
+                  sectionHeader("Address"),
+                  const Text(
+                    "(Changing Locations, Will Update Soon)",
                     style: TextStyle(fontSize: 18),
                   ),
-                  const SizedBox(height: 30),
 
-                  // Phone
-                  const Text(
-                    "Phone",
-                    style: TextStyle(
-                      fontSize: 24,
-                      fontFamily: 'Impact',
-                      color: Color(0xFF15415F),
-                    ),
+                  // Social Media Section
+                  sectionHeader("Social Media"),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      socialMediaIcon(FontAwesomeIcons.twitter, "X (Twitter)"),
+                      socialMediaIcon(FontAwesomeIcons.instagram, "Instagram"),
+                      socialMediaIcon(FontAwesomeIcons.facebook, "Facebook"),
+                      socialMediaIcon(FontAwesomeIcons.threads, "Threads"),
+                      socialMediaIcon(FontAwesomeIcons.linkedin, "LinkedIn"),
+                    ],
                   ),
-                  const SizedBox(height: 10),
+
+                  // Join the Team Section
+                  sectionHeader("Join the Team"),
                   const Text(
-                    "• (317)-674-2352",
+                    "Interested in working with us? Send us an email!",
                     style: TextStyle(fontSize: 18),
                   ),
-                  const SizedBox(height: 30),
-
-                  // Address
-                  const Text(
-                    "Address",
-                    style: TextStyle(
-                      fontSize: 24,
-                      fontFamily: 'Impact',
-                      color: Color(0xFF15415F),
+                  ElevatedButton.icon(
+                    onPressed: () {},
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF15415F),
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
                     ),
+                    icon: const Icon(Icons.people),
+                    label: const Text("management@ball-analytics.com"),
                   ),
-                  const SizedBox(height: 10),
+
+                  // Feature Suggestions Section
+                  sectionHeader("Feature Suggestions? Need Something Custom?"),
                   const Text(
-                    "• (Changing Locations, Will Update Soon)",
+                    "Let us know how we can improve!",
                     style: TextStyle(fontSize: 18),
                   ),
-                  const SizedBox(height: 30),
-
-                  // Social Media
-                  const Text(
-                    "Social Media",
-                    style: TextStyle(
-                      fontSize: 24,
-                      fontFamily: 'Impact',
-                      color: Color(0xFF15415F),
+                  ElevatedButton.icon(
+                    onPressed: () {},
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      foregroundColor: const Color(0xFF15415F),
+                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        side: const BorderSide(color: Color(0xFF15415F)),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 10),
-                  const Text("• X (Formerly Twitter):", style: TextStyle(fontSize: 18)),
-                  const Text("• Instagram:", style: TextStyle(fontSize: 18)),
-                  const Text("• Facebook:", style: TextStyle(fontSize: 18)),
-                  const Text("• Threads:", style: TextStyle(fontSize: 18)),
-                  const Text("• LinkedIn:", style: TextStyle(fontSize: 18)),
-                  const SizedBox(height: 30),
-
-                  // Join the Team
-                  const Text(
-                    "Join the Team",
-                    style: TextStyle(
-                      fontSize: 24,
-                      fontFamily: 'Impact',
-                      color: Color(0xFF15415F),
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  const Text(
-                    "• management@ball-analytics.com",
-                    style: TextStyle(fontSize: 18),
-                  ),
-                  const SizedBox(height: 30),
-
-                  // Feature Suggestions
-                  const Text(
-                    "Have a Feature We Should Add? Need Something Custom?",
-                    style: TextStyle(
-                      fontSize: 24,
-                      fontFamily: 'Impact',
-                      color: Color(0xFF15415F),
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  const Text(
-                    "• management@ball-analytics.com",
-                    style: TextStyle(fontSize: 18),
+                    icon: const Icon(Icons.lightbulb),
+                    label: const Text("management@ball-analytics.com"),
                   ),
                 ],
               ),

@@ -1,40 +1,37 @@
 import 'package:flutter/material.dart';
-// The login dialog if you want to show it from anywhere
 import '/Widgets/login_popup.dart';
-// The custom navbar
 import '/Widgets/navbar.dart';
-
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
-
 
   Widget contentSection(String title, String description, IconData icon) {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(15),
         boxShadow: [
           BoxShadow(
             color: Colors.black26,
-            blurRadius: 6,
+            blurRadius: 8,
             spreadRadius: 2,
+            offset: const Offset(2, 4),
           ),
         ],
       ),
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(25),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(icon, size: 40, color: const Color(0xFF15415F)),
+              Icon(icon, size: 45, color: const Color(0xFF15415F)),
               const SizedBox(width: 15),
               Expanded(
                 child: Text(
                   title,
                   style: const TextStyle(
-                    fontSize: 26,
+                    fontSize: 28,
                     fontWeight: FontWeight.bold,
                     color: Color(0xFF15415F),
                   ),
@@ -42,10 +39,10 @@ class HomePage extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           Text(
             description,
-            style: const TextStyle(fontSize: 18, color: Colors.black),
+            style: const TextStyle(fontSize: 18, color: Colors.black87),
           ),
         ],
       ),
@@ -59,18 +56,25 @@ class HomePage extends StatelessWidget {
         child: Column(
           children: [
             Navbar(onLoginPressed: () => showLoginDialog(context)),
-            
+
+            /// **🔥 Hero Section**
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 60, horizontal: 30),
-              color: const Color(0xFF15415F),
+              padding: const EdgeInsets.symmetric(vertical: 80, horizontal: 30),
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [Color(0xFF15415F), Color(0xFF1A5C85)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   const Text(
                     "Ball Analytics' Coaching Assistant",
                     style: TextStyle(
-                      fontSize: 36,
+                      fontSize: 40,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
                     ),
@@ -82,26 +86,28 @@ class HomePage extends StatelessWidget {
                     style: TextStyle(fontSize: 20, color: Colors.white70),
                     textAlign: TextAlign.center,
                   ),
-                  const SizedBox(height: 30),
+                  const SizedBox(height: 35),
                   ElevatedButton(
                     onPressed: () {},
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.white,
                       foregroundColor: const Color(0xFF15415F),
-                      padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
-                      textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                      padding: const EdgeInsets.symmetric(horizontal: 35, vertical: 18),
+                      textStyle: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(30),
                       ),
+                      elevation: 5,
                     ),
                     child: const Text("Download Now"),
                   ),
                 ],
               ),
             ),
-            
+
+            /// **📌 Features Section**
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 60, vertical: 60),
+              padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 60),
               child: Column(
                 children: [
                   contentSection(
@@ -109,19 +115,19 @@ class HomePage extends StatelessWidget {
                     'Streamline your coaching workflow and focus on what truly matters — coaching your team on the field. Our all-in-one platform lets you collaborate with multiple coaches, build playbooks from scratch, analyze game film seamlessly, and generate practice scripts and game plans effortlessly.',
                     Icons.sports,
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 25),
                   contentSection(
                     'Less Clicking, More Coaching',
                     'No more wrestling with complicated data or spending hours on endless spreadsheets. Our intuitive tools let you mark up film quickly, apply insights directly from your custom playbook, and export your annotations to platforms like Hudl, Thundercloud XOS, and more.',
                     Icons.analytics,
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 25),
                   contentSection(
                     'A Return to What Matters',
                     'Tired of software that’s heavy on analytics and light on practical application? We’re cutting out the fluff to bring you what you actually need: a streamlined coaching assistant that aligns with the way you work.',
                     Icons.tune,
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 25),
                   contentSection(
                     'See It in Action',
                     'Watch our quick tutorial to discover how seamlessly we integrate with your current film tools, efficiently help you build your playbook, and smoothly design scripts and call sheets—so you spend less time behind a screen and more time coaching on the field.',
@@ -130,26 +136,53 @@ class HomePage extends StatelessWidget {
                 ],
               ),
             ),
-            
+
+            /// **🎥 Video Demo Section**
             const SizedBox(height: 40),
             Center(
               child: Container(
                 width: 600,
-                height: 250,
+                height: 300,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF0F0F0),
-                  border: Border.all(color: const Color(0xFF15415F), width: 2),
+                  color: Colors.black,
+                  border: Border.all(color: Colors.white, width: 3),
                   borderRadius: BorderRadius.circular(20),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black45,
+                      blurRadius: 10,
+                      spreadRadius: 2,
+                    ),
+                  ],
                 ),
-                child: const Center(
-                  child: Text(
-                    "Video Demo Placeholder",
-                    style: TextStyle(fontSize: 22, color: Color(0xFF15415F)),
-                  ),
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    const Icon(
+                      Icons.play_circle_fill,
+                      color: Colors.white,
+                      size: 80,
+                    ),
+                    Positioned(
+                      bottom: 15,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
+                        decoration: BoxDecoration(
+                          color: Colors.black54,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: const Text(
+                          "Watch Demo",
+                          style: TextStyle(fontSize: 18, color: Colors.white),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
-            
+
+            /// **🚀 CTA Section**
             const SizedBox(height: 50),
             Center(
               child: ElevatedButton(
@@ -157,22 +190,25 @@ class HomePage extends StatelessWidget {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF15415F),
                   foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 20),
-                  textStyle: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 22),
+                  textStyle: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(30),
                   ),
+                  elevation: 8,
                 ),
                 child: const Text("Get Started Now"),
               ),
             ),
-            const SizedBox(height: 30),
+
+            /// **⚡ Footer**
+            const SizedBox(height: 40),
             Container(
-              color:const Color.fromARGB(255, 16, 50, 73),
+              color: const Color(0xFF103249),
               padding: const EdgeInsets.all(20),
               child: const Center(
                 child: Text(
-                  "© 2024 Ball Analytics. All rights reserved.",
+                  "© 2025 Ball Analytics. All rights reserved.",
                   style: TextStyle(color: Colors.white70, fontSize: 14),
                 ),
               ),
