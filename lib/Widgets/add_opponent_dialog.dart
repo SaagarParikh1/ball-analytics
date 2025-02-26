@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import '/Models/opponent_data.dart';
 import '/Services/opponent_services.dart';
 
-
 /// A widget that shows an AlertDialog to create a new Opponent.
 class AddOpponentDialog extends StatefulWidget {
   final OpponentService opponentService;
@@ -25,37 +24,46 @@ class _AddOpponentDialogState extends State<AddOpponentDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Create a new Opponent'),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+      title: const Text(
+        'Create a New Opponent',
+        style: TextStyle(fontWeight: FontWeight.bold),
+      ),
       content: SingleChildScrollView(
-        child: Column(
-          children: [
-            TextField(
-              controller: _nameCtrl,
-              decoration: const InputDecoration(labelText: 'Opponent Name'),
-            ),
-            TextField(
-              controller: _yearCtrl,
-              decoration: const InputDecoration(labelText: 'Year'),
-            ),
-          ],
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildTextField(_nameCtrl, 'Opponent Name'),
+              const SizedBox(height: 12),
+              _buildTextField(_yearCtrl, 'Year'),
+            ],
+          ),
         ),
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: const Text('Cancel', style: TextStyle(color: Colors.red)),
         ),
         ElevatedButton(
           onPressed: () async {
+            if (_nameCtrl.text.trim().isEmpty || _yearCtrl.text.trim().isEmpty) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Please fill in all fields')),
+              );
+              return;
+            }
+
             final opponent = OpponentData(
               name: _nameCtrl.text.trim(),
               year: _yearCtrl.text.trim(),
             );
+
             try {
               await widget.opponentService.createOpponent(opponent);
-              // Close dialog
               Navigator.of(context).pop();
-              // Call the callback to refresh the list in the parent
               widget.onOpponentAdded();
             } catch (e) {
               print('Error creating opponent: $e');
@@ -65,6 +73,18 @@ class _AddOpponentDialogState extends State<AddOpponentDialog> {
           child: const Text('Create'),
         ),
       ],
+    );
+  }
+
+  /// Helper function to create text fields with padding and rounded borders
+  Widget _buildTextField(TextEditingController controller, String label) {
+    return TextField(
+      controller: controller,
+      decoration: InputDecoration(
+        labelText: label,
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      ),
     );
   }
 }
