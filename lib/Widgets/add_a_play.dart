@@ -3,8 +3,10 @@
 
 import 'package:flutter/material.dart';
 import '/Models/offensive_data.dart';
+import 'package:provider/provider.dart';
 import '/Services/offensive_services.dart';
 import '/Services/team_services.dart';
+import '/Controllers/offensive_controller.dart';
 
 class AddPlayDialog extends StatefulWidget {
   final OffensiveDataService offensiveDataService = OffensiveDataService();
@@ -69,6 +71,7 @@ class _AddPlayDialogState extends State<AddPlayDialog> {
 
       try {
         await widget.offensiveDataService.createOffensivePlay(newPlay);
+        Provider.of<OffensiveController>(context, listen: false).fetchOffensiveData();
         Navigator.of(context).pop();
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Play Saved Successfully!')),
@@ -77,6 +80,7 @@ class _AddPlayDialogState extends State<AddPlayDialog> {
         print('Error creating play: $e');
         Navigator.of(context).pop();
       }
+      
     }
   }
 

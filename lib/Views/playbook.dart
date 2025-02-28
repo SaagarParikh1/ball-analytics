@@ -150,7 +150,9 @@ class PlaybookPage extends StatelessWidget {
                                 return AddPlayDialog(
                                 );
                               },
-                            );
+                            ).then((_) {
+                            controller.fetchOffensiveData(); // ✅ Refresh after closing dialog
+                          });
                           },
                           child: const Text('Add Play'),
                         ),
