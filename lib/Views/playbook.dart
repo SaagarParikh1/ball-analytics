@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 // 1.2 IMPORT CONTROLLERS
 import '/Controllers/offensive_controller.dart';
+import '/Models/offensive_data.dart'; 
 // 1.3 IMPORT WIDGETS
 import '/Widgets/appnavbar.dart';
 import '/Widgets/add_a_play.dart';
@@ -72,7 +73,9 @@ class PlaybookPage extends StatelessWidget {
                                           IconButton(
                                             icon: const Icon(Icons.edit, color: Colors.blue),
                                             onPressed: () {
-                                              _showEditDialog(context, play);
+                                              if (play != null) {
+                                                _showEditDialog(context, play!, controller);
+                                              }
                                             },
                                           ),
                                           IconButton(
@@ -151,62 +154,86 @@ class PlaybookPage extends StatelessWidget {
     );
   }
 
-  void _showEditDialog(BuildContext context, dynamic play) {
-    TextEditingController personnelController = TextEditingController(text: play?.personnel ?? '');
-    TextEditingController formationController = TextEditingController(text: play?.formation ?? '');
-    TextEditingController adjustmentController = TextEditingController(text: play?.adjustment ?? '');
-    TextEditingController shiftController = TextEditingController(text: play?.shift ?? '');
-    TextEditingController motionController = TextEditingController(text: play?.motion ?? '');
-    TextEditingController runController = TextEditingController(text: play?.run ?? '');
-    TextEditingController protectionController = TextEditingController(text: play?.protection ?? '');
-    TextEditingController passController = TextEditingController(text: play?.pass ?? '');
-    TextEditingController specialController = TextEditingController(text: play?.special ?? '');
+void _showEditDialog(BuildContext context, OffensiveData play, OffensiveController controller) {
+  // Initialize controllers with current play data
+  final TextEditingController personnelController = TextEditingController(text: play.personnel);
+  final TextEditingController formationController = TextEditingController(text: play.formation);
+  final TextEditingController adjustmentController = TextEditingController(text: play.adjustment);
+  final TextEditingController shiftController = TextEditingController(text: play.shift);
+  final TextEditingController motionController = TextEditingController(text: play.motion);
+  final TextEditingController runController = TextEditingController(text: play.run);
+  final TextEditingController protectionController = TextEditingController(text: play.protection);
+  final TextEditingController passController = TextEditingController(text: play.pass);
+  final TextEditingController specialController = TextEditingController(text: play.special);
 
-    showDialog(
-      context: context,
-      builder: (ctx) {
-        return AlertDialog(
-          title: const Text('Edit Play'),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TextFormField(controller: personnelController, decoration: const InputDecoration(labelText: 'Personnel')),
-                TextFormField(controller: formationController, decoration: const InputDecoration(labelText: 'Formation')),
-                TextFormField(controller: adjustmentController, decoration: const InputDecoration(labelText: 'Adjustment')),
-                TextFormField(controller: shiftController, decoration: const InputDecoration(labelText: 'Shift')),
-                TextFormField(controller: motionController, decoration: const InputDecoration(labelText: 'Motion')),
-                TextFormField(controller: runController, decoration: const InputDecoration(labelText: 'Run')),
-                TextFormField(controller: protectionController, decoration: const InputDecoration(labelText: 'Protection')),
-                TextFormField(controller: passController, decoration: const InputDecoration(labelText: 'Pass')),
-                TextFormField(controller: specialController, decoration: const InputDecoration(labelText: 'Special')),
-              ],
-            ),
+  showDialog(
+    context: context,
+    builder: (ctx) {
+      return AlertDialog(
+        title: const Text('Edit Play'),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _buildTextField(personnelController, "Personnel"),
+              _buildTextField(formationController, "Formation"),
+              _buildTextField(adjustmentController, "Adjustment"),
+              _buildTextField(shiftController, "Shift"),
+              _buildTextField(motionController, "Motion"),
+              _buildTextField(runController, "Run"),
+              _buildTextField(protectionController, "Protection"),
+              _buildTextField(passController, "Pass"),
+              _buildTextField(specialController, "Special"),
+            ],
           ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(ctx).pop(),
-              child: const Text('Cancel'),
-            ),
-            ElevatedButton(
-              onPressed: () {
-                play.personnel = personnelController.text;
-                play.formation = formationController.text;
-                play.adjustment = adjustmentController.text;
-                play.shift = shiftController.text;
-                play.motion = motionController.text;
-                play.run = runController.text;
-                play.protection = protectionController.text;
-                play.pass = passController.text;
-                play.special = specialController.text;
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text('Cancel'),
+          ),
+          ElevatedButton(
+            onPressed: () async {
+              // ✅ Create a new updated play object
+              final updatedPlay = OffensiveData(
+                id: play.id, // Keep original ID
+                personnel: personnelController.text.trim(),
+                formation: formationController.text.trim(),
+                adjustment: adjustmentController.text.trim(),
+                shift: shiftController.text.trim(),
+                motion: motionController.text.trim(),
+                run: runController.text.trim(),
+                protection: protectionController.text.trim(),
+                pass: passController.text.trim(),
+                special: specialController.text.trim(),
+                team_id: play.team_id, // Keep original team ID
+              );
 
-                Navigator.of(ctx).pop();
-              },
-              child: const Text('Save'),
-            ),
-          ],
-        );
-      },
-    );
-  }
+              await controller.offensiveViewModel.updateOffensivePlay(updatedPlay); // ✅ Update in Supabase
+              await controller.fetchOffensiveData(); // ✅ Refresh table
+              Navigator.of(ctx).pop(); // ✅ Close dialog
+            },
+            child: const Text("Save Changes"),
+          ),
+        ],
+      );
+    },
+  );
+}
+
+// Helper for text field styling
+Widget _buildTextField(TextEditingController controller, String label) {
+  return Padding(
+    padding: const EdgeInsets.symmetric(vertical: 6.0),
+    child: TextField(
+      controller: controller,
+      decoration: InputDecoration(
+        labelText: label,
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      ),
+    ),
+  );
+}
+
 }
