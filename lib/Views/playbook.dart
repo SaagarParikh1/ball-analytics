@@ -6,7 +6,7 @@ import '/Widgets/appnavbar.dart';
 import '/Widgets/add_a_play.dart';
 import '/Widgets/add_a_defensive_play.dart';
 import '/Widgets/add_a_component.dart';
-import '/Widgets/add_a_component.dart';
+import '/Widgets/add_a_defensive_component.dart';
 
 class PlaybookPage extends StatefulWidget {
   const PlaybookPage({Key? key}) : super(key: key);
@@ -299,7 +299,7 @@ class _PlaybookPageState extends State<PlaybookPage> {
                         onPressed: () {
                           showDialog(
                             context: context,
-                            builder: (context) => AddComponentDialog(),
+                            builder: (context) => AddDefensiveComponentDialog(),
                           );
                         },
                         child: const Text('Add Component'),
