@@ -1,6 +1,3 @@
-// add_a_play.dart (FOLDER LOCATION)
-// This dialog lets the user enter play details and save them to Supabase.
-
 import 'package:flutter/material.dart';
 import '/Models/offensive_data.dart';
 import 'package:provider/provider.dart';
@@ -33,6 +30,18 @@ class _AddPlayDialogState extends State<AddPlayDialog> {
   final TextEditingController _protectionController = TextEditingController();
   final TextEditingController _passController = TextEditingController();
   final TextEditingController _specialController = TextEditingController();
+
+  // Sample lists of suggestions.
+  // Replace these with your dynamic lists if available.
+  final List<String> _personnelOptions = ['Personnel A', 'Personnel B', 'Personnel C'];
+  final List<String> _formationOptions = ['Formation X', 'Formation Y', 'Formation Z'];
+  final List<String> _adjustmentOptions = ['Adjustment 1', 'Adjustment 2'];
+  final List<String> _shiftOptions = ['Shift Alpha', 'Shift Beta'];
+  final List<String> _motionOptions = ['Motion One', 'Motion Two'];
+  final List<String> _runOptions = ['Run Option 1', 'Run Option 2'];
+  final List<String> _protectionOptions = ['Protection A', 'Protection B'];
+  final List<String> _passOptions = ['Pass A', 'Pass B'];
+  final List<String> _specialOptions = ['Special A', 'Special B'];
 
   @override
   void initState() {
@@ -80,35 +89,126 @@ class _AddPlayDialogState extends State<AddPlayDialog> {
         print('Error creating play: $e');
         Navigator.of(context).pop();
       }
-      
     }
+  }
+
+  /// Helper method that builds an autocomplete field.
+  /// The user can select a suggestion or type a custom value.
+  Widget _buildAutoCompleteField(
+      TextEditingController controller, String label, List<String> options,
+      [bool isRequired = false]) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6.0),
+      child: Autocomplete<String>(
+        optionsBuilder: (TextEditingValue textEditingValue) {
+          // When the field is empty, show all options.
+          if (textEditingValue.text == '') {
+            return options;
+          }
+          return options.where((String option) => option
+              .toLowerCase()
+              .contains(textEditingValue.text.toLowerCase()));
+        },
+
+        optionsViewBuilder: (BuildContext context,
+          AutocompleteOnSelected<String> onSelected, Iterable<String> options) {
+        return Align(
+          alignment: Alignment.topLeft,
+          child: Material(
+            elevation: 4.0,
+            child: Container(
+              width: 150, // Fixed width for the dropdown
+              height: 100,
+              child: ListView.builder(
+                padding: EdgeInsets.zero,
+                itemCount: options.length,
+                itemBuilder: (BuildContext context, int index) {
+                  final String option = options.elementAt(index);
+                  return ListTile(
+                    title: Text(
+                      option,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    onTap: () {
+                      onSelected(option);
+                    },
+                  );
+                },
+              ),
+            ),
+          ),
+        );
+      },
+        onSelected: (String selection) {
+          controller.text = selection;
+        },
+        fieldViewBuilder: (
+          BuildContext context,
+          TextEditingController textEditingController,
+          FocusNode focusNode,
+          VoidCallback onFieldSubmitted,
+        ) {
+          // Ensure the initial value is set.
+          textEditingController.text = controller.text;
+          return TextFormField(
+            controller: textEditingController,
+            focusNode: focusNode,
+            decoration: InputDecoration(
+              labelText: label,
+              border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10)),
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            ),
+            validator: isRequired
+                ? (value) =>
+                    (value == null || value.isEmpty)
+                        ? 'Please enter $label'
+                        : null
+                : null,
+          );
+        },
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+      shape:
+          RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
       title: const Text(
         'Add New Play',
         style: TextStyle(fontWeight: FontWeight.bold),
       ),
       content: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8.0),
+          padding:
+              const EdgeInsets.symmetric(horizontal: 8.0),
           child: Form(
             key: _formKey,
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment:
+                  CrossAxisAlignment.start,
               children: [
-                _buildTextField(_personnelController, 'Personnel', true),
-                _buildTextField(_formationController, 'Formation'),
-                _buildTextField(_adjustmentController, 'Adjustment'),
-                _buildTextField(_shiftController, 'Shift'),
-                _buildTextField(_motionController, 'Motion'),
-                _buildTextField(_runController, 'Run'),
-                _buildTextField(_protectionController, 'Protection'),
-                _buildTextField(_passController, 'Pass'),
-                _buildTextField(_specialController, 'Special'),
+                _buildAutoCompleteField(
+                    _personnelController, 'Personnel', _personnelOptions, true),
+                _buildAutoCompleteField(
+                    _formationController, 'Formation', _formationOptions),
+                _buildAutoCompleteField(
+                    _adjustmentController, 'Adjustment', _adjustmentOptions),
+                _buildAutoCompleteField(
+                    _shiftController, 'Shift', _shiftOptions),
+                _buildAutoCompleteField(
+                    _motionController, 'Motion', _motionOptions),
+                _buildAutoCompleteField(
+                    _runController, 'Run', _runOptions),
+                _buildAutoCompleteField(
+                    _protectionController, 'Protection', _protectionOptions),
+                _buildAutoCompleteField(
+                    _passController, 'Pass', _passOptions),
+                _buildAutoCompleteField(
+                    _specialController, 'Special', _specialOptions),
               ],
             ),
           ),
@@ -116,32 +216,18 @@ class _AddPlayDialogState extends State<AddPlayDialog> {
       ),
       actions: [
         TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel', style: TextStyle(color: Colors.red)),
+          onPressed: () =>
+              Navigator.of(context).pop(),
+          child: const Text(
+            'Cancel',
+            style: TextStyle(color: Colors.red),
+          ),
         ),
         ElevatedButton(
           onPressed: _savePlay,
           child: const Text('Save'),
         ),
       ],
-    );
-  }
-
-  /// Helper method to create text fields with consistent styling
-  Widget _buildTextField(TextEditingController controller, String label, [bool isRequired = false]) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6.0),
-      child: TextFormField(
-        controller: controller,
-        decoration: InputDecoration(
-          labelText: label,
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
-          contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        ),
-        validator: isRequired
-            ? (value) => (value == null || value.isEmpty) ? 'Please enter $label' : null
-            : null,
-      ),
     );
   }
 }

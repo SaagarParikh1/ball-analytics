@@ -1,4 +1,3 @@
-// add_a_defensive_play.dart
 import 'package:flutter/material.dart';
 import '/Models/defensive_data.dart';
 import 'package:provider/provider.dart';
@@ -29,6 +28,15 @@ class _AddDefensivePlayDialogState extends State<AddDefensivePlayDialog> {
   final TextEditingController _blitzController = TextEditingController();
   final TextEditingController _coverageController = TextEditingController();
   final TextEditingController _specialController = TextEditingController();
+
+  // Sample lists of suggestions.
+  final List<String> _schemeOptions = ['Scheme A', 'Scheme B', 'Scheme C'];
+  final List<String> _boxOptions = ['Box 1', 'Box 2', 'Box 3'];
+  final List<String> _frontOptions = ['Front A', 'Front B', 'Front C'];
+  final List<String> _stuntOptions = ['Stunt 1', 'Stunt 2'];
+  final List<String> _blitzOptions = ['Blitz 1', 'Blitz 2'];
+  final List<String> _coverageOptions = ['Coverage A', 'Coverage B'];
+  final List<String> _specialOptions = ['Special A', 'Special B'];
 
   @override
   void initState() {
@@ -77,10 +85,85 @@ class _AddDefensivePlayDialogState extends State<AddDefensivePlayDialog> {
     }
   }
 
+  /// Helper method that builds an autocomplete field.
+  /// The user can select a suggestion or type a custom value.
+  Widget _buildAutoCompleteField(
+      TextEditingController controller, String label, List<String> options,
+      [bool isRequired = false]) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6.0),
+      child: Autocomplete<String>(
+        optionsBuilder: (TextEditingValue textEditingValue) {
+          // When the field is empty, show all options.
+          if (textEditingValue.text == '') {
+            return options;
+          }
+          return options.where((String option) =>
+              option.toLowerCase().contains(textEditingValue.text.toLowerCase()));
+        },
+        optionsViewBuilder: (BuildContext context,
+            AutocompleteOnSelected<String> onSelected, Iterable<String> options) {
+          return Align(
+            alignment: Alignment.topLeft,
+            child: Material(
+              elevation: 4.0,
+              child: Container(
+                width: 150, // Fixed width for the dropdown
+                height: 100,
+                child: ListView.builder(
+                  padding: EdgeInsets.zero,
+                  itemCount: options.length,
+                  itemBuilder: (BuildContext context, int index) {
+                    final String option = options.elementAt(index);
+                    return ListTile(
+                      title: Text(
+                        option,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      onTap: () {
+                        onSelected(option);
+                      },
+                    );
+                  },
+                ),
+              ),
+            ),
+          );
+        },
+        onSelected: (String selection) {
+          controller.text = selection;
+        },
+        fieldViewBuilder: (BuildContext context,
+            TextEditingController textEditingController,
+            FocusNode focusNode,
+            VoidCallback onFieldSubmitted) {
+          // Ensure the initial value is set.
+          textEditingController.text = controller.text;
+          return TextFormField(
+            controller: textEditingController,
+            focusNode: focusNode,
+            decoration: InputDecoration(
+              labelText: label,
+              border:
+                  OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            ),
+            validator: isRequired
+                ? (value) =>
+                    (value == null || value.isEmpty) ? 'Please enter $label' : null
+                : null,
+          );
+        },
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+      shape:
+          RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
       title: const Text(
         'Add New Defensive Play',
         style: TextStyle(fontWeight: FontWeight.bold),
@@ -93,13 +176,13 @@ class _AddDefensivePlayDialogState extends State<AddDefensivePlayDialog> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildTextField(_schemeController, 'Scheme', true),
-                _buildTextField(_boxController, 'Box', true),
-                _buildTextField(_frontController, 'Front', true),
-                _buildTextField(_stuntController, 'Stunt', true),
-                _buildTextField(_blitzController, 'Blitz', true),
-                _buildTextField(_coverageController, 'Coverage', true),
-                _buildTextField(_specialController, 'Special'),
+                _buildAutoCompleteField(_schemeController, 'Scheme', _schemeOptions, true),
+                _buildAutoCompleteField(_boxController, 'Box', _boxOptions, true),
+                _buildAutoCompleteField(_frontController, 'Front', _frontOptions, true),
+                _buildAutoCompleteField(_stuntController, 'Stunt', _stuntOptions, true),
+                _buildAutoCompleteField(_blitzController, 'Blitz', _blitzOptions, true),
+                _buildAutoCompleteField(_coverageController, 'Coverage', _coverageOptions, true),
+                _buildAutoCompleteField(_specialController, 'Special', _specialOptions),
               ],
             ),
           ),
@@ -115,28 +198,6 @@ class _AddDefensivePlayDialogState extends State<AddDefensivePlayDialog> {
           child: const Text('Save'),
         ),
       ],
-    );
-  }
-
-  /// Helper method to create text fields with consistent styling.
-  Widget _buildTextField(TextEditingController controller, String label,
-      [bool isRequired = false]) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6.0),
-      child: TextFormField(
-        controller: controller,
-        decoration: InputDecoration(
-          labelText: label,
-          border:
-              OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
-          contentPadding:
-              const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        ),
-        validator: isRequired
-            ? (value) =>
-                (value == null || value.isEmpty) ? 'Please enter $label' : null
-            : null,
-      ),
     );
   }
 }
