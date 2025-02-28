@@ -1,11 +1,11 @@
-// playbook.dart
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '/Controllers/offensive_controller.dart';
-import '/Controllers/defensive_controller.dart';  // Add this import for defensive data
+import '/Controllers/defensive_controller.dart'; // defensive controller import
 import '/Widgets/appnavbar.dart';
 import '/Widgets/add_a_play.dart';
+import '/Widgets/add_a_defensive_play.dart';
+import '/Widgets/add_a_component.dart';
 import '/Widgets/add_a_component.dart';
 
 class PlaybookPage extends StatefulWidget {
@@ -15,277 +15,308 @@ class PlaybookPage extends StatefulWidget {
   _PlaybookPageState createState() => _PlaybookPageState();
 }
 
-class _PlaybookPageState extends State<PlaybookPage> with SingleTickerProviderStateMixin {
-  late TabController _tabController;
-
-  @override
-  void initState() {
-    super.initState();
-    _tabController = TabController(length: 2, vsync: this);
-  }
+class _PlaybookPageState extends State<PlaybookPage> {
+  // Use a boolean to determine which view is active: true = offense, false = defense.
+  bool _isOffense = true;
+  // For the ToggleButtons, we maintain a list of booleans.
+  List<bool> _selectedToggle = [true, false];
 
   @override
   Widget build(BuildContext context) {
-    return DefaultTabController(
-      length: 2,
-      child: Scaffold(
-        appBar: AppBar(
-          title: const Text('Playbook'),
-          bottom: TabBar(
-            controller: _tabController,
-            tabs: const [
-              Tab(text: 'Offensive'),
-              Tab(text: 'Defensive'),
-            ],
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Playbook'),
+      ),
+      body: Column(
+        children: [
+          // Your custom appnavbar stays at the top.
+          const AppNavbar(),
+          // Place the toggle switch below the appnavbar, aligned to the right.
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                ToggleButtons(
+                  borderRadius: BorderRadius.circular(8),
+                  constraints: const BoxConstraints(minHeight: 36, minWidth: 80),
+                  isSelected: _selectedToggle,
+                  onPressed: (index) {
+                    setState(() {
+                      // Update selection: first button for offense, second for defense.
+                      for (int i = 0; i < _selectedToggle.length; i++) {
+                        _selectedToggle[i] = i == index;
+                      }
+                      _isOffense = index == 0;
+                    });
+                  },
+                  children: const [
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 12),
+                      child: Text('Offense'),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 12),
+                      child: Text('Defense'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
-        ),
-        body: TabBarView(
-          controller: _tabController,
-          children: [
-            // Offensive Tab
-            ChangeNotifierProvider<OffensiveController>(
-              create: (_) => OffensiveController()..fetchOffensiveData(),
-              child: Consumer<OffensiveController>(
-                builder: (context, controller, child) {
-                  return SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        const AppNavbar(),
-                        Padding(
-                          padding: const EdgeInsets.all(20.0),
-                          child: SingleChildScrollView(
-                            scrollDirection: Axis.horizontal,
-                            child: DataTable(
-                              columns: const [
-                                DataColumn(label: Text('Personnel')),
-                                DataColumn(label: Text('Formation')),
-                                DataColumn(label: Text('Adjustment')),
-                                DataColumn(label: Text('Shift')),
-                                DataColumn(label: Text('Motion')),
-                                DataColumn(label: Text('Run')),
-                                DataColumn(label: Text('Protection')),
-                                DataColumn(label: Text('Pass')),
-                                DataColumn(label: Text('Special')),
-                                DataColumn(label: Text('Actions')),
-                              ],
-                              rows: controller.offense.isNotEmpty
-                                  ? controller.offense.map((play) {
-                                      return DataRow(
-                                        cells: [
-                                          DataCell(Text(play?.personnel ?? '')),
-                                          DataCell(Text(play?.formation ?? '')),
-                                          DataCell(Text(play?.adjustment ?? '')),
-                                          DataCell(Text(play?.shift ?? '')),
-                                          DataCell(Text(play?.motion ?? '')),
-                                          DataCell(Text(play?.run ?? '')),
-                                          DataCell(Text(play?.protection ?? '')),
-                                          DataCell(Text(play?.pass ?? '')),
-                                          DataCell(Text(play?.special ?? '')),
-                                          DataCell(
-                                            Row(
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: [
-                                                IconButton(
-                                                  icon: const Icon(Icons.edit, color: Colors.blue),
-                                                  onPressed: () {
-                                                    _showEditDialog(context, play);
-                                                  },
-                                                ),
-                                                IconButton(
-                                                  icon: const Icon(Icons.delete, color: Colors.red),
-                                                  onPressed: () {
-                                                    showDialog(
-                                                      context: context,
-                                                      builder: (ctx) {
-                                                        return AlertDialog(
-                                                          title: const Text('Delete Play'),
-                                                          content: const Text('Are you sure you want to delete this play?'),
-                                                          actions: [
-                                                            TextButton(
-                                                              onPressed: () => Navigator.of(ctx).pop(),
-                                                              child: const Text('Cancel'),
-                                                            ),
-                                                            ElevatedButton(
-                                                              onPressed: () async {
-                                                                await controller.deletePlay(play!.id!);
-                                                                Navigator.of(ctx).pop();
-                                                              },
-                                                              child: const Text('Delete'),
-                                                            ),
-                                                          ],
-                                                        );
-                                                      },
-                                                    );
-                                                  },
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ],
-                                      );
-                                    }).toList()
-                                  : [],
-                            ),
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(20.0),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: [
-                              ElevatedButton(
-                                onPressed: () {
-                                  showDialog(
-                                    context: context,
-                                    builder: (ctx) => AddPlayDialog(),
-                                  ).then((_) {
-                                    controller.fetchOffensiveData();
-                                  });
-                                },
-                                child: const Text('Add Play'),
-                              ),
-                              ElevatedButton(
-                                onPressed: () {
-                                  showDialog(
-                                    context: context,
-                                    builder: (context) => AddComponentDialog(),
-                                  );
-                                },
-                                child: const Text('Add Component'),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                },
-              ),
-            ),
-            // Defensive Tab
-            ChangeNotifierProvider<DefensiveController>(
-              create: (_) => DefensiveController()..fetchDefensiveData(),
-              child: Consumer<DefensiveController>(
-                builder: (context, controller, child) {
-                  return SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        const AppNavbar(),
-                        Padding(
-                          padding: const EdgeInsets.all(20.0),
-                          child: SingleChildScrollView(
-                            scrollDirection: Axis.horizontal,
-                            child: DataTable(
-                              columns: const [
-                                DataColumn(label: Text('Scheme')),
-                                DataColumn(label: Text('Box')),
-                                DataColumn(label: Text('Front')),
-                                DataColumn(label: Text('Stunt')),
-                                DataColumn(label: Text('Blitz')),
-                                DataColumn(label: Text('Coverage')),
-                                DataColumn(label: Text('Special')),
-                                DataColumn(label: Text('Actions')),
-                              ],
-                              rows: controller.defense.isNotEmpty
-                                  ? controller.defense.map((play) {
-                                      return DataRow(
-                                        cells: [
-                                          DataCell(Text(play?.scheme ?? '')),
-                                          DataCell(Text(play?.box ?? '')),
-                                          DataCell(Text(play?.front ?? '')),
-                                          DataCell(Text(play?.stunt ?? '')),
-                                          DataCell(Text(play?.blitz ?? '')),
-                                          DataCell(Text(play?.coverage ?? '')),
-                                          DataCell(Text(play?.special ?? '')),
-                                          DataCell(
-                                            Row(
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: [
-                                                IconButton(
-                                                  icon: const Icon(Icons.edit, color: Colors.blue),
-                                                  onPressed: () {
-                                                    _showEditDefensiveDialog(context, play);
-                                                  },
-                                                ),
-                                                IconButton(
-                                                  icon: const Icon(Icons.delete, color: Colors.red),
-                                                  onPressed: () {
-                                                    showDialog(
-                                                      context: context,
-                                                      builder: (ctx) {
-                                                        return AlertDialog(
-                                                          title: const Text('Delete Play'),
-                                                          content: const Text('Are you sure you want to delete this play?'),
-                                                          actions: [
-                                                            TextButton(
-                                                              onPressed: () => Navigator.of(ctx).pop(),
-                                                              child: const Text('Cancel'),
-                                                            ),
-                                                            ElevatedButton(
-                                                              onPressed: () async {
-                                                                await controller.deletePlay(play!.id!);
-                                                                Navigator.of(ctx).pop();
-                                                              },
-                                                              child: const Text('Delete'),
-                                                            ),
-                                                          ],
-                                                        );
-                                                      },
-                                                    );
-                                                  },
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ],
-                                      );
-                                    }).toList()
-                                  : [],
-                            ),
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(20.0),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: [
-                              ElevatedButton(
-                                onPressed: () {
-                                  showDialog(
-                                    context: context,
-                                    builder: (ctx) => AddPlayDialog(),
-                                  ).then((_) {
-                                    controller.fetchDefensiveData();
-                                  });
-                                },
-                                child: const Text('Add Play'),
-                              ),
-                              ElevatedButton(
-                                onPressed: () {
-                                  showDialog(
-                                    context: context,
-                                    builder: (context) => AddComponentDialog(),
-                                  );
-                                },
-                                child: const Text('Add Component'),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                },
-              ),
-            ),
-          ],
-        ),
+          // Expanded area that shows the offensive or defensive view based on toggle.
+          Expanded(
+            child: _isOffense ? _buildOffensiveView() : _buildDefensiveView(),
+          ),
+        ],
       ),
     );
   }
 
+  Widget _buildOffensiveView() {
+    return ChangeNotifierProvider<OffensiveController>(
+      create: (_) => OffensiveController()..fetchOffensiveData(),
+      child: Consumer<OffensiveController>(
+        builder: (context, controller, child) {
+          return SingleChildScrollView(
+            child: Column(
+              children: [
+                // Offensive DataTable
+                Padding(
+                  padding: const EdgeInsets.all(20.0),
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: DataTable(
+                      columns: const [
+                        DataColumn(label: Text('Personnel')),
+                        DataColumn(label: Text('Formation')),
+                        DataColumn(label: Text('Adjustment')),
+                        DataColumn(label: Text('Shift')),
+                        DataColumn(label: Text('Motion')),
+                        DataColumn(label: Text('Run')),
+                        DataColumn(label: Text('Protection')),
+                        DataColumn(label: Text('Pass')),
+                        DataColumn(label: Text('Special')),
+                        DataColumn(label: Text('Actions')),
+                      ],
+                      rows: controller.offense.isNotEmpty
+                          ? controller.offense.map((play) {
+                              return DataRow(
+                                cells: [
+                                  DataCell(Text(play?.personnel ?? '')),
+                                  DataCell(Text(play?.formation ?? '')),
+                                  DataCell(Text(play?.adjustment ?? '')),
+                                  DataCell(Text(play?.shift ?? '')),
+                                  DataCell(Text(play?.motion ?? '')),
+                                  DataCell(Text(play?.run ?? '')),
+                                  DataCell(Text(play?.protection ?? '')),
+                                  DataCell(Text(play?.pass ?? '')),
+                                  DataCell(Text(play?.special ?? '')),
+                                  DataCell(
+                                    Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        IconButton(
+                                          icon: const Icon(Icons.edit, color: Colors.blue),
+                                          onPressed: () {
+                                            _showEditDialog(context, play);
+                                          },
+                                        ),
+                                        IconButton(
+                                          icon: const Icon(Icons.delete, color: Colors.red),
+                                          onPressed: () {
+                                            showDialog(
+                                              context: context,
+                                              builder: (ctx) {
+                                                return AlertDialog(
+                                                  title: const Text('Delete Play'),
+                                                  content: const Text('Are you sure you want to delete this play?'),
+                                                  actions: [
+                                                    TextButton(
+                                                      onPressed: () => Navigator.of(ctx).pop(),
+                                                      child: const Text('Cancel'),
+                                                    ),
+                                                    ElevatedButton(
+                                                      onPressed: () async {
+                                                        await controller.deletePlay(play!.id!);
+                                                        Navigator.of(ctx).pop();
+                                                      },
+                                                      child: const Text('Delete'),
+                                                    ),
+                                                  ],
+                                                );
+                                              },
+                                            );
+                                          },
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              );
+                            }).toList()
+                          : [],
+                    ),
+                  ),
+                ),
+                // Buttons for adding a play or component.
+                Padding(
+                  padding: const EdgeInsets.all(20.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      ElevatedButton(
+                        onPressed: () {
+                          showDialog(
+                            context: context,
+                            builder: (ctx) => AddPlayDialog(),
+                          ).then((_) {
+                            controller.fetchOffensiveData();
+                          });
+                        },
+                        child: const Text('Add Play'),
+                      ),
+                      ElevatedButton(
+                        onPressed: () {
+                          showDialog(
+                            context: context,
+                            builder: (context) => AddComponentDialog(),
+                          );
+                        },
+                        child: const Text('Add Component'),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildDefensiveView() {
+    return ChangeNotifierProvider<DefensiveController>(
+      create: (_) => DefensiveController()..fetchDefensiveData(),
+      child: Consumer<DefensiveController>(
+        builder: (context, controller, child) {
+          return SingleChildScrollView(
+            child: Column(
+              children: [
+                // Defensive DataTable
+                Padding(
+                  padding: const EdgeInsets.all(20.0),
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: DataTable(
+                      columns: const [
+                        DataColumn(label: Text('Scheme')),
+                        DataColumn(label: Text('Box')),
+                        DataColumn(label: Text('Front')),
+                        DataColumn(label: Text('Stunt')),
+                        DataColumn(label: Text('Blitz')),
+                        DataColumn(label: Text('Coverage')),
+                        DataColumn(label: Text('Special')),
+                        DataColumn(label: Text('Actions')),
+                      ],
+                      rows: controller.defense.isNotEmpty
+                          ? controller.defense.map((play) {
+                              return DataRow(
+                                cells: [
+                                  DataCell(Text(play?.scheme ?? '')),
+                                  DataCell(Text(play?.box ?? '')),
+                                  DataCell(Text(play?.front ?? '')),
+                                  DataCell(Text(play?.stunt ?? '')),
+                                  DataCell(Text(play?.blitz ?? '')),
+                                  DataCell(Text(play?.coverage ?? '')),
+                                  DataCell(Text(play?.special ?? '')),
+                                  DataCell(
+                                    Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        IconButton(
+                                          icon: const Icon(Icons.edit, color: Colors.blue),
+                                          onPressed: () {
+                                            _showEditDefensiveDialog(context, play);
+                                          },
+                                        ),
+                                        IconButton(
+                                          icon: const Icon(Icons.delete, color: Colors.red),
+                                          onPressed: () {
+                                            showDialog(
+                                              context: context,
+                                              builder: (ctx) {
+                                                return AlertDialog(
+                                                  title: const Text('Delete Play'),
+                                                  content: const Text('Are you sure you want to delete this play?'),
+                                                  actions: [
+                                                    TextButton(
+                                                      onPressed: () => Navigator.of(ctx).pop(),
+                                                      child: const Text('Cancel'),
+                                                    ),
+                                                    ElevatedButton(
+                                                      onPressed: () async {
+                                                        await controller.deletePlay(play!.id!);
+                                                        Navigator.of(ctx).pop();
+                                                      },
+                                                      child: const Text('Delete'),
+                                                    ),
+                                                  ],
+                                                );
+                                              },
+                                            );
+                                          },
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              );
+                            }).toList()
+                          : [],
+                    ),
+                  ),
+                ),
+                // Buttons for adding a play or component.
+                Padding(
+                  padding: const EdgeInsets.all(20.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      ElevatedButton(
+                        onPressed: () {
+                          showDialog(
+                            context: context,
+                            builder: (ctx) => AddDefensivePlayDialog(),
+                          ).then((_) {
+                            controller.fetchDefensiveData();
+                          });
+                        },
+                        child: const Text('Add Play'),
+                      ),
+                      ElevatedButton(
+                        onPressed: () {
+                          showDialog(
+                            context: context,
+                            builder: (context) => AddComponentDialog(),
+                          );
+                        },
+                        child: const Text('Add Component'),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  // Editing dialog for offensive plays.
   void _showEditDialog(BuildContext context, dynamic play) {
-    // Editing logic for offensive play
     TextEditingController personnelController = TextEditingController(text: play?.personnel ?? '');
     TextEditingController formationController = TextEditingController(text: play?.formation ?? '');
     TextEditingController adjustmentController = TextEditingController(text: play?.adjustment ?? '');
@@ -333,7 +364,6 @@ class _PlaybookPageState extends State<PlaybookPage> with SingleTickerProviderSt
                 play.protection = protectionController.text;
                 play.pass = passController.text;
                 play.special = specialController.text;
-
                 Navigator.of(ctx).pop();
               },
               child: const Text('Save'),
@@ -344,8 +374,8 @@ class _PlaybookPageState extends State<PlaybookPage> with SingleTickerProviderSt
     );
   }
 
+  // Editing dialog for defensive plays.
   void _showEditDefensiveDialog(BuildContext context, dynamic play) {
-    // Editing logic for defensive play
     TextEditingController schemeController = TextEditingController(text: play?.scheme ?? '');
     TextEditingController boxController = TextEditingController(text: play?.box ?? '');
     TextEditingController frontController = TextEditingController(text: play?.front ?? '');
@@ -387,7 +417,6 @@ class _PlaybookPageState extends State<PlaybookPage> with SingleTickerProviderSt
                 play.blitz = blitzController.text;
                 play.coverage = coverageController.text;
                 play.special = specialController.text;
-
                 Navigator.of(ctx).pop();
               },
               child: const Text('Save'),
