@@ -50,7 +50,7 @@ class PlaybookPage extends StatelessWidget {
                           DataColumn(label: Text('Protection')),
                           DataColumn(label: Text('Pass')),
                           DataColumn(label: Text('Special')),
-                          DataColumn(label: Text('Actions')), // New Actions column
+                          DataColumn(label: Text('Actions')),
                         ],
                         rows: controller.offense.isNotEmpty
                             ? controller.offense.map((play) {
@@ -71,36 +71,13 @@ class PlaybookPage extends StatelessWidget {
                                         children: [
                                           IconButton(
                                             icon: const Icon(Icons.edit, color: Colors.blue),
-                                            onPressed: ()  {
-                                              // Implement edit functionality here, e.g. open an edit dialog:
-                                              showDialog(
-                                                context: context,
-                                                builder: (ctx) {
-                                                  return AlertDialog(
-                                                    title: const Text('Edit Play'),
-                                                    content: const Text('Implement your edit form here'),
-                                                    actions: [
-                                                      TextButton(
-                                                        onPressed: () => Navigator.of(ctx).pop(),
-                                                        child: const Text('Cancel'),
-                                                      ),
-                                                      ElevatedButton(
-                                                        onPressed: ()  {
-                                                          // Save changes logic
-                                                          Navigator.of(ctx).pop();
-                                                        },
-                                                        child: const Text('Save'),
-                                                      ),
-                                                    ],
-                                                  );
-                                                },
-                                              );
+                                            onPressed: () {
+                                              _showEditDialog(context, play);
                                             },
                                           ),
                                           IconButton(
                                             icon: const Icon(Icons.delete, color: Colors.red),
                                             onPressed: () {
-                                              // Implement delete functionality here, e.g. confirmation dialog:
                                               showDialog(
                                                 context: context,
                                                 builder: (ctx) {
@@ -137,7 +114,6 @@ class PlaybookPage extends StatelessWidget {
                       ),
                     ),
                   ),
-                  // Buttons below the table
                   Padding(
                     padding: const EdgeInsets.all(20.0),
                     child: Row(
@@ -147,10 +123,7 @@ class PlaybookPage extends StatelessWidget {
                           onPressed: () {
                             showDialog(
                               context: context,
-                              builder: (ctx) {
-                                return AddPlayDialog(
-                                );
-                              },
+                              builder: (ctx) => AddPlayDialog(),
                             ).then((_) {
                             controller.fetchOffensiveData();
                           });
@@ -177,7 +150,63 @@ class PlaybookPage extends StatelessWidget {
       ),
     );
   }
-}
 
-/// ---------------------------------------------------------------------------------------------
-// Playbook Views: END
+  void _showEditDialog(BuildContext context, dynamic play) {
+    TextEditingController personnelController = TextEditingController(text: play?.personnel ?? '');
+    TextEditingController formationController = TextEditingController(text: play?.formation ?? '');
+    TextEditingController adjustmentController = TextEditingController(text: play?.adjustment ?? '');
+    TextEditingController shiftController = TextEditingController(text: play?.shift ?? '');
+    TextEditingController motionController = TextEditingController(text: play?.motion ?? '');
+    TextEditingController runController = TextEditingController(text: play?.run ?? '');
+    TextEditingController protectionController = TextEditingController(text: play?.protection ?? '');
+    TextEditingController passController = TextEditingController(text: play?.pass ?? '');
+    TextEditingController specialController = TextEditingController(text: play?.special ?? '');
+
+    showDialog(
+      context: context,
+      builder: (ctx) {
+        return AlertDialog(
+          title: const Text('Edit Play'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextFormField(controller: personnelController, decoration: const InputDecoration(labelText: 'Personnel')),
+                TextFormField(controller: formationController, decoration: const InputDecoration(labelText: 'Formation')),
+                TextFormField(controller: adjustmentController, decoration: const InputDecoration(labelText: 'Adjustment')),
+                TextFormField(controller: shiftController, decoration: const InputDecoration(labelText: 'Shift')),
+                TextFormField(controller: motionController, decoration: const InputDecoration(labelText: 'Motion')),
+                TextFormField(controller: runController, decoration: const InputDecoration(labelText: 'Run')),
+                TextFormField(controller: protectionController, decoration: const InputDecoration(labelText: 'Protection')),
+                TextFormField(controller: passController, decoration: const InputDecoration(labelText: 'Pass')),
+                TextFormField(controller: specialController, decoration: const InputDecoration(labelText: 'Special')),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: const Text('Cancel'),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                play.personnel = personnelController.text;
+                play.formation = formationController.text;
+                play.adjustment = adjustmentController.text;
+                play.shift = shiftController.text;
+                play.motion = motionController.text;
+                play.run = runController.text;
+                play.protection = protectionController.text;
+                play.pass = passController.text;
+                play.special = specialController.text;
+
+                Navigator.of(ctx).pop();
+              },
+              child: const Text('Save'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
