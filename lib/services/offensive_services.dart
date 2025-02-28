@@ -21,6 +21,30 @@ import '/Models/offensive_data.dart';         // Imports Model Team Data to Conn
 class OffensiveDataService {
   final SupabaseClient _client = Supabase.instance.client;
 
+  Future<void> addComponent(String component, String data, String team_id) async {
+    if (team_id.isEmpty) {
+      throw Exception('Team ID cannot be empty.');
+    }
+    
+    if (data.isEmpty) {
+      throw Exception('Data cannot be empty.');
+    }
+
+    final response = await _client
+        .from(component)
+        .select()
+        .eq(component, data)
+        .eq('team_id', team_id)
+        .maybeSingle();
+
+    if (response == null) {
+      await _client.from(component).insert({'team_id': team_id, component: data});
+    }
+    else {
+      throw Exception('Data already exists.');
+    }
+  }
+
 
 
   /// Inserts a new play into the `offensive_data` table.
@@ -83,9 +107,7 @@ class OffensiveDataService {
     return OffensiveData.fromJson(response as Map<String, dynamic>);
   }
 
-  
-
-  Future<void> updateOffensiveSubData(OffensiveData offensiveData) async {
+   Future<void> updateOffensiveSubData(OffensiveData offensiveData) async {
     if (offensiveData.team_id == null) {
       throw Exception('Offensive Play id cannot be null when updating a team.');
       return;

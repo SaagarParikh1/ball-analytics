@@ -1,10 +1,16 @@
 // add_a_component.dart (FOLDER LOCATION)
-// This dialog shows a dropdown to select a component (e.g., Personnel, Formation, etc.)
-// Currently, it only demonstrates the UI since backend functionality isn't implemented.
+// Add Component Dialog Widget: START
 
 import 'package:flutter/material.dart';
+import '/Services/offensive_services.dart';
+import '/Services/team_services.dart';
 
 class AddComponentDialog extends StatefulWidget {
+  final OffensiveDataService offensiveDataService = OffensiveDataService();
+  final TeamDataService teamcontrol = TeamDataService();
+
+  AddComponentDialog({Key? key}) : super(key: key);
+
   @override
   _AddComponentDialogState createState() => _AddComponentDialogState();
 }
@@ -12,6 +18,8 @@ class AddComponentDialog extends StatefulWidget {
 class _AddComponentDialogState extends State<AddComponentDialog> {
   String? selectedComponent;
   final TextEditingController textController = TextEditingController();
+  bool isButtonEnabled = false;
+  String? teamId;
 
   final List<String> componentOptions = [
     'Personnel',
@@ -25,13 +33,57 @@ class _AddComponentDialogState extends State<AddComponentDialog> {
     'Special'
   ];
 
-  void _addComponent() {
-    if (selectedComponent != null && textController.text.isNotEmpty) {
+  @override
+  void initState() {
+    super.initState();
+    _fetchTeamID();
+    textController.addListener(_updateButtonState);
+  }
+
+  /// Fetch the team ID for the logged-in user
+  Future<void> _fetchTeamID() async {
+    teamId = await widget.teamcontrol.getCurrTeamID();
+  }
+
+  /// Enable/disable button based on input
+  void _updateButtonState() {
+    setState(() {
+      isButtonEnabled = selectedComponent != null && textController.text.trim().isNotEmpty;
+    });
+  }
+
+  /// Add Component to Supabase
+  Future<void> _addComponent() async {
+    if (!isButtonEnabled || teamId == null) return;
+
+    String componentValue = textController.text.trim();
+    
+    try {
+      await widget.offensiveDataService.addComponent(
+        (selectedComponent!).toLowerCase(),
+        componentValue,
+        teamId!,
+      );
+
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('$selectedComponent: ${textController.text} Added (Not Implemented)')),
+        SnackBar(content: Text('$selectedComponent: $componentValue added successfully!')),
+      );
+
+      textController.clear();
+    } catch (e) {
+      print('Error adding component: $e');
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('$selectedComponent: $componentValue already exists!')),
       );
       textController.clear();
     }
+  }
+
+  @override
+  void dispose() {
+    textController.removeListener(_updateButtonState);
+    textController.dispose();
+    super.dispose();
   }
 
   @override
@@ -61,9 +113,9 @@ class _AddComponentDialogState extends State<AddComponentDialog> {
             onChanged: (value) {
               setState(() {
                 selectedComponent = value;
+                _updateButtonState();
               });
             },
-            validator: (value) => value == null ? 'Please select a component' : null,
           ),
           const SizedBox(height: 12),
           TextField(
@@ -81,7 +133,7 @@ class _AddComponentDialogState extends State<AddComponentDialog> {
           child: const Text('Close', style: TextStyle(color: Colors.red)),
         ),
         ElevatedButton(
-          onPressed: selectedComponent == null || textController.text.isEmpty ? null : _addComponent,
+          onPressed: isButtonEnabled ? _addComponent : null,
           child: const Text('Add'),
         ),
       ],
