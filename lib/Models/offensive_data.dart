@@ -127,6 +127,10 @@ class OffensiveViewModel {
   Future<OffensiveData> updateOffensivePlay(OffensiveData offensiveData) async {
     return await _offensiveDataService.updateOffensivePlay(offensiveData);
   }
+
+  Future<void> deleteOffensivePlay(String playId) async {
+    await _offensiveDataService.deleteOffensivePlay(playId);
+  }
 }
 /// ---------------------------------------------------------------------------------------------
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++

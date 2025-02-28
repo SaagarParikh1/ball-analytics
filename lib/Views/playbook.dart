@@ -71,7 +71,7 @@ class PlaybookPage extends StatelessWidget {
                                         children: [
                                           IconButton(
                                             icon: const Icon(Icons.edit, color: Colors.blue),
-                                            onPressed: () {
+                                            onPressed: ()  {
                                               // Implement edit functionality here, e.g. open an edit dialog:
                                               showDialog(
                                                 context: context,
@@ -85,7 +85,7 @@ class PlaybookPage extends StatelessWidget {
                                                         child: const Text('Cancel'),
                                                       ),
                                                       ElevatedButton(
-                                                        onPressed: () {
+                                                        onPressed: ()  {
                                                           // Save changes logic
                                                           Navigator.of(ctx).pop();
                                                         },
@@ -113,9 +113,10 @@ class PlaybookPage extends StatelessWidget {
                                                         child: const Text('Cancel'),
                                                       ),
                                                       ElevatedButton(
-                                                        onPressed: () {
+                                                        onPressed: () async{
                                                           // Call your delete method here, e.g.:
                                                           // controller.deletePlay(play);
+                                                          await controller.deletePlay(play!.id!); 
                                                           Navigator.of(ctx).pop();
                                                         },
                                                         child: const Text('Delete'),
@@ -151,7 +152,7 @@ class PlaybookPage extends StatelessWidget {
                                 );
                               },
                             ).then((_) {
-                            controller.fetchOffensiveData(); // ✅ Refresh after closing dialog
+                            controller.fetchOffensiveData();
                           });
                           },
                           child: const Text('Add Play'),

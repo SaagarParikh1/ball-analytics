@@ -83,6 +83,8 @@ class OffensiveDataService {
     return OffensiveData.fromJson(response as Map<String, dynamic>);
   }
 
+  
+
   Future<void> updateOffensiveSubData(OffensiveData offensiveData) async {
     if (offensiveData.team_id == null) {
       throw Exception('Offensive Play id cannot be null when updating a team.');
@@ -230,7 +232,7 @@ class OffensiveDataService {
   }
 
   /// Deletes a team row from the `team_data` table using its [id].
-  Future<void> deleteOffensivePlay(int id) async {
+  Future<void> deleteOffensivePlay(String id) async {
     await _client.from('offensive_data').delete().eq('id', id);
   }
 }

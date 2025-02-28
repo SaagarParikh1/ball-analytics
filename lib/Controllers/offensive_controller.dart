@@ -112,6 +112,18 @@ class OffensiveController extends ChangeNotifier {
     }
   }
 
+  // 2.5.2 Deletes Offensive Play
+  Future<void> deletePlay(String playId) async {
+  try {
+    await offensiveViewModel.deleteOffensivePlay(playId); // ✅ Deletes from Supabase
+    offense.removeWhere((play) => play?.id == playId); // ✅ Removes from local list
+    notifyListeners(); // ✅ Refresh the UI
+  } catch (e) {
+    print('Error deleting play: $e');
+  }
+}
+
+
 // 2.6 Dispose Controllers when Done with Functions and Logic
   @override
   void dispose() {
