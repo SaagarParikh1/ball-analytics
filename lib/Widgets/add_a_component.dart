@@ -11,6 +11,7 @@ class AddComponentDialog extends StatefulWidget {
 
 class _AddComponentDialogState extends State<AddComponentDialog> {
   String? selectedComponent;
+  final TextEditingController textController = TextEditingController();
 
   final List<String> componentOptions = [
     'Personnel',
@@ -24,6 +25,15 @@ class _AddComponentDialogState extends State<AddComponentDialog> {
     'Special'
   ];
 
+  void _addComponent() {
+    if (selectedComponent != null && textController.text.isNotEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('$selectedComponent: ${textController.text} Added (Not Implemented)')),
+      );
+      textController.clear();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
@@ -32,43 +42,46 @@ class _AddComponentDialogState extends State<AddComponentDialog> {
         'Add Component',
         style: TextStyle(fontWeight: FontWeight.bold),
       ),
-      content: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8.0),
-        child: DropdownButtonFormField<String>(
-          value: selectedComponent,
-          decoration: InputDecoration(
-            labelText: 'Select Component',
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          DropdownButtonFormField<String>(
+            value: selectedComponent,
+            decoration: InputDecoration(
+              labelText: 'Select Component',
+              border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            ),
+            items: componentOptions.map((component) {
+              return DropdownMenuItem(
+                value: component,
+                child: Text(component),
+              );
+            }).toList(),
+            onChanged: (value) {
+              setState(() {
+                selectedComponent = value;
+              });
+            },
+            validator: (value) => value == null ? 'Please select a component' : null,
           ),
-          items: componentOptions.map((component) {
-            return DropdownMenuItem(
-              value: component,
-              child: Text(component),
-            );
-          }).toList(),
-          onChanged: (value) {
-            setState(() {
-              selectedComponent = value;
-            });
-          },
-          validator: (value) => value == null ? 'Please select a component' : null,
-        ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: textController,
+            decoration: InputDecoration(
+              labelText: 'Enter details',
+              border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+            ),
+          ),
+        ],
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel', style: TextStyle(color: Colors.red)),
+          child: const Text('Close', style: TextStyle(color: Colors.red)),
         ),
         ElevatedButton(
-          onPressed: selectedComponent == null
-              ? null
-              : () {
-                  Navigator.of(context).pop();
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('$selectedComponent Added (Not Implemented)')),
-                  );
-                },
+          onPressed: selectedComponent == null || textController.text.isEmpty ? null : _addComponent,
           child: const Text('Add'),
         ),
       ],
