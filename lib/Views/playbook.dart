@@ -287,11 +287,15 @@ class _PlaybookPageState extends State<PlaybookPage> {
                       ElevatedButton(
                         onPressed: () {
                           showDialog(
-                            context: context,
-                            builder: (ctx) => AddDefensivePlayDialog(),
-                          ).then((_) {
-                            controller.fetchDefensiveData();
-                          });
+      context: context,
+      builder: (ctx) {
+        return ChangeNotifierProvider.value(
+          value: Provider.of<DefensiveController>(context, listen: false),
+          child: AddDefensivePlayDialog(),
+        );
+      },
+    );
+
                         },
                         child: const Text('Add Play'),
                       ),
