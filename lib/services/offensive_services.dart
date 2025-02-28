@@ -136,16 +136,16 @@ class OffensiveDataService {
 
     //Formation
     final formationResponse = await Supabase.instance.client
-        .from('formations')
+        .from('formation')
         .select('formation')
         .eq('formation', offensiveData.formation ?? '')
         .eq('team_id', offensiveData.team_id)
         .maybeSingle();
     if (formationResponse == null) {
-        await Supabase.instance.client.from('formations').insert({
+        await Supabase.instance.client.from('formation').insert({
           'formation':  offensiveData.formation ?? '',
-          'type': offensiveData.formation ?? '', //CHANGE
-          'strength': offensiveData.formation ?? '', //CHANGE
+          //'type': offensiveData.formation ?? '', //CHANGE
+          //'strength': offensiveData.formation ?? '', //CHANGE
           //'offensive_play_id': offensiveData.id,
           'team_id':offensiveData.team_id});
 
@@ -232,8 +232,8 @@ class OffensiveDataService {
     if (protectionResponse == null) {
         await Supabase.instance.client.from('pass').insert({
           'pass':  offensiveData.protection ?? '',
-          'type': offensiveData.formation ?? '', //CHANGE
-          'direction': offensiveData.formation ?? '', //CHANGE
+          //'type': offensiveData.formation ?? '', //CHANGE
+          //'direction': offensiveData.formation ?? '', //CHANGE
           //'offensive_play_id': offensiveData.id,
           'team_id':offensiveData.team_id});
     }
