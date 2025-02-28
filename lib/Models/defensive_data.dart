@@ -46,11 +46,11 @@ class DefensiveData {
           ? DateTime.parse(json['created_at'])
           : null,
       scheme: json['scheme']?.toString(),
-      box: json['formation']?.toString(),
-      front: json['adjustment']?.toString(),
-      stunt: json['shift']?.toString(),
-      blitz: json['motion']?.toString(),
-      coverage: json['run']?.toString(),
+      box: json['box']?.toString(),
+      front: json['front']?.toString(),
+      stunt: json['stunt']?.toString(),
+      blitz: json['blitz']?.toString(),
+      coverage: json['coverage']?.toString(),
       special: json['special']?.toString(),
       team_id: json['team_id']?.toString() ?? '',
     );
