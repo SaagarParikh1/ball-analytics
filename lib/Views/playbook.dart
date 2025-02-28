@@ -24,9 +24,6 @@ class _PlaybookPageState extends State<PlaybookPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Playbook'),
-      ),
       body: Column(
         children: [
           // Your custom appnavbar stays at the top.

@@ -44,7 +44,7 @@ class OffensiveController extends ChangeNotifier {
   final MyTeamViewModel teamViewModel = MyTeamViewModel();
 
 // 2.4 FUNCTIONS: Fetch Data from SUPABASE (SUPABASE->SERVICES->MODELS->CONTROLLERS->UI)
-  // 2.4.1 Fetches Offensive Data
+  // 2.4.1 Fetches Defensive Data
   Future<void> fetchOffensiveData() async {
     try {
       teamId = await teamViewModel.getTeamID();
