@@ -83,7 +83,6 @@ class OffensiveDataService {
     return OffensiveData.fromJson(response as Map<String, dynamic>);
   }
 
-  
 
   Future<void> updateOffensiveSubData(OffensiveData offensiveData) async {
     if (offensiveData.team_id == null) {
