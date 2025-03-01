@@ -1,28 +1,69 @@
-// +film_services.dart (FOLDER LOCATION)
-// +FILE+ Services: START
+// film_services.dart
+// Provides methods to create/read data in the "game_data" table.
 
-//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-// ----------------------------------------------------------------------------------------------
-// 1. IMPORT SUPABASE PACKAGE AND MODEL FILE =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
-// 1.1 IMPORT PACKAGES
-import 'package:supabase_flutter/supabase_flutter.dart'; // Connects Flutter with Supabase to App
-// 1.2 IMPORT MODELS
-import '/Models/game_data.dart';             // Imports Model Team Data to Connect with Supabase
-/// ---------------------------------------------------------------------------------------------
-//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+import 'package:supabase_flutter/supabase_flutter.dart';
+import '/Models/game_data.dart';
 
-
-//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-// ----------------------------------------------------------------------------------------------
-// 2. CREATE A SERVICE CLASS TO COMMUNICATE WITH SUPABASE AND PERFORM OPERATIONS =-=-=-=-=-=-=-=-
 class FilmDataService {
   final SupabaseClient _client = Supabase.instance.client;
 
-  // ADD ELEMENTS TO COMMUNICATE BETWEEN SUPABASE AND DATA MODEL
+  // Insert a new play into "game_data" table.
+  Future<GameData> createGameData(GameData data) async {
+    final response = await _client
+        .from('game_data')
+        .insert(data.toJson())
+        .select()
+        .maybeSingle();
 
+    if (response == null) {
+      throw Exception('Failed to insert play into game_data table.');
+    }
+
+    return GameData.fromJson(response as Map<String, dynamic>);
+  }
+
+  // Fetch all plays from the "game_data" table for this team_id.
+  Future<List<GameData>> getAllGameData(String teamId) async {
+    try {
+      final response = await _client
+          .from('game_data')
+          .select()
+          .eq('team_id', teamId)
+          .order('created_at', ascending: true);
+
+      if (response is List) {
+        return response
+            .map((item) => GameData.fromJson(item as Map<String, dynamic>))
+            .toList();
+      } else {
+        return [];
+      }
+    } catch (e) {
+      print('Error fetching game_data: $e');
+      return [];
+    }
+  }
+
+  // (Optional) If you want to allow editing a saved play
+  Future<GameData> updateGameData(GameData data) async {
+    if (data.id == null) {
+      throw Exception('No ID found. Cannot update a record without an ID.');
+    }
+    final response = await _client
+        .from('game_data')
+        .update(data.toJson())
+        .eq('id', data.id as Object)
+        .select()
+        .maybeSingle();
+
+    if (response == null) {
+      throw Exception('Failed to update game_data row.');
+    }
+    return GameData.fromJson(response as Map<String, dynamic>);
+  }
+
+  // (Optional) If you want to allow deletion
+  Future<void> deleteGameData(String id) async {
+    await _client.from('game_data').delete().eq('id', id);
+  }
 }
-
-/// ---------------------------------------------------------------------------------------------
-//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-// +FILE+ Services: END
