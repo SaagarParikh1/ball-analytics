@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '/Services/defensive_services.dart';
 import '/Services/team_services.dart';
 import '/Controllers/defensive_controller.dart';
+import '/Models/options_data.dart'; // Import your OptionsViewModel
 
 class AddDefensivePlayDialog extends StatefulWidget {
   final DefensiveDataService defensiveDataService = DefensiveDataService();
@@ -18,7 +19,7 @@ class AddDefensivePlayDialog extends StatefulWidget {
 
 class _AddDefensivePlayDialogState extends State<AddDefensivePlayDialog> {
   final _formKey = GlobalKey<FormState>();
-  late Future<String?> teamId = widget.teamControl.getCurrTeamID();
+  late Future<String?> teamIdFuture = widget.teamControl.getCurrTeamID();
 
   // Controllers for defensive play input fields
   final TextEditingController _schemeController = TextEditingController();
@@ -29,19 +30,24 @@ class _AddDefensivePlayDialogState extends State<AddDefensivePlayDialog> {
   final TextEditingController _coverageController = TextEditingController();
   final TextEditingController _specialController = TextEditingController();
 
-  // Sample lists of suggestions.
-  final List<String> _schemeOptions = ['Scheme A', 'Scheme B', 'Scheme C'];
-  final List<String> _boxOptions = ['Box 1', 'Box 2', 'Box 3'];
-  final List<String> _frontOptions = ['Front A', 'Front B', 'Front C'];
-  final List<String> _stuntOptions = ['Stunt 1', 'Stunt 2'];
-  final List<String> _blitzOptions = ['Blitz 1', 'Blitz 2'];
-  final List<String> _coverageOptions = ['Coverage A', 'Coverage B'];
-  final List<String> _specialOptions = ['Special A', 'Special B'];
+  // Option lists to be populated dynamically.
+  List<String> _schemeOptions = [];
+  List<String> _boxOptions = [];
+  List<String> _frontOptions = [];
+  List<String> _stuntOptions = [];
+  List<String> _blitzOptions = [];
+  List<String> _coverageOptions = [];
+  List<String> _specialOptions = [];
+
+  bool _isLoadingOptions = true;
+  String? _teamId;
+
+  final OptionsViewModel _optionsViewModel = OptionsViewModel();
 
   @override
   void initState() {
     super.initState();
-    teamId = widget.teamControl.getCurrTeamID();
+    _fetchOptions();
   }
 
   @override
@@ -56,9 +62,32 @@ class _AddDefensivePlayDialogState extends State<AddDefensivePlayDialog> {
     super.dispose();
   }
 
+  Future<void> _fetchOptions() async {
+    // First, obtain the team id.
+    _teamId = await widget.teamControl.getCurrTeamID();
+
+    if (_teamId != null && _teamId!.isNotEmpty) {
+      final options = await _optionsViewModel.getDefensiveOptions(_teamId!);
+      setState(() {
+        _schemeOptions = options['scheme'] ?? [];
+        _boxOptions = options['box'] ?? [];
+        _frontOptions = options['front'] ?? [];
+        _stuntOptions = options['stunt'] ?? [];
+        _blitzOptions = options['blitz'] ?? [];
+        _coverageOptions = options['coverage'] ?? [];
+        _specialOptions = options['special'] ?? [];
+        _isLoadingOptions = false;
+      });
+    } else {
+      setState(() {
+        _isLoadingOptions = false;
+      });
+    }
+  }
+
   Future<void> _saveDefensivePlay() async {
     if (_formKey.currentState!.validate()) {
-      String? resolvedTeamId = await teamId;
+      String? resolvedTeamId = await teamIdFuture;
       final newPlay = DefensiveData(
         scheme: _schemeController.text.trim(),
         box: _boxController.text.trim(),
@@ -137,15 +166,17 @@ class _AddDefensivePlayDialogState extends State<AddDefensivePlayDialog> {
             TextEditingController textEditingController,
             FocusNode focusNode,
             VoidCallback onFieldSubmitted) {
-          // Ensure the initial value is set.
-          textEditingController.text = controller.text;
           return TextFormField(
             controller: textEditingController,
             focusNode: focusNode,
+            onChanged: (value) {
+              // Update the external controller with every change.
+              controller.text = value;
+            },
             decoration: InputDecoration(
               labelText: label,
-              border:
-                  OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+              border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10)),
               contentPadding:
                   const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             ),
@@ -168,26 +199,38 @@ class _AddDefensivePlayDialogState extends State<AddDefensivePlayDialog> {
         'Add New Defensive Play',
         style: TextStyle(fontWeight: FontWeight.bold),
       ),
-      content: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8.0),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _buildAutoCompleteField(_schemeController, 'Scheme', _schemeOptions, true),
-                _buildAutoCompleteField(_boxController, 'Box', _boxOptions, true),
-                _buildAutoCompleteField(_frontController, 'Front', _frontOptions, true),
-                _buildAutoCompleteField(_stuntController, 'Stunt', _stuntOptions, true),
-                _buildAutoCompleteField(_blitzController, 'Blitz', _blitzOptions, true),
-                _buildAutoCompleteField(_coverageController, 'Coverage', _coverageOptions, true),
-                _buildAutoCompleteField(_specialController, 'Special', _specialOptions),
-              ],
+      content: _isLoadingOptions
+          ? const SizedBox(
+              height: 150,
+              child: Center(child: CircularProgressIndicator()),
+            )
+          : SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _buildAutoCompleteField(
+                          _schemeController, 'Scheme', _schemeOptions, true),
+                      _buildAutoCompleteField(
+                          _boxController, 'Box', _boxOptions, true),
+                      _buildAutoCompleteField(
+                          _frontController, 'Front', _frontOptions, true),
+                      _buildAutoCompleteField(
+                          _stuntController, 'Stunt', _stuntOptions, true),
+                      _buildAutoCompleteField(
+                          _blitzController, 'Blitz', _blitzOptions, true),
+                      _buildAutoCompleteField(
+                          _coverageController, 'Coverage', _coverageOptions, true),
+                      _buildAutoCompleteField(
+                          _specialController, 'Special', _specialOptions),
+                    ],
+                  ),
+                ),
+              ),
             ),
-          ),
-        ),
-      ),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
