@@ -1,91 +1,97 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '/Controllers/film_controller.dart';    // Your custom controller
-import '/Widgets/appnavbar.dart';             // If you have a custom nav
-import '/Models/game_data.dart';             // For referencing the model if needed
+import '/Controllers/film_controller.dart'; // Your custom controller
+import '/Widgets/appnavbar.dart'; // If you have a custom nav
+import '/Models/game_data.dart'; // For referencing the model if needed
 
 class FilmPage extends StatelessWidget {
   const FilmPage({Key? key}) : super(key: key);
 
   @override
-  Widget build(BuildContext context) {
-    return ChangeNotifierProvider<FilmController>(
-      create: (_) => FilmController()..initController(),
-      child: Scaffold(
-        body: Consumer<FilmController>(
-          builder: (context, controller, child) {
-            return SingleChildScrollView(
-              padding: const EdgeInsets.all(10.0),
-              child: Column(
-                children: [
-                  const AppNavbar(), // If you have a custom top nav
-                  const SizedBox(height: 10),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Left: Game Data
-                      Expanded(
-                        child: _buildGameDataSection(context, controller),
-                      ),
-                      const SizedBox(width: 10),
-
-                      // Middle: Offensive Data
-                      Expanded(
-                        child: _buildOffenseDataSection(context, controller),
-                      ),
-                      const SizedBox(width: 10),
-
-                      // Right: Defensive Data
-                      Expanded(
-                        child: _buildDefenseDataSection(context, controller),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 20),
-                  ElevatedButton(
-                    onPressed: () => controller.savePlay(),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF15415F),
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 30,
-                        vertical: 15,
-                      ),
+Widget build(BuildContext context) {
+  return ChangeNotifierProvider<FilmController>(
+    create: (_) => FilmController()..initController(),
+    child: Scaffold(
+      body: Consumer<FilmController>(
+        builder: (context, controller, _) {
+          return SingleChildScrollView(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              children: [
+                const AppNavbar(), // If you have a custom top nav
+                const SizedBox(height: 20),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Left: Game Data
+                    Expanded(
+                      child: _buildGameDataSection(context, controller),
                     ),
-                    child: const Text('Save Play'),
+                    const SizedBox(width: 16),
+
+                    // Middle: Offensive Data
+                    Expanded(
+                      child: _buildOffenseDataSection(context, controller),
+                    ),
+                    const SizedBox(width: 16),
+
+                    // Right: Defensive Data
+                    Expanded(
+                      child: _buildDefenseDataSection(context, controller),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                ElevatedButton(
+                  onPressed: () => controller.savePlay(),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF15415F),
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 30,
+                      vertical: 15,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
                   ),
-                  const SizedBox(height: 20),
-                  // The bottom listing of all plays
-                  _buildSavedPlaysTable(controller),
-                ],
-              ),
-            );
-          },
-        ),
+                  child: const Text('Save Play'),
+                ),
+                const SizedBox(height: 20),
+                // The bottom listing of all plays
+                _buildSavedPlaysTable(controller),
+              ],
+            ),
+          );
+        },
       ),
-    );
-  }
+    ),
+  );
+}
 
   // -------------------------------------------------------------
   // Left Column: Game Data
   // -------------------------------------------------------------
   Widget _buildGameDataSection(BuildContext context, FilmController c) {
     return Card(
-      elevation: 3,
+      elevation: 4,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(8),
+      ),
       child: Padding(
-        padding: const EdgeInsets.all(10.0),
+        padding: const EdgeInsets.all(16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
               'Game Data',
               style: TextStyle(
-                fontSize: 16,
+                fontSize: 18,
                 fontWeight: FontWeight.bold,
                 color: Color(0xFF15415F),
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
 
             // Play Number (auto-increment from controller)
             Row(
@@ -96,19 +102,19 @@ class FilmPage extends StatelessWidget {
                     decoration: const InputDecoration(
                       labelText: 'Play #',
                       isDense: true,
+                      border: OutlineInputBorder(),
                     ),
                     keyboardType: TextInputType.number,
-                    // Usually we set readOnly if it's purely auto-increment
-                    // but you might want to let coaches override
                   ),
                 ),
-                const SizedBox(width: 5),
+                const SizedBox(width: 8),
                 Expanded(
                   child: TextFormField(
                     controller: c.driveNumberCtrl,
                     decoration: const InputDecoration(
                       labelText: 'Drive #',
                       isDense: true,
+                      border: OutlineInputBorder(),
                     ),
                     keyboardType: TextInputType.number,
                   ),
@@ -116,23 +122,23 @@ class FilmPage extends StatelessWidget {
               ],
             ),
 
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
             // Quarter with chips 1,2,3,4
             _buildQuarterChips(c),
 
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
             // Yardline (plus or minus) => we do two row approach
             _buildYardlineButtons(c),
 
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
             // Down => chips 1,2,3,4
             _buildDownChips(c),
 
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
             // Distance => chips 1-15 plus a textfield for bigger
             _buildDistanceChips(c),
 
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
             Row(
               children: [
                 // Flag
@@ -143,16 +149,18 @@ class FilmPage extends StatelessWidget {
                     c.flagValue = val;
                     c.notifyListeners();
                   },
+                  activeColor: const Color(0xFF15415F),
                 ),
               ],
             ),
 
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
             // Result dropdown
             DropdownButtonFormField<String>(
               isDense: true,
               decoration: const InputDecoration(
                 labelText: 'Result',
+                border: OutlineInputBorder(),
               ),
               value: c.selectedResult,
               items: const [
@@ -190,6 +198,10 @@ class FilmPage extends StatelessWidget {
                 c.quarterCtrl.text = q.toString();
                 c.notifyListeners();
               },
+              selectedColor: const Color(0xFF15415F),
+              labelStyle: TextStyle(
+                color: c.quarterCtrl.text == q.toString() ? Colors.white : Colors.black,
+              ),
             );
           }).toList(),
         ),
@@ -198,8 +210,6 @@ class FilmPage extends StatelessWidget {
   }
 
   // Yardline => plus or minus, and numbers 0-5 or 0-50?
-  // The user wanted 2 rows from 0-5, but typically yardline goes up to 50.
-  // Here's an approach with plusMinus toggles and yardage chips.
   Widget _buildYardlineButtons(FilmController c) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -215,6 +225,10 @@ class FilmPage extends StatelessWidget {
                 c.yardlinePlus = true;
                 c.notifyListeners();
               },
+              selectedColor: const Color(0xFF15415F),
+              labelStyle: TextStyle(
+                color: c.yardlinePlus ? Colors.white : Colors.black,
+              ),
             ),
             const SizedBox(width: 8),
             ChoiceChip(
@@ -224,17 +238,19 @@ class FilmPage extends StatelessWidget {
                 c.yardlinePlus = false;
                 c.notifyListeners();
               },
+              selectedColor: const Color(0xFF15415F),
+              labelStyle: TextStyle(
+                color: !c.yardlinePlus ? Colors.white : Colors.black,
+              ),
             ),
           ],
         ),
         const SizedBox(height: 6),
         // 2 rows of numbers 0-5 => or 0-50. Let's do the user’s request: 0-5 * 2 rows?
-        // For example, row 1 => 0,1,2
-        // row 2 => 3,4,5
         Wrap(
           spacing: 6,
           runSpacing: 6,
-          children: [0,1,2,3,4,5].map((num) {
+          children: [0, 1, 2, 3, 4, 5].map((num) {
             return ChoiceChip(
               label: Text(num.toString()),
               selected: c.yardlineNumber == num,
@@ -242,6 +258,10 @@ class FilmPage extends StatelessWidget {
                 c.yardlineNumber = num;
                 c.notifyListeners();
               },
+              selectedColor: const Color(0xFF15415F),
+              labelStyle: TextStyle(
+                color: c.yardlineNumber == num ? Colors.white : Colors.black,
+              ),
             );
           }).toList(),
         ),
@@ -251,7 +271,7 @@ class FilmPage extends StatelessWidget {
 
   // Down => 1,2,3,4 chips
   Widget _buildDownChips(FilmController c) {
-    final downs = [1,2,3,4];
+    final downs = [1, 2, 3, 4];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -266,6 +286,10 @@ class FilmPage extends StatelessWidget {
                 c.downCtrl.text = d.toString();
                 c.notifyListeners();
               },
+              selectedColor: const Color(0xFF15415F),
+              labelStyle: TextStyle(
+                color: c.downCtrl.text == d.toString() ? Colors.white : Colors.black,
+              ),
             );
           }).toList(),
         ),
@@ -275,7 +299,7 @@ class FilmPage extends StatelessWidget {
 
   // Distance => 1-15 chips + textfield if bigger
   Widget _buildDistanceChips(FilmController c) {
-    final distances = List.generate(15, (i) => i+1);
+    final distances = List.generate(15, (i) => i + 1);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -291,6 +315,10 @@ class FilmPage extends StatelessWidget {
                 c.distanceCtrl.text = dist.toString();
                 c.notifyListeners();
               },
+              selectedColor: const Color(0xFF15415F),
+              labelStyle: TextStyle(
+                color: c.distanceCtrl.text == dist.toString() ? Colors.white : Colors.black,
+              ),
             );
           }).toList(),
         ),
@@ -301,6 +329,7 @@ class FilmPage extends StatelessWidget {
           decoration: const InputDecoration(
             labelText: 'Custom Distance >15?',
             isDense: true,
+            border: OutlineInputBorder(),
           ),
           keyboardType: TextInputType.number,
           onChanged: (_) {
@@ -318,23 +347,25 @@ class FilmPage extends StatelessWidget {
   // -------------------------------------------------------------
   Widget _buildOffenseDataSection(BuildContext context, FilmController c) {
     return Card(
-      elevation: 3,
+      elevation: 4,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(8),
+      ),
       child: Padding(
-        padding: const EdgeInsets.all(10.0),
+        padding: const EdgeInsets.all(16.0),
         child: SingleChildScrollView(
-          // If you want your own scroll, or just rely on parent's scroll
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
                 'Offensive Data',
                 style: TextStyle(
-                  fontSize: 16,
+                  fontSize: 18,
                   fontWeight: FontWeight.bold,
                   color: Color(0xFF15415F),
                 ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 12),
 
               // For each field, we do: label, textfield+add button, chip row
               _buildSearchBarWithChips(
@@ -392,7 +423,7 @@ class FilmPage extends StatelessWidget {
                 onAdd: c.addSpecialOffense,
               ),
 
-              const SizedBox(height: 8),
+              const SizedBox(height: 12),
               Row(
                 children: [
                   const Text('Pass Completed?'),
@@ -402,6 +433,7 @@ class FilmPage extends StatelessWidget {
                       c.passCompletedValue = val;
                       c.notifyListeners();
                     },
+                    activeColor: const Color(0xFF15415F),
                   ),
                 ],
               ),
@@ -417,23 +449,25 @@ class FilmPage extends StatelessWidget {
   // -------------------------------------------------------------
   Widget _buildDefenseDataSection(BuildContext context, FilmController c) {
     return Card(
-      elevation: 3,
+      elevation: 4,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(8),
+      ),
       child: Padding(
-        padding: const EdgeInsets.all(10.0),
+        padding: const EdgeInsets.all(16.0),
         child: SingleChildScrollView(
-          // same as offense
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
                 'Defensive Data',
                 style: TextStyle(
-                  fontSize: 16,
+                  fontSize: 18,
                   fontWeight: FontWeight.bold,
                   color: Color(0xFF15415F),
                 ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 12),
 
               _buildSearchBarWithChips(
                 label: 'Scheme',
@@ -505,7 +539,6 @@ class FilmPage extends StatelessWidget {
           DataColumn(label: Text('Personnel')),
           DataColumn(label: Text('Formation')),
           DataColumn(label: Text('Scheme')),
-          // Add or remove columns as needed
         ],
         rows: c.plays.map((GameData gd) {
           return DataRow(
@@ -547,17 +580,25 @@ class FilmPage extends StatelessWidget {
                 decoration: InputDecoration(
                   hintText: 'Search or type $label...',
                   isDense: true,
+                  border: const OutlineInputBorder(),
                 ),
               ),
             ),
-            const SizedBox(width: 6),
+            const SizedBox(width: 8),
             ElevatedButton(
               onPressed: onAdd,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF15415F),
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
               child: const Text('Add'),
             ),
           ],
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 8),
         Wrap(
           spacing: 6,
           runSpacing: 6,
@@ -568,10 +609,12 @@ class FilmPage extends StatelessWidget {
                 // If user taps the chip, we just put that text in the box
                 textCtrl.text = val;
               },
+              backgroundColor: const Color(0xFFE0E0E0),
+              labelStyle: const TextStyle(color: Colors.black),
             );
           }).toList(),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 12),
       ],
     );
   }
