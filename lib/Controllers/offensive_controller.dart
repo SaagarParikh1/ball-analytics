@@ -60,7 +60,7 @@ class OffensiveController extends ChangeNotifier {
 
 // 2.5 FUNCTIONS Creates or Updates to SUPABASE (UI->CONTROLLERS->MODELS->SERVICES->SUPABASE)
   // 2.5.1 Sends Team Data
-  Future<void> createOrUpdateOffensivePlay() async {
+  Future<void> createOrUpdateOffensivePlay(myOffense) async {
     final personnel = personnelController.text.trim();
     final formation = formationController.text.trim();
     final adjustment = adjustmentController.text.trim();
@@ -88,21 +88,21 @@ class OffensiveController extends ChangeNotifier {
         );
         myOffense = newOffense;
       } else {
-        final updatedOffense = OffensiveData(
-          id: myOffense!.id,
-          createdAt: myOffense!.createdAt,
-          personnel: personnel,
-          formation: formation,
-          adjustment: adjustment,
-          shift: shift,
-          motion: motion,
-          run: run,
-          protection: protection,
-          pass: pass,
-          special: special,
-          team_id: teamId ?? '', 
-        );
-        final result = await offensiveViewModel.updateOffensivePlay(updatedOffense);
+        // final updatedOffense = OffensiveData(
+        //   id: myOffense!.id,
+        //   createdAt: myOffense!.createdAt,
+        //   personnel: personnel,
+        //   formation: formation,
+        //   adjustment: adjustment,
+        //   shift: shift,
+        //   motion: motion,
+        //   run: run,
+        //   protection: protection,
+        //   pass: pass,
+        //   special: special,
+        //   team_id: teamId ?? '', 
+        // );
+        final result = await offensiveViewModel.updateOffensivePlay(myOffense);
         myOffense = result;
       }
       notifyListeners();

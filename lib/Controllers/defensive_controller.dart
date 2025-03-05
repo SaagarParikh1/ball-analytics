@@ -52,17 +52,18 @@ class DefensiveController extends ChangeNotifier {
 
   // 2.5 FUNCTIONS Creates or Updates to SUPABASE (UI->CONTROLLERS->MODELS->SERVICES->SUPABASE)
   // 2.5.1 Sends Team Data
-  Future<void> createOrUpdateDefensivePlay() async {
-    final scheme = schemeController.text.trim();
-    final box = boxController.text.trim();
-    final front = frontController.text.trim();
-    final stunt = stuntController.text.trim();
-    final blitz = blitzController.text.trim();
-    final coverage = coverageController.text.trim();
-    final special = specialController.text.trim();
+  Future<void> createOrUpdateDefensivePlay(myDefense) async {
+    
 
     try {
       if (myDefense == null) {
+        final scheme = schemeController.text.trim();
+        final box = boxController.text.trim();
+        final front = frontController.text.trim();
+        final stunt = stuntController.text.trim();
+        final blitz = blitzController.text.trim();
+        final coverage = coverageController.text.trim();
+        final special = specialController.text.trim();
         final newDefense = await defensiveViewModel.createDefensivePlay(
           scheme: scheme,
           box: box,
@@ -75,19 +76,19 @@ class DefensiveController extends ChangeNotifier {
         );
         myDefense = newDefense;
       } else {
-        final updatedDefense = DefensiveData(
+        /*final updatedDefense = DefensiveData(
           id: myDefense!.id,
           createdAt: myDefense!.createdAt,
-          scheme: scheme,
-          box: box,
+          scheme: myDefense!.scheme,
+          box: myDefense!.box,
           front: front,
           stunt: stunt,
           blitz: blitz,
           coverage: coverage,
           special: special,
           team_id: teamId ?? '',
-        );
-        final result = await defensiveViewModel.updateDefensivePlay(updatedDefense);
+        );*/
+        final result = await defensiveViewModel.updateDefensivePlay(myDefense);
         myDefense = result;
       }
       notifyListeners();

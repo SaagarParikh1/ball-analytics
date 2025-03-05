@@ -16,13 +16,13 @@ class DefensiveData {
   // 2.1 DEFINE CLASS OF DATA THAT REPRESENTS DATA TABLES IN SUPABASE
   final String? id;
   final DateTime? createdAt;
-  final String? scheme;
-  final String? box;
-  final String? front;
-  final String? stunt;
-  final String? blitz;
-  final String? coverage;
-  final String? special;
+   String? scheme;
+   String? box;
+   String? front;
+   String? stunt;
+   String? blitz;
+   String? coverage;
+   String? special;
   final String team_id;
 
   DefensiveData({

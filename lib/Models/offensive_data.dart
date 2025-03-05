@@ -17,15 +17,15 @@ class OffensiveData {
   // 2.1 DEFINE CLASS OF DATA THAT REPRESENTS DATA TABLES IN SUPABASE
   final String? id;
   final DateTime? createdAt;
-  final String? personnel;
-  final String? formation;
-  final String? adjustment;
-  final String? shift;
-  final String? motion;
-  final String? run;
-  final String? protection;
-  final String? pass;
-  final String? special;
+   String? personnel;
+   String? formation;
+   String? adjustment;
+   String? shift;
+   String? motion;
+   String? run;
+   String? protection;
+   String? pass;
+   String? special;
   final String team_id;
 
   OffensiveData({
