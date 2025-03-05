@@ -116,7 +116,7 @@ class _PlaybookPageState extends State<PlaybookPage> {
                                         IconButton(
                                           icon: const Icon(Icons.edit, color: Colors.blue),
                                           onPressed: () {
-                                            _showEditDialog(context, play);
+                                            _showEditDialog(context, play, controller);
                                           },
                                         ),
                                         IconButton(
@@ -235,7 +235,7 @@ class _PlaybookPageState extends State<PlaybookPage> {
                                         IconButton(
                                           icon: const Icon(Icons.edit, color: Colors.blue),
                                           onPressed: () {
-                                            _showEditDefensiveDialog(context, play);
+                                            _showEditDefensiveDialog(context, play, controller);
                                           },
                                         ),
                                         IconButton(
@@ -317,7 +317,7 @@ class _PlaybookPageState extends State<PlaybookPage> {
   }
 
   // Editing dialog for offensive plays.
-  void _showEditDialog(BuildContext context, dynamic play) {
+  void _showEditDialog(BuildContext context, dynamic play, dynamic controller) {
     TextEditingController personnelController = TextEditingController(text: play?.personnel ?? '');
     TextEditingController formationController = TextEditingController(text: play?.formation ?? '');
     TextEditingController adjustmentController = TextEditingController(text: play?.adjustment ?? '');
@@ -355,7 +355,7 @@ class _PlaybookPageState extends State<PlaybookPage> {
               child: const Text('Cancel'),
             ),
             ElevatedButton(
-              onPressed: () {
+              onPressed: () async {
                 play.personnel = personnelController.text;
                 play.formation = formationController.text;
                 play.adjustment = adjustmentController.text;
@@ -365,6 +365,7 @@ class _PlaybookPageState extends State<PlaybookPage> {
                 play.protection = protectionController.text;
                 play.pass = passController.text;
                 play.special = specialController.text;
+                await controller.createOrUpdateOffensivePlay(play);
                 Navigator.of(ctx).pop();
               },
               child: const Text('Save'),
@@ -376,7 +377,7 @@ class _PlaybookPageState extends State<PlaybookPage> {
   }
 
   // Editing dialog for defensive plays.
-  void _showEditDefensiveDialog(BuildContext context, dynamic play) {
+  void _showEditDefensiveDialog(BuildContext context, dynamic play, dynamic controller) {
     TextEditingController schemeController = TextEditingController(text: play?.scheme ?? '');
     TextEditingController boxController = TextEditingController(text: play?.box ?? '');
     TextEditingController frontController = TextEditingController(text: play?.front ?? '');
@@ -410,7 +411,7 @@ class _PlaybookPageState extends State<PlaybookPage> {
               child: const Text('Cancel'),
             ),
             ElevatedButton(
-              onPressed: () {
+              onPressed: () async {
                 play.scheme = schemeController.text;
                 play.box = boxController.text;
                 play.front = frontController.text;
@@ -418,7 +419,9 @@ class _PlaybookPageState extends State<PlaybookPage> {
                 play.blitz = blitzController.text;
                 play.coverage = coverageController.text;
                 play.special = specialController.text;
+                await controller.createOrUpdateDefensivePlay(play);
                 Navigator.of(ctx).pop();
+                
               },
               child: const Text('Save'),
             ),
