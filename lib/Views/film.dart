@@ -7,7 +7,7 @@ import '/Models/game_data.dart'; // For referencing the model if needed
 class FilmPage extends StatelessWidget {
   const FilmPage({Key? key}) : super(key: key);
 
-  @override
+ @override
 Widget build(BuildContext context) {
   return ChangeNotifierProvider<FilmController>(
     create: (_) => FilmController()..initController(),
@@ -15,31 +15,32 @@ Widget build(BuildContext context) {
       body: Consumer<FilmController>(
         builder: (context, controller, _) {
           return SingleChildScrollView(
-            padding: const EdgeInsets.all(16.0),
             child: Column(
               children: [
-                const AppNavbar(), // If you have a custom top nav
-                const SizedBox(height: 20),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Left: Game Data
-                    Expanded(
-                      child: _buildGameDataSection(context, controller),
-                    ),
-                    const SizedBox(width: 16),
+                const AppNavbar(),
+                Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Left: Game Data
+                      Expanded(
+                        child: _buildGameDataSection(context, controller),
+                      ),
+                      const SizedBox(width: 16),
 
-                    // Middle: Offensive Data
-                    Expanded(
-                      child: _buildOffenseDataSection(context, controller),
-                    ),
-                    const SizedBox(width: 16),
+                      // Middle: Offensive Data
+                      Expanded(
+                        child: _buildOffenseDataSection(context, controller),
+                      ),
+                      const SizedBox(width: 16),
 
-                    // Right: Defensive Data
-                    Expanded(
-                      child: _buildDefenseDataSection(context, controller),
-                    ),
-                  ],
+                      // Right: Defensive Data
+                      Expanded(
+                        child: _buildDefenseDataSection(context, controller),
+                      ),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 20),
                 ElevatedButton(
@@ -68,6 +69,7 @@ Widget build(BuildContext context) {
     ),
   );
 }
+
 
   // -------------------------------------------------------------
   // Left Column: Game Data
