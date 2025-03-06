@@ -213,63 +213,103 @@ Widget build(BuildContext context) {
 
   // Yardline => plus or minus, and numbers 0-5 or 0-50?
   Widget _buildYardlineButtons(FilmController c) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Text('Yardline', style: TextStyle(fontWeight: FontWeight.bold)),
-        // Row for plus/minus
-        Row(
-          children: [
-            ChoiceChip(
-              label: const Text('+'),
-              selected: c.yardlinePlus,
-              onSelected: (val) {
-                c.yardlinePlus = true;
-                c.notifyListeners();
-              },
-              selectedColor: const Color(0xFF15415F),
-              labelStyle: TextStyle(
-                color: c.yardlinePlus ? Colors.white : Colors.black,
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      const Text('Yardline', style: TextStyle(fontWeight: FontWeight.bold)),
+      const SizedBox(height: 8),
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Column for + and -
+          Column(
+            children: [
+              ChoiceChip(
+                label: const Text('+'),
+                selected: c.yardlinePlus,
+                onSelected: (val) {
+                  c.yardlinePlus = true;
+                  c.notifyListeners();
+                },
+                selectedColor: const Color(0xFF006B7F), // New color for + button
+                labelStyle: TextStyle(
+                  color: c.yardlinePlus ? Colors.white : Colors.black,
+                ),
               ),
-            ),
-            const SizedBox(width: 8),
-            ChoiceChip(
-              label: const Text('-'),
-              selected: !c.yardlinePlus,
-              onSelected: (val) {
-                c.yardlinePlus = false;
-                c.notifyListeners();
-              },
-              selectedColor: const Color(0xFF15415F),
-              labelStyle: TextStyle(
-                color: !c.yardlinePlus ? Colors.white : Colors.black,
+              const SizedBox(height: 6),
+              ChoiceChip(
+                label: const Text('-'),
+                selected: !c.yardlinePlus,
+                onSelected: (val) {
+                  c.yardlinePlus = false;
+                  c.notifyListeners();
+                },
+                selectedColor: const Color(0xFF006B7F), // New color for - button
+                labelStyle: TextStyle(
+                  color: !c.yardlinePlus ? Colors.white : Colors.black,
+                ),
               ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 6),
-        // 2 rows of numbers 0-5 => or 0-50. Let's do the user’s request: 0-5 * 2 rows?
-        Wrap(
-          spacing: 6,
-          runSpacing: 6,
-          children: [0, 1, 2, 3, 4, 5].map((num) {
-            return ChoiceChip(
-              label: Text(num.toString()),
-              selected: c.yardlineNumber == num,
-              onSelected: (_) {
-                c.yardlineNumber = num;
-                c.notifyListeners();
-              },
-              selectedColor: const Color(0xFF15415F),
-              labelStyle: TextStyle(
-                color: c.yardlineNumber == num ? Colors.white : Colors.black,
+            ],
+          ),
+          const SizedBox(width: 8),
+          // Numbers 0-5 for +
+          Column(
+            children: [
+              Row(
+                children: [0, 1, 2, 3, 4, 5].map((num) {
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 3),
+                    child: ChoiceChip(
+                      label: Text(num.toString()),
+                      selected: c.yardlinePlus && c.yardlineNumber == num,
+                      onSelected: (selected) {
+                        if (c.yardlinePlus) {
+                          c.yardlineNumber = num;
+                          c.notifyListeners();
+                        }
+                      },
+                      selectedColor: const Color(0xFF15415F),
+                      labelStyle: TextStyle(
+                        color: (c.yardlinePlus && c.yardlineNumber == num)
+                            ? Colors.white
+                            : Colors.black,
+                      ),
+                    ),
+                  );
+                }).toList(),
               ),
-            );
-          }).toList(),
-        ),
-      ],
-    );
-  }
+              const SizedBox(height: 6),
+              Row(
+                children: [0, 1, 2, 3, 4, 5].map((num) {
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 3),
+                    child: ChoiceChip(
+                      label: Text(num.toString()),
+                      selected: !c.yardlinePlus && c.yardlineNumber == num,
+                      onSelected: (selected) {
+                        if (!c.yardlinePlus) {
+                          c.yardlineNumber = num;
+                          c.notifyListeners();
+                        }
+                      },
+                      selectedColor: const Color(0xFF15415F),
+                      labelStyle: TextStyle(
+                        color: (!c.yardlinePlus && c.yardlineNumber == num)
+                            ? Colors.white
+                            : Colors.black,
+                      ),
+                    ),
+                  );
+                }).toList(),
+              ),
+            ],
+          ),
+        ],
+      ),
+    ],
+  );
+}
+
 
   // Down => 1,2,3,4 chips
   Widget _buildDownChips(FilmController c) {

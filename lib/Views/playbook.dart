@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:landingpages/Models/defensive_data.dart';
 import 'package:provider/provider.dart';
 import '/Controllers/offensive_controller.dart';
 import '/Controllers/defensive_controller.dart'; // defensive controller import
@@ -8,7 +7,6 @@ import '/Widgets/add_a_play.dart';
 import '/Widgets/add_a_defensive_play.dart';
 import '/Widgets/add_a_component.dart';
 import '/Widgets/add_a_defensive_component.dart';
-import '/Models/offensive_data.dart';
 
 class PlaybookPage extends StatefulWidget {
   const PlaybookPage({Key? key}) : super(key: key);
@@ -150,7 +148,7 @@ Widget _buildOffensiveView() {
                                       IconButton(
                                         icon: const Icon(Icons.edit, color: Colors.blue),
                                         onPressed: () {
-                                          _showEditDialog(context, play!, controller);
+                                          _showEditDialog(context, play);
                                         },
                                       ),
                                       IconButton(
@@ -211,7 +209,7 @@ Widget _buildOffensiveView() {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16),
                         ),
-                        backgroundColor: Colors.deepOrangeAccent, // Harmonious color
+                        backgroundColor: Colors.grey, // Harmonious color
                         elevation: 5,
                         shadowColor: Colors.deepOrange.withOpacity(0.5),
                       ),
@@ -307,7 +305,7 @@ Widget _buildDefensiveView() {
                                       IconButton(
                                         icon: const Icon(Icons.edit, color: Colors.blue),
                                         onPressed: () {
-                                          _showEditDefensiveDialog(context, play!, controller);
+                                          _showEditDefensiveDialog(context, play);
                                         },
                                       ),
                                       IconButton(
@@ -405,16 +403,16 @@ Widget _buildDefensiveView() {
 
 
   // Editing dialog for offensive plays.
-  void _showEditDialog(BuildContext context, OffensiveData play, dynamic controller) {
-    TextEditingController personnelController = TextEditingController(text: play.personnel ?? '');
-    TextEditingController formationController = TextEditingController(text: play.formation ?? '');
-    TextEditingController adjustmentController = TextEditingController(text: play.adjustment ?? '');
-    TextEditingController shiftController = TextEditingController(text: play.shift ?? '');
-    TextEditingController motionController = TextEditingController(text: play.motion ?? '');
-    TextEditingController runController = TextEditingController(text: play.run ?? '');
-    TextEditingController protectionController = TextEditingController(text: play.protection ?? '');
-    TextEditingController passController = TextEditingController(text: play.pass ?? '');
-    TextEditingController specialController = TextEditingController(text: play.special ?? '');
+  void _showEditDialog(BuildContext context, dynamic play) {
+    TextEditingController personnelController = TextEditingController(text: play?.personnel ?? '');
+    TextEditingController formationController = TextEditingController(text: play?.formation ?? '');
+    TextEditingController adjustmentController = TextEditingController(text: play?.adjustment ?? '');
+    TextEditingController shiftController = TextEditingController(text: play?.shift ?? '');
+    TextEditingController motionController = TextEditingController(text: play?.motion ?? '');
+    TextEditingController runController = TextEditingController(text: play?.run ?? '');
+    TextEditingController protectionController = TextEditingController(text: play?.protection ?? '');
+    TextEditingController passController = TextEditingController(text: play?.pass ?? '');
+    TextEditingController specialController = TextEditingController(text: play?.special ?? '');
 
     showDialog(
       context: context,
@@ -443,20 +441,17 @@ Widget _buildDefensiveView() {
               child: const Text('Cancel'),
             ),
             ElevatedButton(
-              onPressed: () async {
-                 play.personnel= personnelController.text;
-                 play.formation = formationController.text;
-                 play.adjustment = adjustmentController.text;
-                 play.shift = shiftController.text;
-                 play.motion = motionController.text;
-                 play.run = runController.text;
-                 play.protection = protectionController.text;
-                 play.pass = passController.text;
-                 play.special = specialController.text;
-                
-                await controller.createOrUpdateOffensivePlay(play);
+              onPressed: () {
+                play.personnel = personnelController.text;
+                play.formation = formationController.text;
+                play.adjustment = adjustmentController.text;
+                play.shift = shiftController.text;
+                play.motion = motionController.text;
+                play.run = runController.text;
+                play.protection = protectionController.text;
+                play.pass = passController.text;
+                play.special = specialController.text;
                 Navigator.of(ctx).pop();
-                //Provider.of<OffensiveController>(context, listen: false).fetchOffensiveData();
               },
               child: const Text('Save'),
             ),
@@ -467,14 +462,14 @@ Widget _buildDefensiveView() {
   }
 
   // Editing dialog for defensive plays.
-  void _showEditDefensiveDialog(BuildContext context, DefensiveData play, dynamic controller) {
-    TextEditingController schemeController = TextEditingController(text: play.scheme ?? '');
-    TextEditingController boxController = TextEditingController(text: play.box ?? '');
-    TextEditingController frontController = TextEditingController(text: play.front ?? '');
-    TextEditingController stuntController = TextEditingController(text: play.stunt ?? '');
-    TextEditingController blitzController = TextEditingController(text: play.blitz ?? '');
-    TextEditingController coverageController = TextEditingController(text: play.coverage ?? '');
-    TextEditingController specialController = TextEditingController(text: play.special ?? '');
+  void _showEditDefensiveDialog(BuildContext context, dynamic play) {
+    TextEditingController schemeController = TextEditingController(text: play?.scheme ?? '');
+    TextEditingController boxController = TextEditingController(text: play?.box ?? '');
+    TextEditingController frontController = TextEditingController(text: play?.front ?? '');
+    TextEditingController stuntController = TextEditingController(text: play?.stunt ?? '');
+    TextEditingController blitzController = TextEditingController(text: play?.blitz ?? '');
+    TextEditingController coverageController = TextEditingController(text: play?.coverage ?? '');
+    TextEditingController specialController = TextEditingController(text: play?.special ?? '');
 
     showDialog(
       context: context,
@@ -501,7 +496,7 @@ Widget _buildDefensiveView() {
               child: const Text('Cancel'),
             ),
             ElevatedButton(
-              onPressed: () async {
+              onPressed: () {
                 play.scheme = schemeController.text;
                 play.box = boxController.text;
                 play.front = frontController.text;
@@ -509,9 +504,7 @@ Widget _buildDefensiveView() {
                 play.blitz = blitzController.text;
                 play.coverage = coverageController.text;
                 play.special = specialController.text;
-                await controller.createOrUpdateDefensivePlay(play);
                 Navigator.of(ctx).pop();
-                
               },
               child: const Text('Save'),
             ),
