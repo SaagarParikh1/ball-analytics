@@ -231,7 +231,7 @@ Widget build(BuildContext context) {
                   c.yardlinePlus = true;
                   c.notifyListeners();
                 },
-                selectedColor: const Color(0xFF006B7F), // New color for + button
+                selectedColor: const Color.fromARGB(255, 36, 109, 177), // New color for + button
                 labelStyle: TextStyle(
                   color: c.yardlinePlus ? Colors.white : Colors.black,
                 ),
@@ -244,7 +244,7 @@ Widget build(BuildContext context) {
                   c.yardlinePlus = false;
                   c.notifyListeners();
                 },
-                selectedColor: const Color(0xFF006B7F), // New color for - button
+                selectedColor: const Color.fromARGB(255, 36, 109, 177), // New color for - button
                 labelStyle: TextStyle(
                   color: !c.yardlinePlus ? Colors.white : Colors.black,
                 ),
@@ -252,7 +252,7 @@ Widget build(BuildContext context) {
             ],
           ),
           const SizedBox(width: 8),
-          // Numbers 0-5 for +
+          // Numbers 0-5 for the top row (tens place)
           Column(
             children: [
               Row(
@@ -261,16 +261,15 @@ Widget build(BuildContext context) {
                     padding: const EdgeInsets.symmetric(horizontal: 3),
                     child: ChoiceChip(
                       label: Text(num.toString()),
-                      selected: c.yardlinePlus && c.yardlineNumber == num,
+                      selected: c.yardlineNumber ~/ 10 == num, // Tens place
                       onSelected: (selected) {
-                        if (c.yardlinePlus) {
-                          c.yardlineNumber = num;
-                          c.notifyListeners();
-                        }
+                        // Update only the tens place of the yardline number
+                        c.yardlineNumber = (num * 10) + (c.yardlineNumber % 10);
+                        c.notifyListeners();
                       },
                       selectedColor: const Color(0xFF15415F),
                       labelStyle: TextStyle(
-                        color: (c.yardlinePlus && c.yardlineNumber == num)
+                        color: (c.yardlineNumber ~/ 10 == num)
                             ? Colors.white
                             : Colors.black,
                       ),
@@ -278,23 +277,24 @@ Widget build(BuildContext context) {
                   );
                 }).toList(),
               ),
-              const SizedBox(height: 6),
+              // Add extra vertical padding between rows
+              const SizedBox(height: 6), // Increased vertical padding
+              // Numbers 0-5 for the bottom row (ones place)
               Row(
                 children: [0, 1, 2, 3, 4, 5].map((num) {
                   return Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 3),
                     child: ChoiceChip(
                       label: Text(num.toString()),
-                      selected: !c.yardlinePlus && c.yardlineNumber == num,
+                      selected: c.yardlineNumber % 10 == num, // Ones place
                       onSelected: (selected) {
-                        if (!c.yardlinePlus) {
-                          c.yardlineNumber = num;
-                          c.notifyListeners();
-                        }
+                        // Update only the ones place of the yardline number
+                        c.yardlineNumber = (c.yardlineNumber ~/ 10) * 10 + num;
+                        c.notifyListeners();
                       },
                       selectedColor: const Color(0xFF15415F),
                       labelStyle: TextStyle(
-                        color: (!c.yardlinePlus && c.yardlineNumber == num)
+                        color: (c.yardlineNumber % 10 == num)
                             ? Colors.white
                             : Colors.black,
                       ),
