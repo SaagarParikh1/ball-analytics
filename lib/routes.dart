@@ -37,7 +37,7 @@ class AppRoutes {
       playbook: (context) => PlaybookPage(),
       film: (context) => FilmPage(),
       analytics: (context) => AnalyticsPage(),
-      gameplan: (context) => GameplanPage(),
+      gameplan: (context) => GamePlanPage(),
       account: (context) => AccountPage(),
     };
   }
