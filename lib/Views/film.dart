@@ -47,20 +47,52 @@ class FilmPage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 20),
-                  ElevatedButton(
-                    onPressed: () => controller.savePlay(),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF15415F),
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 30,
-                        vertical: 15,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      ElevatedButton(
+                        onPressed: () async {
+                          if (controller.currentlyEditingPlay != null) {
+                            await controller.updateCurrentPlay();
+                          } else {
+                            await controller.savePlay();
+                          }
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFF15415F),
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 30,
+                            vertical: 15,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                        ),
+                        child: Text(controller.currentlyEditingPlay != null ? 'Update Play' : 'Save Play'),
                       ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                    ),
-                    child: const Text('Save Play'),
+                      if (controller.currentlyEditingPlay != null) ...[
+                        const SizedBox(width: 16),
+                        ElevatedButton(
+                          onPressed: () {
+                            controller.currentlyEditingPlay = null;
+                            controller.clearFields();
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.grey,
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 30,
+                              vertical: 15,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                          ),
+                          child: const Text('Cancel Edit'),
+                        ),
+                      ],
+                    ],
                   ),
                   const SizedBox(height: 20),
                   // The bottom listing of all plays

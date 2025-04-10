@@ -42,9 +42,12 @@ class _BuildPracticeDialogState extends State<BuildPracticeDialog> {
   // For up to 15 drills
   List<Map<String, dynamic>> _practiceDrills = List.generate(15, (index) {
     return {
-      'drillType': 'Individual',
+      'id': 'drill_$index',
+      'name': 'Drill ${index + 1}',
+      'type': 'Individual',
       'tempo': 'Touch',
       'numPeriods': 1,
+      'plays': [],
     };
   });
 
@@ -54,40 +57,84 @@ class _BuildPracticeDialogState extends State<BuildPracticeDialog> {
       title: const Text('Create Practice'),
       content: SingleChildScrollView(
         child: SizedBox(
-          width: 400,
+          width: 500,
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              const Text(
+                'Practice Details',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 10),
               TextField(
                 controller: _practiceTitleController,
-                decoration: const InputDecoration(labelText: 'Title'),
+                decoration: const InputDecoration(
+                  labelText: 'Title',
+                  border: OutlineInputBorder(),
+                ),
               ),
+              const SizedBox(height: 10),
               TextField(
                 controller: _practiceDateController,
-                decoration: const InputDecoration(labelText: 'Date'),
+                decoration: const InputDecoration(
+                  labelText: 'Date',
+                  border: OutlineInputBorder(),
+                ),
               ),
+              const SizedBox(height: 10),
               TextField(
                 controller: _practiceLocationController,
-                decoration: const InputDecoration(labelText: 'Location'),
+                decoration: const InputDecoration(
+                  labelText: 'Location',
+                  border: OutlineInputBorder(),
+                ),
               ),
+              const SizedBox(height: 10),
               TextField(
                 controller: _practiceDressController,
-                decoration: const InputDecoration(labelText: 'Dress'),
+                decoration: const InputDecoration(
+                  labelText: 'Dress',
+                  border: OutlineInputBorder(),
+                ),
               ),
+              const SizedBox(height: 10),
               TextField(
                 controller: _practiceTypeController,
-                decoration: const InputDecoration(labelText: 'Type'),
+                decoration: const InputDecoration(
+                  labelText: 'Type',
+                  border: OutlineInputBorder(),
+                ),
               ),
-              TextField(
-                controller: _practiceTimePerPeriodController,
-                decoration:
-                    const InputDecoration(labelText: 'Time per Period'),
-                keyboardType: TextInputType.number,
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: _practiceTimePerPeriodController,
+                      decoration: const InputDecoration(
+                        labelText: 'Time per Period (minutes)',
+                        border: OutlineInputBorder(),
+                      ),
+                      keyboardType: TextInputType.number,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: TextField(
+                      controller: _practiceNumOfPeriodsController,
+                      decoration: const InputDecoration(
+                        labelText: 'Number of Periods',
+                        border: OutlineInputBorder(),
+                      ),
+                      keyboardType: TextInputType.number,
+                    ),
+                  ),
+                ],
               ),
-              TextField(
-                controller: _practiceNumOfPeriodsController,
-                decoration:
-                    const InputDecoration(labelText: 'Number of Periods'),
-                keyboardType: TextInputType.number,
+              const SizedBox(height: 20),
+              const Text(
+                'Practice Drills',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 10),
               _buildDrillsList(),
@@ -110,69 +157,94 @@ class _BuildPracticeDialogState extends State<BuildPracticeDialog> {
 
   Widget _buildDrillsList() {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Text(
-          'Drills (up to 15)',
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
-        for (int i = 0; i < _practiceDrills.length; i++)
-          Row(
-            children: [
-              // Drill type
-              Expanded(
-                flex: 3,
-                child: DropdownButton<String>(
-                  value: _practiceDrills[i]['drillType'],
-                  onChanged: (newValue) {
-                    setState(() {
-                      _practiceDrills[i]['drillType'] = newValue!;
-                    });
-                  },
-                  items: _drillTypes.map<DropdownMenuItem<String>>((String value) {
-                    return DropdownMenuItem(value: value, child: Text(value));
-                  }).toList(),
+      children: List.generate(15, (index) {
+        return Card(
+          margin: const EdgeInsets.only(bottom: 10),
+          child: Padding(
+            padding: const EdgeInsets.all(10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Drill ${index + 1}',
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-              ),
-              // Tempo
-              Expanded(
-                flex: 2,
-                child: DropdownButton<String>(
-                  value: _practiceDrills[i]['tempo'],
-                  onChanged: (newValue) {
-                    setState(() {
-                      _practiceDrills[i]['tempo'] = newValue!;
-                    });
-                  },
-                  items: _tempoTypes.map<DropdownMenuItem<String>>((String value) {
-                    return DropdownMenuItem(value: value, child: Text(value));
-                  }).toList(),
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    Expanded(
+                      child: DropdownButtonFormField<String>(
+                        value: _practiceDrills[index]['type'],
+                        decoration: const InputDecoration(
+                          labelText: 'Drill Type',
+                          border: OutlineInputBorder(),
+                        ),
+                        items: _drillTypes.map((type) {
+                          return DropdownMenuItem<String>(
+                            value: type,
+                            child: Text(type),
+                          );
+                        }).toList(),
+                        onChanged: (value) {
+                          setState(() {
+                            _practiceDrills[index]['type'] = value!;
+                          });
+                        },
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: DropdownButtonFormField<String>(
+                        value: _practiceDrills[index]['tempo'],
+                        decoration: const InputDecoration(
+                          labelText: 'Tempo',
+                          border: OutlineInputBorder(),
+                        ),
+                        items: _tempoTypes.map((tempo) {
+                          return DropdownMenuItem<String>(
+                            value: tempo,
+                            child: Text(tempo),
+                          );
+                        }).toList(),
+                        onChanged: (value) {
+                          setState(() {
+                            _practiceDrills[index]['tempo'] = value!;
+                          });
+                        },
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: TextField(
+                        decoration: const InputDecoration(
+                          labelText: 'Number of Periods',
+                          border: OutlineInputBorder(),
+                        ),
+                        keyboardType: TextInputType.number,
+                        controller: TextEditingController(
+                          text: _practiceDrills[index]['numPeriods'].toString(),
+                        ),
+                        onChanged: (value) {
+                          setState(() {
+                            _practiceDrills[index]['numPeriods'] = int.tryParse(value) ?? 1;
+                          });
+                        },
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-              // # of periods
-              Expanded(
-                flex: 2,
-                child: TextField(
-                  decoration: const InputDecoration(labelText: '# Periods'),
-                  keyboardType: TextInputType.number,
-                  onChanged: (val) {
-                    setState(() {
-                      _practiceDrills[i]['numPeriods'] =
-                          int.tryParse(val) ?? 1;
-                    });
-                  },
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
-      ],
+        );
+      }),
     );
   }
 
   void _onCreatePressed() {
-    // Collect all data & pop back
-    // In a real app, you’d likely pass to the controller, then close the dialog
-    // For demonstration, we’ll just send back a map
     final Map<String, dynamic> practiceData = {
       'title': _practiceTitleController.text,
       'date': _practiceDateController.text,

@@ -41,8 +41,6 @@ class GameDataSection extends StatelessWidget {
             _buildDistanceChips(),
             const SizedBox(height: 12),
             _buildFlagSwitch(),
-            const SizedBox(height: 12),
-            _buildResultDropdown(),
           ],
         ),
       ),
@@ -280,28 +278,6 @@ class GameDataSection extends StatelessWidget {
           activeColor: const Color(0xFF15415F),
         ),
       ],
-    );
-  }
-
-  Widget _buildResultDropdown() {
-    return DropdownButtonFormField<String>(
-      isDense: true,
-      decoration: const InputDecoration(
-        labelText: 'Result',
-        border: OutlineInputBorder(),
-      ),
-      value: controller.selectedResult,
-      items: const [
-        DropdownMenuItem(value: 'Touchdown', child: Text('Touchdown')),
-        DropdownMenuItem(value: 'Sack', child: Text('Sack')),
-        DropdownMenuItem(value: 'Fumble', child: Text('Fumble')),
-        DropdownMenuItem(value: 'Interception', child: Text('Interception')),
-        DropdownMenuItem(value: 'First-Down', child: Text('First-Down')),
-      ],
-      onChanged: (val) {
-        controller.selectedResult = val;
-        controller.notifyListeners();
-      },
     );
   }
 } 

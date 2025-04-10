@@ -93,36 +93,42 @@ class TeamDataService {
   }
 
   Future<String?> getCurrTeamID() async {
+    print('Getting current team ID...');
     final supabase = Supabase.instance.client;
     final user = supabase.auth.currentUser;
 
     if (user == null) {
+      print('Error: No user is logged in');
       throw Exception("No user is logged in.");
     }
+    print('Current user ID: ${user.id}');
+    
     try {
-    final profileResponse = await supabase
-        .from('profiles')
-        .select('team_id')
-        .eq('id', user.id)
-        .maybeSingle();
+      final profileResponse = await supabase
+          .from('profiles')
+          .select('team_id')
+          .eq('id', user.id)
+          .maybeSingle();
       
-    if (profileResponse == null) {
-      return null; // Exit if no team is assigned
-    }
+      print('Profile response: $profileResponse');
+      
+      if (profileResponse == null) {
+        print('No profile found for user');
+        return null;
+      }
 
-    if (profileResponse['team_id'] == null){
-      print("No team assigned to this user. Skipping team data population.");
-      return null;
-    }
+      if (profileResponse['team_id'] == null){
+        print("No team assigned to this user");
+        return null;
+      }
 
-    return profileResponse['team_id'];
+      print('Found team ID: ${profileResponse['team_id']}');
+      return profileResponse['team_id'];
     }
     catch (e) {
       print('Error fetching team id: $e');
       return null;
     }
-
-    
   }
 }
 /// ---------------------------------------------------------------------------------------------

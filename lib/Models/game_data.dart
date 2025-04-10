@@ -9,7 +9,7 @@ class GameData {
 
   // -------- Game Data --------
   final int? playNumber;
-  final int? driveNumber;
+  final int? drive;
   final int? quarter;
   // yardline can store the + or - sign, e.g. "+40" or "-30"
   final String? yardline;
@@ -17,7 +17,6 @@ class GameData {
   final int? down; // 1-4
   final int? distance;
   final bool? flag;
-  final String? result; // Touchdown, Sack, Fumble, Interception, First-Down, etc.
 
   // -------- Offensive Data --------
   final String? personnel;
@@ -47,14 +46,13 @@ class GameData {
     this.id,
     this.createdAt,
     this.playNumber,
-    this.driveNumber,
+    this.drive,
     this.quarter,
     this.yardline,
     this.hash,
     this.down,
     this.distance,
     this.flag,
-    this.result,
     this.personnel,
     this.formation,
     this.adjustment,
@@ -83,14 +81,13 @@ class GameData {
           ? DateTime.parse(json['created_at'])
           : null,
       playNumber: json['play_number'],
-      driveNumber: json['drive_number'],
+      drive: json['drive'],
       quarter: json['quarter'],
       yardline: json['yardline'],
       hash: json['hash'],
       down: json['down'],
       distance: json['distance'],
       flag: json['flag'],
-      result: json['result'],
       personnel: json['personnel'],
       formation: json['formation'],
       adjustment: json['adjustment'],
@@ -116,14 +113,13 @@ class GameData {
   Map<String, dynamic> toJson() {
     return {
       'play_number': playNumber,
-      'drive_number': driveNumber,
+      'drive': drive,
       'quarter': quarter,
       'yardline': yardline,
       'hash': hash,
       'down': down,
       'distance': distance,
       'flag': flag,
-      'result': result,
       'personnel': personnel,
       'formation': formation,
       'adjustment': adjustment,

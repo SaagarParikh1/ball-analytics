@@ -9,17 +9,30 @@ class FilmDataService {
 
   // Insert a new play into "game_data" table.
   Future<GameData> createGameData(GameData data) async {
-    final response = await _client
-        .from('game_data')
-        .insert(data.toJson())
-        .select()
-        .maybeSingle();
+    print('FilmDataService: Creating new game data');
+    print('FilmDataService: Data to insert: ${data.toJson()}');
+    
+    try {
+      final response = await _client
+          .from('game_data')
+          .insert(data.toJson())
+          .select()
+          .maybeSingle();
 
-    if (response == null) {
-      throw Exception('Failed to insert play into game_data table.');
+      print('FilmDataService: Supabase response: $response');
+
+      if (response == null) {
+        print('FilmDataService: Error - response is null');
+        throw Exception('Failed to insert play into game_data table.');
+      }
+
+      print('FilmDataService: Successfully created game data');
+      return GameData.fromJson(response as Map<String, dynamic>);
+    } catch (e) {
+      print('FilmDataService: Error creating game data: $e');
+      print('FilmDataService: Error details: ${e.toString()}');
+      rethrow;
     }
-
-    return GameData.fromJson(response as Map<String, dynamic>);
   }
 
   // Fetch all plays from the "game_data" table for this team_id.

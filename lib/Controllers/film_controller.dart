@@ -21,7 +21,6 @@ class FilmController extends ChangeNotifier {
   final TextEditingController distanceCtrl = TextEditingController();
 
   bool flagValue = false;
-  String? selectedResult;
 
   final TextEditingController personnelCtrl = TextEditingController();
   final TextEditingController formationCtrl = TextEditingController();
@@ -199,9 +198,13 @@ class FilmController extends ChangeNotifier {
 
   // ------------------ INIT / FETCH / SAVE -------------------
   Future<void> initController() async {
+    print('Initializing FilmController...');
     teamId = await _teamDataService.getCurrTeamID();
+    print('Team ID from initController: $teamId');
     if (teamId != null) {
       fetchAllPlays();
+    } else {
+      print('Warning: teamId is null after initialization');
     }
   }
 
@@ -213,15 +216,165 @@ class FilmController extends ChangeNotifier {
   }
 
   Future<void> savePlay() async {
-    if (teamId == null) return;
+    print('Attempting to save play...');
+    print('Current teamId: $teamId');
+    if (teamId == null) {
+      print('Error: Cannot save play - teamId is null');
+      return;
+    }
 
-    // Build the model from the current fields
+    // Validate play number
+    final playNumber = int.tryParse(playNumberCtrl.text);
+    if (playNumber == null) {
+      print('Error: Play number is required');
+      return;
+    }
+
+    print('Creating new play data with play number: $playNumber');
+    
+    // Build the model from the current fields - all fields optional except playNumber
     final newData = GameData(
       teamId: teamId!,
+      playNumber: playNumber,
+      // Optional fields - only include if they have values
+      drive: driveNumberCtrl.text.isNotEmpty ? int.tryParse(driveNumberCtrl.text) : null,
+      quarter: quarterCtrl.text.isNotEmpty ? int.tryParse(quarterCtrl.text) : null,
+      yardline: yardlineNumber > 0 
+          ? (yardlinePlus ? '+${yardlineNumber.toString()}' : '-${yardlineNumber.toString()}')
+          : null,
+      hash: hashCtrl.text.isNotEmpty ? hashCtrl.text : null,
+      down: downCtrl.text.isNotEmpty ? int.tryParse(downCtrl.text) : null,
+      distance: distanceCtrl.text.isNotEmpty ? int.tryParse(distanceCtrl.text) : null,
+      flag: flagValue,
+      personnel: personnelCtrl.text.isNotEmpty ? personnelCtrl.text : null,
+      formation: formationCtrl.text.isNotEmpty ? formationCtrl.text : null,
+      adjustment: adjustmentCtrl.text.isNotEmpty ? adjustmentCtrl.text : null,
+      shift: shiftCtrl.text.isNotEmpty ? shiftCtrl.text : null,
+      motion: motionCtrl.text.isNotEmpty ? motionCtrl.text : null,
+      run: runCtrl.text.isNotEmpty ? runCtrl.text : null,
+      protection: protectionCtrl.text.isNotEmpty ? protectionCtrl.text : null,
+      pass: passCtrl.text.isNotEmpty ? passCtrl.text : null,
+      specialOffense: specialOffenseCtrl.text.isNotEmpty ? specialOffenseCtrl.text : null,
+      passCompleted: passCompletedValue,
+      scheme: schemeCtrl.text.isNotEmpty ? schemeCtrl.text : null,
+      box: boxCtrl.text.isNotEmpty ? boxCtrl.text : null,
+      front: frontCtrl.text.isNotEmpty ? frontCtrl.text : null,
+      stunt: stuntCtrl.text.isNotEmpty ? stuntCtrl.text : null,
+      blitz: blitzCtrl.text.isNotEmpty ? blitzCtrl.text : null,
+      coverage: coverageCtrl.text.isNotEmpty ? coverageCtrl.text : null,
+      specialDefense: specialDefenseCtrl.text.isNotEmpty ? specialDefenseCtrl.text : null,
+    );
+
+    print('New play data created: ${newData.toJson()}');
+
+    // Insert into supabase
+    try {
+      print('Attempting to insert into Supabase...');
+      final inserted = await _filmDataService.createGameData(newData);
+      print('Successfully inserted play with ID: ${inserted.id}');
+      plays.add(inserted);
+      notifyListeners();
+
+      // Optionally auto-increment the play # for next time
+      int next = playNumber + 1;
+      playNumberCtrl.text = next.toString();
+
+      // Clear other fields
+      clearFields();
+    } catch (e) {
+      print('Error saving play: $e');
+      print('Error details: ${e.toString()}');
+    }
+  }
+
+  void clearFields() {
+    driveNumberCtrl.clear();
+    quarterCtrl.clear();
+    yardlineNumber = 0;
+    hashCtrl.clear();
+    downCtrl.clear();
+    distanceCtrl.clear();
+    flagValue = false;
+
+    personnelCtrl.clear();
+    formationCtrl.clear();
+    adjustmentCtrl.clear();
+    shiftCtrl.clear();
+    motionCtrl.clear();
+    runCtrl.clear();
+    protectionCtrl.clear();
+    passCtrl.clear();
+    specialOffenseCtrl.clear();
+    passCompletedValue = false;
+
+    schemeCtrl.clear();
+    boxCtrl.clear();
+    frontCtrl.clear();
+    stuntCtrl.clear();
+    blitzCtrl.clear();
+    coverageCtrl.clear();
+    specialDefenseCtrl.clear();
+
+    notifyListeners();
+  }
+
+  GameData? currentlyEditingPlay;
+
+  void editPlay(GameData play) {
+    currentlyEditingPlay = play;
+    
+    // Fill in all the form fields with the play's data
+    playNumberCtrl.text = play.playNumber?.toString() ?? '';
+    driveNumberCtrl.text = play.drive?.toString() ?? '';
+    quarterCtrl.text = play.quarter?.toString() ?? '';
+    
+    // Parse yardline string to set plus/minus and number
+    if (play.yardline != null) {
+      if (play.yardline!.startsWith('+')) {
+        yardlinePlus = true;
+        yardlineNumber = int.tryParse(play.yardline!.substring(1)) ?? 0;
+      } else if (play.yardline!.startsWith('-')) {
+        yardlinePlus = false;
+        yardlineNumber = int.tryParse(play.yardline!.substring(1)) ?? 0;
+      }
+    }
+    
+    hashCtrl.text = play.hash ?? '';
+    downCtrl.text = play.down?.toString() ?? '';
+    distanceCtrl.text = play.distance?.toString() ?? '';
+    flagValue = play.flag ?? false;
+
+    personnelCtrl.text = play.personnel ?? '';
+    formationCtrl.text = play.formation ?? '';
+    adjustmentCtrl.text = play.adjustment ?? '';
+    shiftCtrl.text = play.shift ?? '';
+    motionCtrl.text = play.motion ?? '';
+    runCtrl.text = play.run ?? '';
+    protectionCtrl.text = play.protection ?? '';
+    passCtrl.text = play.pass ?? '';
+    specialOffenseCtrl.text = play.specialOffense ?? '';
+    passCompletedValue = play.passCompleted ?? false;
+
+    schemeCtrl.text = play.scheme ?? '';
+    boxCtrl.text = play.box ?? '';
+    frontCtrl.text = play.front ?? '';
+    stuntCtrl.text = play.stunt ?? '';
+    blitzCtrl.text = play.blitz ?? '';
+    coverageCtrl.text = play.coverage ?? '';
+    specialDefenseCtrl.text = play.specialDefense ?? '';
+
+    notifyListeners();
+  }
+
+  Future<void> updateCurrentPlay() async {
+    if (currentlyEditingPlay == null || teamId == null) return;
+
+    final updatedData = GameData(
+      id: currentlyEditingPlay!.id,
+      teamId: teamId!,
       playNumber: int.tryParse(playNumberCtrl.text),
-      driveNumber: int.tryParse(driveNumberCtrl.text),
+      drive: int.tryParse(driveNumberCtrl.text),
       quarter: int.tryParse(quarterCtrl.text),
-      // yardline => plus or minus, plus the yardlineNumber
       yardline: yardlinePlus
           ? '+${yardlineNumber.toString()}'
           : '-${yardlineNumber.toString()}',
@@ -229,8 +382,6 @@ class FilmController extends ChangeNotifier {
       down: int.tryParse(downCtrl.text),
       distance: int.tryParse(distanceCtrl.text),
       flag: flagValue,
-      result: selectedResult,
-
       personnel: personnelCtrl.text,
       formation: formationCtrl.text,
       adjustment: adjustmentCtrl.text,
@@ -241,7 +392,6 @@ class FilmController extends ChangeNotifier {
       pass: passCtrl.text,
       specialOffense: specialOffenseCtrl.text,
       passCompleted: passCompletedValue,
-
       scheme: schemeCtrl.text,
       box: boxCtrl.text,
       front: frontCtrl.text,
@@ -251,18 +401,27 @@ class FilmController extends ChangeNotifier {
       specialDefense: specialDefenseCtrl.text,
     );
 
-    // Insert into supabase
     try {
-      final inserted = await _filmDataService.createGameData(newData);
-      plays.add(inserted);
+      final updated = await _filmDataService.updateGameData(updatedData);
+      final index = plays.indexWhere((p) => p.id == updated.id);
+      if (index != -1) {
+        plays[index] = updated;
+      }
+      currentlyEditingPlay = null;
+      clearFields();
       notifyListeners();
-
-      // Optionally auto-increment the play # for next time
-      int next = (int.tryParse(playNumberCtrl.text) ?? 0) + 1;
-      playNumberCtrl.text = next.toString();
-
     } catch (e) {
-      print('Error saving play: $e');
+      print('Error updating play: $e');
+    }
+  }
+
+  Future<void> deletePlay(String playId) async {
+    try {
+      await _filmDataService.deleteGameData(playId);
+      plays.removeWhere((play) => play.id == playId);
+      notifyListeners();
+    } catch (e) {
+      print('Error deleting play: $e');
     }
   }
 

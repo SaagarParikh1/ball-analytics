@@ -404,6 +404,7 @@ Widget _buildDefensiveView() {
 
   // Editing dialog for offensive plays.
   void _showEditDialog(BuildContext context, dynamic play) {
+    final controller = Provider.of<OffensiveController>(context, listen: false);
     TextEditingController personnelController = TextEditingController(text: play?.personnel ?? '');
     TextEditingController formationController = TextEditingController(text: play?.formation ?? '');
     TextEditingController adjustmentController = TextEditingController(text: play?.adjustment ?? '');
@@ -441,7 +442,7 @@ Widget _buildDefensiveView() {
               child: const Text('Cancel'),
             ),
             ElevatedButton(
-              onPressed: () {
+              onPressed: () async {
                 play.personnel = personnelController.text;
                 play.formation = formationController.text;
                 play.adjustment = adjustmentController.text;
@@ -451,7 +452,10 @@ Widget _buildDefensiveView() {
                 play.protection = protectionController.text;
                 play.pass = passController.text;
                 play.special = specialController.text;
+                
+                await controller.createOrUpdateOffensivePlay(play);
                 Navigator.of(ctx).pop();
+                controller.fetchOffensiveData(); // Refresh the data
               },
               child: const Text('Save'),
             ),
@@ -463,6 +467,7 @@ Widget _buildDefensiveView() {
 
   // Editing dialog for defensive plays.
   void _showEditDefensiveDialog(BuildContext context, dynamic play) {
+    final controller = Provider.of<DefensiveController>(context, listen: false);
     TextEditingController schemeController = TextEditingController(text: play?.scheme ?? '');
     TextEditingController boxController = TextEditingController(text: play?.box ?? '');
     TextEditingController frontController = TextEditingController(text: play?.front ?? '');
@@ -496,7 +501,7 @@ Widget _buildDefensiveView() {
               child: const Text('Cancel'),
             ),
             ElevatedButton(
-              onPressed: () {
+              onPressed: () async {
                 play.scheme = schemeController.text;
                 play.box = boxController.text;
                 play.front = frontController.text;
@@ -504,7 +509,10 @@ Widget _buildDefensiveView() {
                 play.blitz = blitzController.text;
                 play.coverage = coverageController.text;
                 play.special = specialController.text;
+                
+                await controller.createOrUpdateDefensivePlay(play);
                 Navigator.of(ctx).pop();
+                controller.fetchDefensiveData(); // Refresh the data
               },
               child: const Text('Save'),
             ),
