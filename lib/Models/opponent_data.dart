@@ -1,5 +1,5 @@
-// opponent_data.dart (Models)
-// Opponents Models: START
+// opponent_data.dart (FOLDER LOCATION)
+// Opponent Data Models: START
 
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 // ----------------------------------------------------------------------------------------------
@@ -8,19 +8,30 @@ import '/Services/opponent_services.dart';
 /// ---------------------------------------------------------------------------------------------
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 // ----------------------------------------------------------------------------------------------
-// 2. DEFINE CLASS OF DATA AND MAPPING FROM AND TO JSON (GET SUPABASE NAMES CORRECT) =-=-=-=-=-=-
+// 2. DEFINE CLASS OF DATA AND MAPPING FROM AND TO JSON =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+/// Represents an opponent's data structure in the application
 class OpponentData {
-  // 2.1 DEFINE CLASS OF DATA THAT REPRESENTS DATA TABLES IN SUPABASE
+  /// Unique identifier for the opponent
   final String? id;
+  
+  /// Timestamp when the opponent was created
   final DateTime? createdAt;
+  
+  /// Name of the opponent
   final String name;
+  
+  /// Year or season identifier
   final String? year;
-  final  String? team_id;
+  
+  /// ID of the team this opponent belongs to
+  final String? team_id;
+  
+  /// URL or path to the opponent's logo
   final String? logo;
 
+  /// Creates a new OpponentData instance
   OpponentData({
     this.id,
     this.createdAt,
@@ -29,7 +40,8 @@ class OpponentData {
     this.team_id,
     this.logo,
   });
-  // 2.2 MAPPING DATA FROM JSON TO JSON SO DATA IS READABLE BY SUPABASE
+
+  /// Creates an OpponentData instance from a JSON map
   factory OpponentData.fromJson(Map<String, dynamic> json) {
     return OpponentData(
       id: json['id'] as String?,
@@ -38,11 +50,12 @@ class OpponentData {
           : null,
       name: json['name'] as String,
       year: json['year'] as String?,
-      team_id: json['team_id'] as String,
-      logo: json['logo'] as String,
+      team_id: json['team_id'] as String?,
+      logo: json['logo'] as String?,
     );
   }
 
+  /// Converts the OpponentData instance to a JSON map
   Map<String, dynamic> toJson() {
     return {
       'name': name,
@@ -57,27 +70,41 @@ class OpponentData {
 
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 // ----------------------------------------------------------------------------------------------
-// 3. CREATING MODEL FOR VIEW (RUNS BACKGROUND OPERATIONS OF VIEW) =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+// 3. VIEW MODEL FOR OPPONENT DATA OPERATIONS =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+/// Handles business logic for opponent data operations
 class OpponentViewModel {
+  /// Service for opponent data operations
   final OpponentService _opponentService = OpponentService();
 
-    // Expose the service via a getter
+  /// Expose the service via a getter
   OpponentService get opponentService => _opponentService;
 
+  /// Retrieves all opponents from the database
+  /// 
+  /// Returns a list of [OpponentData] objects
   Future<List<OpponentData>> getOpponents() async {
     return await _opponentService.getOpponentData();
   }
 
+  /// Creates a new opponent
+  /// 
+  /// [name] The name of the opponent
+  /// [year] Optional year or season identifier
+  /// [logo] Optional URL or path to the opponent's logo
   Future<OpponentData> createOpponent({
     required String name,
     String? year,
     String? logo,
   }) async {
-    final opponent = OpponentData(name: name, year: year, logo: logo,);
+    final opponent = OpponentData(
+      name: name, 
+      year: year, 
+      logo: logo,
+    );
     return await _opponentService.createOpponent(opponent);
   }
 }
 /// ---------------------------------------------------------------------------------------------
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-// Opponent Models: END
+// Opponent Data Models: END

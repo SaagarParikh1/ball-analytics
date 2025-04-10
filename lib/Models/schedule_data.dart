@@ -1,5 +1,5 @@
-// schedule_data.dart (Models)
-// Schedule Models: START
+// schedule_data.dart (FOLDER LOCATION)
+// Schedule Data Models: START
 
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 // ----------------------------------------------------------------------------------------------
@@ -8,21 +8,36 @@ import '/Services/schedule_services.dart';
 /// ---------------------------------------------------------------------------------------------
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 // ----------------------------------------------------------------------------------------------
-// 2. DEFINE CLASS OF DATA AND MAPPING FROM AND TO JSON (GET SUPABASE NAMES CORRECT) =-=-=-=-=-=-
+// 2. DEFINE CLASS OF DATA AND MAPPING FROM AND TO JSON =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+/// Represents a schedule's data structure in the application
 class ScheduleData {
-  // 2.1 DEFINE CLASS OF DATA THAT REPRESENTS DATA TABLES IN SUPABASE
+  /// Unique identifier for the schedule
   final String? id;
+  
+  /// Timestamp when the schedule was created
   final DateTime? createdAt;
+  
+  /// Name of the opponent
   final String opponent;
+  
+  /// Date of the game
   final DateTime? date;
+  
+  /// Whether the game is home or away
   final bool? homeOrAway;
+  
+  /// Result of the game
   final String? result;
+  
+  /// Location of the game
   final String? location;
+  
+  /// URL or path to the opponent's logo
   final String? logo;
 
+  /// Creates a new ScheduleData instance
   ScheduleData({
     this.id,
     this.createdAt,
@@ -33,7 +48,8 @@ class ScheduleData {
     this.location,
     this.logo,
   });
-  // 2.2 MAPPING DATA FROM JSON TO JSON SO DATA IS READABLE BY SUPABASE
+
+  /// Creates a ScheduleData instance from a JSON map
   factory ScheduleData.fromJson(Map<String, dynamic> json) {
     return ScheduleData(
       id: json['id'] as String?,
@@ -47,6 +63,7 @@ class ScheduleData {
     );
   }
 
+  /// Converts the ScheduleData instance to a JSON map
   Map<String, dynamic> toJson() {
     return {
       'opponent': opponent,
@@ -63,17 +80,29 @@ class ScheduleData {
 
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 // ----------------------------------------------------------------------------------------------
-// 3. CREATING MODEL FOR VIEW (RUNS BACKGROUND OPERATIONS OF VIEW) =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+// 3. VIEW MODEL FOR SCHEDULE DATA OPERATIONS =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+/// Handles business logic for schedule data operations
 class ScheduleViewModel {
+  /// Service for schedule data operations
   final ScheduleService _scheduleService = ScheduleService();
 
-    // Expose the service via a getter
+  /// Expose the service via a getter
   ScheduleService get scheduleService => _scheduleService;
 
+  /// Retrieves all schedules from the database
+  /// 
+  /// Returns a list of [ScheduleData] objects
   Future<List<ScheduleData>> getSchedules() async {
     return await _scheduleService.getAllSchedules();
   }
 
+  /// Creates a new schedule
+  /// 
+  /// [opponent] The name of the opponent
+  /// [date] Optional date of the game
+  /// [homeOrAway] Optional boolean indicating if the game is home or away
+  /// [result] Optional result of the game
+  /// [location] Optional location of the game
   Future<ScheduleData> createSchedule({
     required String opponent,
     DateTime? date,
@@ -94,4 +123,4 @@ class ScheduleViewModel {
 /// ---------------------------------------------------------------------------------------------
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-// Schedule Models: END
+// Schedule Data Models: END

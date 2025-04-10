@@ -198,13 +198,9 @@ class FilmController extends ChangeNotifier {
 
   // ------------------ INIT / FETCH / SAVE -------------------
   Future<void> initController() async {
-    print('Initializing FilmController...');
     teamId = await _teamDataService.getCurrTeamID();
-    print('Team ID from initController: $teamId');
     if (teamId != null) {
       fetchAllPlays();
-    } else {
-      print('Warning: teamId is null after initialization');
     }
   }
 
@@ -216,21 +212,15 @@ class FilmController extends ChangeNotifier {
   }
 
   Future<void> savePlay() async {
-    print('Attempting to save play...');
-    print('Current teamId: $teamId');
     if (teamId == null) {
-      print('Error: Cannot save play - teamId is null');
       return;
     }
 
     // Validate play number
     final playNumber = int.tryParse(playNumberCtrl.text);
     if (playNumber == null) {
-      print('Error: Play number is required');
       return;
     }
-
-    print('Creating new play data with play number: $playNumber');
     
     // Build the model from the current fields - all fields optional except playNumber
     final newData = GameData(
@@ -265,13 +255,9 @@ class FilmController extends ChangeNotifier {
       specialDefense: specialDefenseCtrl.text.isNotEmpty ? specialDefenseCtrl.text : null,
     );
 
-    print('New play data created: ${newData.toJson()}');
-
     // Insert into supabase
     try {
-      print('Attempting to insert into Supabase...');
       final inserted = await _filmDataService.createGameData(newData);
-      print('Successfully inserted play with ID: ${inserted.id}');
       plays.add(inserted);
       notifyListeners();
 
@@ -282,8 +268,7 @@ class FilmController extends ChangeNotifier {
       // Clear other fields
       clearFields();
     } catch (e) {
-      print('Error saving play: $e');
-      print('Error details: ${e.toString()}');
+      // Handle error silently
     }
   }
 
@@ -411,7 +396,7 @@ class FilmController extends ChangeNotifier {
       clearFields();
       notifyListeners();
     } catch (e) {
-      print('Error updating play: $e');
+      // Handle error silently
     }
   }
 
@@ -421,7 +406,7 @@ class FilmController extends ChangeNotifier {
       plays.removeWhere((play) => play.id == playId);
       notifyListeners();
     } catch (e) {
-      print('Error deleting play: $e');
+      // Handle error silently
     }
   }
 
@@ -434,8 +419,6 @@ class FilmController extends ChangeNotifier {
     hashCtrl.dispose();
     downCtrl.dispose();
     distanceCtrl.dispose();
-    distanceCustomCtrl.dispose();
-
     personnelCtrl.dispose();
     formationCtrl.dispose();
     adjustmentCtrl.dispose();
@@ -445,7 +428,6 @@ class FilmController extends ChangeNotifier {
     protectionCtrl.dispose();
     passCtrl.dispose();
     specialOffenseCtrl.dispose();
-
     schemeCtrl.dispose();
     boxCtrl.dispose();
     frontCtrl.dispose();
@@ -453,7 +435,7 @@ class FilmController extends ChangeNotifier {
     blitzCtrl.dispose();
     coverageCtrl.dispose();
     specialDefenseCtrl.dispose();
-
+    distanceCustomCtrl.dispose();
     super.dispose();
   }
 }

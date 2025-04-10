@@ -9,9 +9,6 @@ class FilmDataService {
 
   // Insert a new play into "game_data" table.
   Future<GameData> createGameData(GameData data) async {
-    print('FilmDataService: Creating new game data');
-    print('FilmDataService: Data to insert: ${data.toJson()}');
-    
     try {
       final response = await _client
           .from('game_data')
@@ -19,18 +16,12 @@ class FilmDataService {
           .select()
           .maybeSingle();
 
-      print('FilmDataService: Supabase response: $response');
-
       if (response == null) {
-        print('FilmDataService: Error - response is null');
         throw Exception('Failed to insert play into game_data table.');
       }
 
-      print('FilmDataService: Successfully created game data');
       return GameData.fromJson(response as Map<String, dynamic>);
     } catch (e) {
-      print('FilmDataService: Error creating game data: $e');
-      print('FilmDataService: Error details: ${e.toString()}');
       rethrow;
     }
   }
@@ -45,14 +36,33 @@ class FilmDataService {
           .order('created_at', ascending: true);
 
       if (response is List) {
-        return response
-            .map((item) => GameData.fromJson(item as Map<String, dynamic>))
-            .toList();
+        return response.map((item) {
+          // Create a new map with all values properly converted
+          final Map<String, dynamic> convertedItem = {};
+          
+          if (item is Map<String, dynamic>) {
+            // Convert all values to their expected types
+            item.forEach((key, value) {
+              if (key == 'id') {
+                // Ensure ID is always a string
+                convertedItem[key] = value != null ? value.toString() : null;
+              } else if (key == 'created_at' && value != null) {
+                // Handle date fields
+                convertedItem[key] = value;
+              } else {
+                // Pass through other values as is
+                convertedItem[key] = value;
+              }
+            });
+            
+            return GameData.fromJson(convertedItem);
+          }
+          return GameData.fromJson({});
+        }).toList();
       } else {
         return [];
       }
     } catch (e) {
-      print('Error fetching game_data: $e');
       return [];
     }
   }

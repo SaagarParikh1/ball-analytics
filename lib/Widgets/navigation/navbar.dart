@@ -1,12 +1,32 @@
+// navbar.dart (FOLDER LOCATION)
+// Navigation Bar Widget: START
+
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// ----------------------------------------------------------------------------------------------
+// 1. IMPORT PACKAGES =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 import 'package:flutter/material.dart';
+/// ---------------------------------------------------------------------------------------------
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// ----------------------------------------------------------------------------------------------
+// 2. NAVIGATION BAR WIDGET =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+/// A responsive navigation bar widget that appears at the top of the application
 class Navbar extends StatelessWidget {
-  final VoidCallback onLoginPressed; // Callback for the login button
+  /// Callback function to be executed when the login button is pressed
+  final VoidCallback onLoginPressed;
 
+  /// Creates a new instance of [Navbar]
+  /// 
+  /// [onLoginPressed] Callback function for the login button
   const Navbar({super.key, required this.onLoginPressed});
 
-  // Helper method to generate navigation buttons with hover effects
-  Widget buildNavButton(BuildContext context, String route, String title) {
+  /// Creates a navigation button with hover effects
+  /// 
+  /// [context] The build context
+  /// [route] The route to navigate to when pressed
+  /// [title] The text to display on the button
+  Widget _buildNavButton(BuildContext context, String route, String title) {
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       child: TextButton(
@@ -29,54 +49,55 @@ class Navbar extends StatelessWidget {
   }
 
   @override
- Widget build(BuildContext context) {
-  return Container(
-    padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
-    decoration: BoxDecoration(
-      color: const Color.fromARGB(255, 16, 50, 73), // Solid color
-      boxShadow: [
-        BoxShadow(
-          color: Colors.black.withValues(),
-          blurRadius: 10,
-          spreadRadius: 5,
-          offset: const Offset(0, 5),
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
+      decoration: BoxDecoration(
+        color: const Color.fromARGB(255, 16, 50, 73),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.3),
+            blurRadius: 10,
+            spreadRadius: 5,
+            offset: const Offset(0, 5),
           ),
         ],
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          // Logo container
+          /// Logo Section
           Row(
             children: [
               Image.asset(
-                'logo.jpg', // Ensure the path is correct
+                'logo.jpg',
                 height: 60,
                 fit: BoxFit.contain,
               ),
             ],
           ),
-          // Navigation tabs and Login button
+          /// Navigation Links Section
           Row(
             children: [
-              buildNavButton(context, '/', 'Home'),
-              buildNavButton(context, '/download', 'Download'),
-              buildNavButton(context, '/about', 'About'),
-              buildNavButton(context, '/contact', 'Contact Us'),
+              _buildNavButton(context, '/', 'Home'),
+              _buildNavButton(context, '/download', 'Download'),
+              _buildNavButton(context, '/about', 'About'),
+              _buildNavButton(context, '/contact', 'Contact Us'),
               const SizedBox(width: 30),
+              /// Login Button
               MouseRegion(
                 cursor: SystemMouseCursors.click,
                 child: ElevatedButton(
-                  onPressed: onLoginPressed, // Use the callback
+                  onPressed: onLoginPressed,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.white,
-                    foregroundColor: Color(0xFF0D3B66),
+                    foregroundColor: const Color(0xFF0D3B66),
                     padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
                     ),
                     elevation: 5,
-                    shadowColor: Colors.black.withValues(),
+                    shadowColor: Colors.black.withOpacity(0.3),
                   ),
                   child: const Text(
                     'Login',
@@ -94,3 +115,7 @@ class Navbar extends StatelessWidget {
     );
   }
 }
+/// ---------------------------------------------------------------------------------------------
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+// Navigation Bar Widget: END

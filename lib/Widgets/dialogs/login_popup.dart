@@ -1,81 +1,59 @@
+// login_popup.dart (FOLDER LOCATION)
+// Authentication Dialogs: START
+
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// ----------------------------------------------------------------------------------------------
+// 1. IMPORT PACKAGES =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+/// ---------------------------------------------------------------------------------------------
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await Supabase.initialize(
-    url: 'YOUR_SUPABASE_URL',
-    anonKey: 'YOUR_SUPABASE_ANON_KEY',
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// ----------------------------------------------------------------------------------------------
+// 2. UTILITY FUNCTIONS =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+/// Shows a snackbar with the given message
+/// 
+/// [context] The build context
+/// [message] The message to display
+void _showSnackBar(BuildContext context, String message) {
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(content: Text(message)),
   );
-  runApp(const MyApp());
 }
+/// ---------------------------------------------------------------------------------------------
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Authentication',
-      theme: ThemeData(primarySwatch: Colors.blue),
-      routes: {
-        '/': (context) => const HomePage(),
-        '/myteam': (context) => const MyTeamPage(),
-      },
-    );
-  }
-}
-
-class HomePage extends StatelessWidget {
-  const HomePage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Welcome')),
-      body: Center(
-        child: ElevatedButton(
-          onPressed: () => showLoginDialog(context),
-          child: const Text('Login / Register'),
-        ),
-      ),
-    );
-  }
-}
-
-class MyTeamPage extends StatelessWidget {
-  const MyTeamPage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('My Team')),
-      body: const Center(child: Text('Welcome to your team!')),
-    );
-  }
-}
-
-/// **Reusable Function: Show SnackBar**
-void showSnackBar(BuildContext context, String message) {
-  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
-}
-
-/// **Login Dialog**
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// ----------------------------------------------------------------------------------------------
+// 3. AUTHENTICATION DIALOGS =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+/// Shows the login dialog
+/// 
+/// [context] The build context
 void showLoginDialog(BuildContext context) {
-  TextEditingController emailController = TextEditingController();
-  TextEditingController passwordController = TextEditingController();
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
 
   showDialog(
     context: context,
     builder: (BuildContext context) {
       return AlertDialog(
-        title: const Text('Login', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+        title: const Text(
+          'Login',
+          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+        ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            TextField(controller: emailController, decoration: const InputDecoration(labelText: 'Email')),
-            TextField(controller: passwordController, decoration: const InputDecoration(labelText: 'Password'), obscureText: true),
+            TextField(
+              controller: emailController,
+              decoration: const InputDecoration(labelText: 'Email'),
+            ),
+            TextField(
+              controller: passwordController,
+              decoration: const InputDecoration(labelText: 'Password'),
+              obscureText: true,
+            ),
             const SizedBox(height: 10),
             Align(
               alignment: Alignment.centerRight,
@@ -84,7 +62,10 @@ void showLoginDialog(BuildContext context) {
                   Navigator.pop(context);
                   showRecoveryDialog(context);
                 },
-                child: const Text('Forgot Password?', style: TextStyle(fontWeight: FontWeight.bold)),
+                child: const Text(
+                  'Forgot Password?',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
               ),
             ),
             const SizedBox(height: 10),
@@ -95,7 +76,10 @@ void showLoginDialog(BuildContext context) {
                   Navigator.pop(context);
                   showRegisterDialog(context);
                 },
-                child: const Text("Don't Have an Account? Register Here.", style: TextStyle(fontWeight: FontWeight.bold)),
+                child: const Text(
+                  "Don't Have an Account? Register Here.",
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
               ),
             ),
           ],
@@ -103,44 +87,73 @@ void showLoginDialog(BuildContext context) {
         actions: [
           TextButton(
             onPressed: () {
-              loginUser(context, emailController.text.trim(), passwordController.text.trim());
+              _loginUser(
+                context,
+                emailController.text.trim(),
+                passwordController.text.trim(),
+              );
             },
             child: const Text('Login'),
           ),
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Close')),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Close'),
+          ),
         ],
       );
     },
   );
 }
 
-/// **Register Dialog**
+/// Shows the registration dialog
+/// 
+/// [context] The build context
 void showRegisterDialog(BuildContext context) {
-  TextEditingController emailController = TextEditingController();
-  TextEditingController organizationController = TextEditingController();
-  TextEditingController nameController = TextEditingController();
-  TextEditingController passwordController = TextEditingController();
-  TextEditingController confirmPasswordController = TextEditingController();
+  final emailController = TextEditingController();
+  final organizationController = TextEditingController();
+  final nameController = TextEditingController();
+  final passwordController = TextEditingController();
+  final confirmPasswordController = TextEditingController();
 
   showDialog(
     context: context,
     builder: (BuildContext context) {
       return AlertDialog(
-        title: const Text('Register', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+        title: const Text(
+          'Register',
+          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+        ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            TextField(controller: emailController, decoration: const InputDecoration(labelText: 'Email')),
-            TextField(controller: organizationController, decoration: const InputDecoration(labelText: 'Organization')),
-            TextField(controller: nameController, decoration: const InputDecoration(labelText: 'Name')),
-            TextField(controller: passwordController, decoration: const InputDecoration(labelText: 'Password'), obscureText: true),
-            TextField(controller: confirmPasswordController, decoration: const InputDecoration(labelText: 'Confirm Password'), obscureText: true),
+            TextField(
+              controller: emailController,
+              decoration: const InputDecoration(labelText: 'Email'),
+            ),
+            TextField(
+              controller: organizationController,
+              decoration: const InputDecoration(labelText: 'Organization'),
+            ),
+            TextField(
+              controller: nameController,
+              decoration: const InputDecoration(labelText: 'Name'),
+            ),
+            TextField(
+              controller: passwordController,
+              decoration: const InputDecoration(labelText: 'Password'),
+              obscureText: true,
+            ),
+            TextField(
+              controller: confirmPasswordController,
+              decoration: const InputDecoration(labelText: 'Confirm Password'),
+              obscureText: true,
+            ),
           ],
         ),
         actions: [
           TextButton(
             onPressed: () {
-              registerUser(
+              _registerUser(
                 context,
                 emailController.text.trim(),
                 organizationController.text.trim(),
@@ -151,28 +164,36 @@ void showRegisterDialog(BuildContext context) {
             },
             child: const Text('Register'),
           ),
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Close')),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Close'),
+          ),
         ],
       );
     },
   );
 }
 
-/// **Password Recovery Dialog**
+/// Shows the password recovery dialog
+/// 
+/// [context] The build context
 void showRecoveryDialog(BuildContext context) {
-  TextEditingController emailController = TextEditingController();
+  final emailController = TextEditingController();
 
   showDialog(
     context: context,
     builder: (BuildContext context) {
       return AlertDialog(
         title: const Text('Password Recovery'),
-        content: TextField(controller: emailController, decoration: const InputDecoration(labelText: 'Email')),
+        content: TextField(
+          controller: emailController,
+          decoration: const InputDecoration(labelText: 'Email'),
+        ),
         actions: [
           TextButton(
             onPressed: () {
               Navigator.pop(context);
-              showSnackBar(context, 'Recovery email sent!');
+              _showSnackBar(context, 'Recovery email sent!');
             },
             child: const Text('Send Email'),
           ),
@@ -189,8 +210,44 @@ void showRecoveryDialog(BuildContext context) {
   );
 }
 
-/// **Register User**
-Future<void> registerUser(
+/// Shows the email verification dialog
+/// 
+/// [context] The build context
+/// [email] The email address that needs verification
+void showVerificationDialog(BuildContext context, String email) {
+  showDialog(
+    context: context,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        title: const Text('Verify Your Email'),
+        content: Text(
+          'We\'ve sent a verification email to $email. Please check your inbox and follow the instructions to verify your account.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('OK'),
+          ),
+        ],
+      );
+    },
+  );
+}
+/// ---------------------------------------------------------------------------------------------
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// ----------------------------------------------------------------------------------------------
+// 4. AUTHENTICATION FUNCTIONS =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+/// Registers a new user
+/// 
+/// [context] The build context
+/// [email] The user's email
+/// [organization] The user's organization
+/// [name] The user's name
+/// [password] The user's password
+/// [confirmPassword] The password confirmation
+Future<void> _registerUser(
   BuildContext context,
   String email,
   String organization,
@@ -200,21 +257,30 @@ Future<void> registerUser(
 ) async {
   final supabase = Supabase.instance.client;
 
-  if (email.isEmpty || organization.isEmpty || name.isEmpty || password.isEmpty || confirmPassword.isEmpty) {
-    showSnackBar(context, "All fields are required!");
+  if (email.isEmpty ||
+      organization.isEmpty ||
+      name.isEmpty ||
+      password.isEmpty ||
+      confirmPassword.isEmpty) {
+    _showSnackBar(context, 'All fields are required!');
     return;
   }
 
   if (password != confirmPassword) {
-    showSnackBar(context, "Passwords do not match!");
+    _showSnackBar(context, 'Passwords do not match!');
     return;
   }
 
   try {
-    final response = await supabase.auth.signUp(email: email, password: password);
+    final response = await supabase.auth.signUp(
+      email: email,
+      password: password,
+    );
     final user = response.user;
 
-    if (user == null) throw Exception("User creation failed.");
+    if (user == null) {
+      throw Exception('User creation failed.');
+    }
 
     await supabase.from('profiles').insert({
       'id': user.id,
@@ -226,44 +292,45 @@ Future<void> registerUser(
 
     showVerificationDialog(context, email);
   } catch (e) {
-    showSnackBar(context, "Error: ${e.toString()}");
+    _showSnackBar(context, 'Error: ${e.toString()}');
   }
 }
 
-/// **Login User**
-Future<void> loginUser(BuildContext context, String email, String password) async {
+/// Logs in a user
+/// 
+/// [context] The build context
+/// [email] The user's email
+/// [password] The user's password
+Future<void> _loginUser(
+  BuildContext context,
+  String email,
+  String password,
+) async {
   final supabase = Supabase.instance.client;
 
   if (email.isEmpty || password.isEmpty) {
-    showSnackBar(context, "Email and password cannot be empty!");
+    _showSnackBar(context, 'Email and password cannot be empty!');
     return;
   }
 
   try {
-    final response = await supabase.auth.signInWithPassword(email: email, password: password);
+    final response = await supabase.auth.signInWithPassword(
+      email: email,
+      password: password,
+    );
     final user = response.user;
 
-    if (user == null) throw Exception("Invalid credentials.");
+    if (user == null) {
+      throw Exception('Invalid credentials.');
+    }
 
-    showSnackBar(context, "Welcome back, $email!");
-
+    _showSnackBar(context, 'Welcome back, $email!');
     Navigator.pop(context);
-    Navigator.pushReplacementNamed(context, '/myteam');
   } catch (e) {
-    showSnackBar(context, "Login failed: ${e.toString()}");
+    _showSnackBar(context, 'Error: ${e.toString()}');
   }
 }
+/// ---------------------------------------------------------------------------------------------
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-/// **Verification Dialog**
-void showVerificationDialog(BuildContext context, String email) {
-  showDialog(
-    context: context,
-    builder: (BuildContext context) {
-      return AlertDialog(
-        title: const Text('Verify Your Email'),
-        content: Text("A verification email has been sent to $email."),
-        actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Close'))],
-      );
-    },
-  );
-}
+// Authentication Dialogs: END

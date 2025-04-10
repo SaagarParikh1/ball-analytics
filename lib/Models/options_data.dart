@@ -1,8 +1,25 @@
-import '/Services/options_services.dart';
+// options_data.dart (FOLDER LOCATION)
+// Options Data Models: START
 
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// ----------------------------------------------------------------------------------------------
+// 1. IMPORT SERVICES =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+import '/Services/options_services.dart';
+/// ---------------------------------------------------------------------------------------------
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// ----------------------------------------------------------------------------------------------
+// 2. VIEW MODEL FOR OPTIONS DATA OPERATIONS =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+/// Handles business logic for options data operations
 class OptionsViewModel {
+  /// Service for options data operations
   final OptionsService _optionsService = OptionsService();
 
+  /// Retrieves all offensive options for a team
+  /// 
+  /// [teamId] The team ID to fetch options for
+  /// Returns a map of option types to their values
   Future<Map<String, List<String>>> getAllOptions(String teamId) async {
     final personnel = await _optionsService.getOptions(
         table: 'personnel', column: 'personnel', teamId: teamId);
@@ -36,6 +53,10 @@ class OptionsViewModel {
     };
   }
   
+  /// Retrieves all defensive options for a team
+  /// 
+  /// [teamId] The team ID to fetch options for
+  /// Returns a map of option types to their values
   Future<Map<String, List<String>>> getDefensiveOptions(String teamId) async {
     final scheme = await _optionsService.getOptions(
         table: 'scheme', column: 'scheme', teamId: teamId);
@@ -63,3 +84,7 @@ class OptionsViewModel {
     };
   }
 }
+/// ---------------------------------------------------------------------------------------------
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+// Options Data Models: END

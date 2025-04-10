@@ -1,40 +1,61 @@
+// main.dart (FOLDER LOCATION)
+// Main Application Entry Point: START
+
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// ----------------------------------------------------------------------------------------------
+// 1. IMPORT PACKAGES =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-
-// Import your routes file.
 import 'routes.dart';
+/// ---------------------------------------------------------------------------------------------
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-// A global key that allows navigation without needing a BuildContext.
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// ----------------------------------------------------------------------------------------------
+// 2. GLOBAL VARIABLES =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+/// Global key for navigation without BuildContext
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+/// ---------------------------------------------------------------------------------------------
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// ----------------------------------------------------------------------------------------------
+// 3. APPLICATION ENTRY POINT =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+/// Initializes the application and sets up Supabase connection
 void main() async {
-  // Ensures that Flutter is initialized before any plugin usage
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Initialize Supabase with your unique URL and ANON key
   await Supabase.initialize(
     url: 'https://vshsjbpwxegydlfpljjz.supabase.co',
     anonKey:
         'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZzaHNqYnB3eGVneWRsZnBsamp6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzgyMDUyMDEsImV4cCI6MjA1Mzc4MTIwMX0.iiw_TFEYaF3EGj35wq3JpsQsKg0r_blCTMVKNQx-Pak',
   );
 
-  // Run the Flutter app
-  runApp(BallAnalyticsApp());
+  runApp(const BallAnalyticsApp());
 }
+/// ---------------------------------------------------------------------------------------------
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// ----------------------------------------------------------------------------------------------
+// 4. MAIN APPLICATION WIDGET =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+/// Root widget of the application
 class BallAnalyticsApp extends StatefulWidget {
+  const BallAnalyticsApp({super.key});
+
   @override
-  _BallAnalyticsAppState createState() => _BallAnalyticsAppState();
+  State<BallAnalyticsApp> createState() => _BallAnalyticsAppState();
 }
 
 class _BallAnalyticsAppState extends State<BallAnalyticsApp> {
   @override
   void initState() {
     super.initState();
-    checkForSession();
+    _checkForSession();
   }
 
-  Future<void> checkForSession() async {
+  /// Checks for existing session and sets up auth state listener
+  Future<void> _checkForSession() async {
     final supabase = Supabase.instance.client;
     final session = supabase.auth.currentSession;
 
@@ -61,3 +82,7 @@ class _BallAnalyticsAppState extends State<BallAnalyticsApp> {
     );
   }
 }
+/// ---------------------------------------------------------------------------------------------
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+// Main Application Entry Point: END

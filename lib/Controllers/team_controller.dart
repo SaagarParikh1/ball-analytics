@@ -3,11 +3,15 @@
 
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 // ----------------------------------------------------------------------------------------------
-// 1. IMPORT PACKAGES AND MODELS =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
-// 1.1 IMPORT PACKAGES
+// 1. IMPORT PACKAGES =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 import 'package:flutter/material.dart';
-import 'package:supabase_flutter/supabase_flutter.dart'; 
-// 1.2 IMPORT MODELS
+import 'package:supabase_flutter/supabase_flutter.dart';
+/// ---------------------------------------------------------------------------------------------
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// ----------------------------------------------------------------------------------------------
+// 2. IMPORT MODELS =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 import '/Models/opponent_data.dart';
 import '/Models/schedule_data.dart';
 import '/Models/team_data.dart';
@@ -16,90 +20,119 @@ import '/Models/team_data.dart';
 
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 // ----------------------------------------------------------------------------------------------
-// 2. CONTROLS LOGIC AND FUNCTIONS BEHIND DATA MODELS AND USER INTERFACE =-=-=-=-=-=-=-=-=-=-=-=-
-// 2.1 Define Controller Class and Define Variables
+// 3. TEAM CONTROLLER =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+/// Controller for managing team-related operations and state
 class MyTeamController extends ChangeNotifier {
-  // TextEditingControllers for team info
+  /// Form key for team information form
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+
+  /// Controller for team name input
   final TextEditingController teamNameController = TextEditingController();
+
+  /// Controller for team location input
   final TextEditingController teamLocationController = TextEditingController();
+
+  /// Controller for team year input
   final TextEditingController teamYearController = TextEditingController();
+
+  /// Controller for team logo input
   final TextEditingController teamLogoController = TextEditingController();
 
-// 2.2 Add Local State Variables (IMPORTED FROM DATA MODELS)
+  /// Current team data
   TeamData? myTeam;
+
+  /// List of opponents
   List<OpponentData> opponents = [];
+
+  /// List of schedules
   List<ScheduleData> schedules = [];
-  String? teamId = "";
+
+  /// Current team ID
+  String? teamId;
+
+  /// List of team data responses
   List<TeamData> teamResponse = <TeamData>[];
 
-
-
-// 2.3 Create View Model Instances
+  /// View model for team operations
   final MyTeamViewModel teamViewModel = MyTeamViewModel();
+
+  /// View model for opponent operations
   final OpponentViewModel opponentViewModel = OpponentViewModel();
+
+  /// View model for schedule operations
   final ScheduleViewModel scheduleViewModel = ScheduleViewModel();
 
- 
-
-// 2.4 FUNCTIONS: Fetch Data from SUPABASE (SUPABASE->SERVICES->MODELS->CONTROLLERS->UI)
-  // 2.4.1 Fetches Team Data
+  /// Fetches team data and related information
+  /// 
+  /// This method:
+  /// 1. Gets the current team ID
+  /// 2. Fetches team data using the ID
+  /// 3. Updates the UI controllers with team data
+  /// 4. Fetches related opponents and schedules
   Future<void> fetchTeamData() async {
-      teamId = await teamViewModel.getTeamID();
+    teamId = await teamViewModel.getTeamID();
 
-      if (teamId != null) {
-        teamResponse = await teamViewModel.getTeamDataByID(teamId ?? '');
-      }
-      
+    if (teamId != null) {
+      teamResponse = await teamViewModel.getTeamDataByID(teamId ?? '');
+    }
 
-      if (teamResponse != null) {
-        myTeam = teamResponse.first;
-        teamNameController.text = myTeam!.name;
-        teamLocationController.text = myTeam!.location;
-        teamYearController.text = myTeam!.year ?? '';
-        teamLogoController.text = myTeam!.logo ?? '';
+    if (teamResponse.isNotEmpty) {
+      myTeam = teamResponse.first;
+      teamNameController.text = myTeam!.name;
+      teamLocationController.text = myTeam!.location;
+      teamYearController.text = myTeam!.year ?? '';
+      teamLogoController.text = myTeam!.logo ?? '';
 
-        await fetchOpponents();
-        await fetchSchedules();
-        notifyListeners();
-      }
-  }
-
-  // 2.4.2 Fetches Opponent List
-  Future<void> fetchOpponents(/*String teamId*/) async {
-    try {
-      final response = await Supabase.instance.client
-        .from('opponent_data')
-        .select()
-        .eq('team_id', teamId ?? '');
-      opponents = response.map((json) => OpponentData.fromJson(json as Map<String, dynamic>)).toList();
+      await fetchOpponents();
+      await fetchSchedules();
       notifyListeners();
-      /*opponents = await opponentViewModel.getOpponents();
-      notifyListeners();*/
-    } catch (e) {
-      print('Error fetching opponents: $e');
     }
   }
 
-  // 2.4.3 Fetches Schedule List
-  Future<void> fetchSchedules(/*String teamId*/) async {
+  /// Fetches opponents for the current team
+  /// 
+  /// Retrieves opponent data from Supabase and updates the local state
+  Future<void> fetchOpponents() async {
     try {
-      //schedules = await scheduleViewModel.getSchedules();
-      //notifyListeners();
       final response = await Supabase.instance.client
-        .from('schedule_data')
-        .select()
-        .eq('team_id', teamId ?? ''); // ✅ Fetch only schedules for this team
-
-    schedules = response.map((json) => ScheduleData.fromJson(json as Map<String, dynamic>)).toList();
-    notifyListeners();
+          .from('opponent_data')
+          .select()
+          .eq('team_id', teamId ?? '');
+      opponents = response
+          .map((json) => OpponentData.fromJson(json as Map<String, dynamic>))
+          .toList();
+      notifyListeners();
     } catch (e) {
-      print('Error fetching schedules: $e');
+      debugPrint('Error fetching opponents: $e');
     }
   }
 
-// 2.5 FUNCTIONS Creates or Updates to SUPABASE (UI->CONTROLLERS->MODELS->SERVICES->SUPABASE)
-  // 2.5.1 Sends Team Data
+  /// Fetches schedules for the current team
+  /// 
+  /// Retrieves schedule data from Supabase and updates the local state
+  Future<void> fetchSchedules() async {
+    try {
+      final response = await Supabase.instance.client
+          .from('schedule_data')
+          .select()
+          .eq('team_id', teamId ?? '');
+
+      schedules = response
+          .map((json) => ScheduleData.fromJson(json as Map<String, dynamic>))
+          .toList();
+      notifyListeners();
+    } catch (e) {
+      debugPrint('Error fetching schedules: $e');
+    }
+  }
+
+  /// Creates or updates team data
+  /// 
+  /// This method:
+  /// 1. Gets values from text controllers
+  /// 2. Creates a new team if none exists
+  /// 3. Updates existing team if one exists
+  /// 4. Updates local state with the result
   Future<void> createOrUpdateTeam() async {
     final name = teamNameController.text.trim();
     final location = teamLocationController.text.trim();
@@ -129,15 +162,12 @@ class MyTeamController extends ChangeNotifier {
       }
       notifyListeners();
     } catch (e) {
-      print('Error creating/updating team: $e');
-      // Optionally, you could propagate this error to the UI
+      debugPrint('Error creating/updating team: $e');
     }
   }
 
-// 2.6 Dispose Controllers when Done with Functions and Logic
   @override
   void dispose() {
-    // Dispose your controllers when done
     teamNameController.dispose();
     teamLocationController.dispose();
     teamYearController.dispose();

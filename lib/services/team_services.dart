@@ -3,136 +3,157 @@
 
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 // ----------------------------------------------------------------------------------------------
-// 1. IMPORT SUPABASE PACKAGE AND MODEL FILE =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
-// 1.1 IMPORT SUPABASE PACKAGE
-import 'package:supabase_flutter/supabase_flutter.dart'; // Connects Flutter with Supabase to App
-// 1.2 IMPORT MODELS
-import '/Models/team_data.dart';                         // Imports Model Team Data to Connect with Supabase
+// 1. IMPORT PACKAGES =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+import 'package:supabase_flutter/supabase_flutter.dart';
+import '../Models/team_data.dart';
 /// ---------------------------------------------------------------------------------------------
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 // ----------------------------------------------------------------------------------------------
-// 2. CREATE A SERVICE CLASS TO COMMUNICATE WITH SUPABASE AND PERFORM OPERATIONS =-=-=-=-=-=-=-=-
+// 2. SERVICE CLASS FOR TEAM DATA OPERATIONS =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+/// Service class that handles all team-related database operations
 class TeamDataService {
+  /// Supabase client instance for database operations
   final SupabaseClient _client = Supabase.instance.client;
 
-  /// Inserts a new team into the `team_data` table.
+  /// Creates a new team and associates it with the current user
+  /// 
+  /// [teamData] The team data to be created
+  /// Throws [Exception] if user is not logged in or team creation fails
   Future<TeamData> createTeam(TeamData teamData) async {
-
-    final supabase = Supabase.instance.client;
-    final user = supabase.auth.currentUser;
-
+    final user = _client.auth.currentUser;
     if (user == null) {
-      throw Exception("No user is logged in.");
+      throw Exception('No user is logged in.');
     }
 
-    final response = await _client
-        .from('team_data')
-        .insert(teamData.toJson())
-        .select()
-        .maybeSingle();
+    try {
+      final response = await _client
+          .from('team_data')
+          .insert(teamData.toJson())
+          .select()
+          .maybeSingle();
 
-    if (response == null) {
-      throw Exception("Failed to create team");
+      if (response == null) {
+        throw Exception('Failed to create team');
+      }
+
+      final String teamId = response['id'];
+
+      final updateResponse = await _client
+          .from('profiles')
+          .update({'team_id': teamId})
+          .eq('id', user.id);
+
+      if (updateResponse == null) {
+        throw Exception('Failed to update user profile with team_id.');
+      }
+
+      return TeamData.fromJson(response as Map<String, dynamic>);
+    } catch (e) {
+      throw Exception('Error creating team: $e');
     }
-
-    final String teamId = response['id']; // ✅ Get the newly created team's ID
-
-    final updateResponse = await supabase
-      .from('profiles')
-      .update({'team_id': teamId}) 
-      .eq('id', user.id); 
-
-    if (updateResponse == null) {
-      throw Exception("Failed to update user profile with team_id.");
-    }
-
-    return TeamData.fromJson(response as Map<String, dynamic>);
   }
 
-  /// Retrieves all team rows from the `team_data` table.
+  /// Retrieves all teams from the database
+  /// 
+  /// Returns a list of [TeamData] objects
+  /// Throws [Exception] if the database query fails
   Future<List<TeamData>> getTeamData() async {
-    final response = await _client.from('team_data').select();
-    final data = response as List<dynamic>;
-    return data
-        .map((json) => TeamData.fromJson(json as Map<String, dynamic>))
-        .toList();
+    try {
+      final response = await _client.from('team_data').select();
+      final data = response as List<dynamic>;
+      return data
+          .map((json) => TeamData.fromJson(json as Map<String, dynamic>))
+          .toList();
+    } catch (e) {
+      throw Exception('Error fetching teams: $e');
+    }
   }
 
+  /// Retrieves a specific team by its ID
+  /// 
+  /// [id] The ID of the team to retrieve
+  /// Returns a list of [TeamData] objects (should contain only one item)
+  /// Throws [Exception] if the database query fails
   Future<List<TeamData>> getTeamDataByID(String id) async {
-    final response = await _client.from('team_data').select().eq('id', id);
-    final data = response as List<dynamic>;
-    return data
-        .map((json) => TeamData.fromJson(json as Map<String, dynamic>))
-        .toList();
+    try {
+      final response = await _client.from('team_data').select().eq('id', id);
+      final data = response as List<dynamic>;
+      return data
+          .map((json) => TeamData.fromJson(json as Map<String, dynamic>))
+          .toList();
+    } catch (e) {
+      throw Exception('Error fetching team by ID: $e');
+    }
   }
 
-  /// Updates an existing team row in the `team_data` table.
+  /// Updates an existing team
+  /// 
+  /// [teamData] The updated team data
+  /// Throws [Exception] if team ID is null or update fails
   Future<TeamData> updateTeam(TeamData teamData) async {
     if (teamData.id == null) {
       throw Exception('Team id cannot be null when updating a team.');
     }
-    final response = await _client
-        .from('team_data')
-        .update(teamData.toJson())
-        .eq('id', teamData.id!)
-        .select()
-        .maybeSingle();
 
-    if (response == null) {
-      throw Exception("Failed to update team");
-    }
-    return TeamData.fromJson(response as Map<String, dynamic>);
-  }
-
-  /// Deletes a team row from the `team_data` table using its [id].
-  Future<void> deleteTeam(int id) async {
-    await _client.from('team_data').delete().eq('id', id);
-  }
-
-  Future<String?> getCurrTeamID() async {
-    print('Getting current team ID...');
-    final supabase = Supabase.instance.client;
-    final user = supabase.auth.currentUser;
-
-    if (user == null) {
-      print('Error: No user is logged in');
-      throw Exception("No user is logged in.");
-    }
-    print('Current user ID: ${user.id}');
-    
     try {
-      final profileResponse = await supabase
+      final response = await _client
+          .from('team_data')
+          .update(teamData.toJson())
+          .eq('id', teamData.id!)
+          .select()
+          .maybeSingle();
+
+      if (response == null) {
+        throw Exception('Failed to update team');
+      }
+      return TeamData.fromJson(response as Map<String, dynamic>);
+    } catch (e) {
+      throw Exception('Error updating team: $e');
+    }
+  }
+
+  /// Deletes a team from the database
+  /// 
+  /// [id] The ID of the team to delete
+  /// Throws [Exception] if the deletion fails
+  Future<void> deleteTeam(String id) async {
+    try {
+      await _client.from('team_data').delete().eq('id', id);
+    } catch (e) {
+      throw Exception('Error deleting team: $e');
+    }
+  }
+
+  /// Retrieves the team ID associated with the current user
+  /// 
+  /// Returns the team ID if found, null otherwise
+  /// Throws [Exception] if user is not logged in
+  Future<String?> getCurrTeamID() async {
+    final user = _client.auth.currentUser;
+    if (user == null) {
+      throw Exception('No user is logged in.');
+    }
+
+    try {
+      final profileResponse = await _client
           .from('profiles')
           .select('team_id')
           .eq('id', user.id)
           .maybeSingle();
-      
-      print('Profile response: $profileResponse');
-      
+
       if (profileResponse == null) {
-        print('No profile found for user');
         return null;
       }
 
-      if (profileResponse['team_id'] == null){
-        print("No team assigned to this user");
-        return null;
-      }
-
-      print('Found team ID: ${profileResponse['team_id']}');
       return profileResponse['team_id'];
-    }
-    catch (e) {
-      print('Error fetching team id: $e');
-      return null;
+    } catch (e) {
+      throw Exception('Error fetching team ID: $e');
     }
   }
 }
 /// ---------------------------------------------------------------------------------------------
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
 
 // Team Services: END
