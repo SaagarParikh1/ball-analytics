@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 // The login dialog if you want to show it from anywhere
 // The custom navbar
-import '/Widgets/appnavbar.dart';
+import '/Widgets/navigation/appnavbar.dart';
 
 class AnalyticsPage extends StatelessWidget {
   const AnalyticsPage({super.key});

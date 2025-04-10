@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import '/Widgets/login_popup.dart';
-import '/Widgets/navbar.dart';
+import '/Widgets/dialogs/login_popup.dart';
+import '/Widgets/navigation/navbar.dart';
 
 class ContactPage extends StatelessWidget {
   const ContactPage({super.key});

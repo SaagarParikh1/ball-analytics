@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '/Widgets/login_popup.dart';
-import '/Widgets/navbar.dart';
+import '/Widgets/dialogs/login_popup.dart';
+import '/Widgets/navigation/navbar.dart';
 
 class AboutPage extends StatelessWidget {
   const AboutPage({super.key});

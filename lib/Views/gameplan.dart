@@ -2,12 +2,12 @@
 import 'package:flutter/material.dart';
 
 // Your custom navbar
-import '/Widgets/appnavbar.dart'; 
+import '/Widgets/navigation/appnavbar.dart'; 
 
 // The separate dialogs
-import '/Widgets/buildoredit.dart';
-import '/Widgets/buildpractice.dart';
-import '/Widgets/buildgameplan.dart';
+import '/Widgets/practice/buildoredit.dart';
+import '/Widgets/practice/buildpractice.dart';
+import '/Widgets/practice/buildgameplan.dart';
 
 class GamePlanPage extends StatefulWidget {
   const GamePlanPage({Key? key}) : super(key: key);
@@ -17,7 +17,7 @@ class GamePlanPage extends StatefulWidget {
 }
 
 class _GamePlanPageState extends State<GamePlanPage> {
-  // Store whether user has “finalized” a practice or game plan
+  // Store whether user has "finalized" a practice or game plan
   Map<String, dynamic>? _practiceData;
   Map<String, dynamic>? _gamePlanData;
 
@@ -108,8 +108,8 @@ class _GamePlanPageState extends State<GamePlanPage> {
 
   Widget _buildSplitView() {
     // We have _practiceData or _gamePlanData from the user
-    // Show left side as “Search Plays” area
-    // Show right side as a “Digital PDF Preview”
+    // Show left side as "Search Plays" area
+    // Show right side as a "Digital PDF Preview"
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: Row(
@@ -121,7 +121,7 @@ class _GamePlanPageState extends State<GamePlanPage> {
             child: _buildSearchPlaysArea(),
           ),
           const SizedBox(width: 10),
-          // Right side: “PDF preview”
+          // Right side: "PDF preview"
           Expanded(
             flex: 2,
             child: _buildPdfPreview(),
@@ -169,7 +169,7 @@ class _GamePlanPageState extends State<GamePlanPage> {
   }
 
   Widget _buildPdfPreview() {
-    // This container simulates your “PDF” or “Practice Sheet” or “GamePlan” preview
+    // This container simulates your "PDF" or "Practice Sheet" or "GamePlan" preview
     // In reality, you may use a PDF library to generate a real preview or build
     // a custom UI that you eventually export to PDF
     return Container(

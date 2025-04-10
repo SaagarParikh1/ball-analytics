@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '/Controllers/offensive_controller.dart';
 import '/Controllers/defensive_controller.dart'; // defensive controller import
-import '/Widgets/appnavbar.dart';
-import '/Widgets/add_a_play.dart';
-import '/Widgets/add_a_defensive_play.dart';
-import '/Widgets/add_a_component.dart';
-import '/Widgets/add_a_defensive_component.dart';
+import '/Widgets/navigation/appnavbar.dart';
+import '/Widgets/forms/add_a_play.dart';
+import '/Widgets/forms/add_a_defensive_play.dart';
+import '/Widgets/forms/add_a_component.dart';
+import '/Widgets/forms/add_a_defensive_component.dart';
 
 class PlaybookPage extends StatefulWidget {
   const PlaybookPage({Key? key}) : super(key: key);

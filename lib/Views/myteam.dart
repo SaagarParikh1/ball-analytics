@@ -11,9 +11,9 @@ import 'package:intl/intl.dart';
 // 1.2 IMPORT CONTROLLERS
 import '/Controllers/team_controller.dart';
 // 1.3 IMPORT WIDGETS
-import '/Widgets/appnavbar.dart';
-import '/Widgets/add_opponent_dialog.dart';
-import '/Widgets/add_schedule_dialog.dart';
+import '/Widgets/navigation/appnavbar.dart';
+import '/Widgets/dialogs/add_opponent_dialog.dart';
+import '/Widgets/dialogs/add_schedule_dialog.dart';
 // ---------------------------------------------------------------------------------------------
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 

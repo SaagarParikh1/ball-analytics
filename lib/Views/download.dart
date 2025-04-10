@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 // The login dialog if you want to show it from anywhere
-import '/Widgets/login_popup.dart';
+import '/Widgets/dialogs/login_popup.dart';
 // The custom navbar
-import '/Widgets/navbar.dart';
+import '/Widgets/navigation/navbar.dart';
 
 class DownloadPage extends StatelessWidget {
   const DownloadPage({super.key});

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '/Widgets/login_popup.dart';
-import '/Widgets/navbar.dart';
+import '/Widgets/dialogs/login_popup.dart';
+import '/Widgets/navigation/navbar.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -19,30 +19,32 @@ class HomePage extends StatelessWidget {
           ),
         ],
       ),
-      padding: const EdgeInsets.all(25),
+      padding: const EdgeInsets.all(20),
+      margin: const EdgeInsets.symmetric(vertical: 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(icon, size: 45, color: const Color(0xFF15415F)),
-              const SizedBox(width: 15),
-              Expanded(
-                child: Text(
-                  title,
-                  style: const TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF15415F),
-                  ),
+              Icon(icon, color: const Color(0xFF15415F), size: 28),
+              const SizedBox(width: 10),
+              Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF15415F),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 15),
           Text(
             description,
-            style: const TextStyle(fontSize: 18, color: Colors.black87),
+            style: const TextStyle(
+              fontSize: 16,
+              color: Colors.black87,
+            ),
           ),
         ],
       ),
@@ -56,66 +58,29 @@ class HomePage extends StatelessWidget {
         child: Column(
           children: [
             Navbar(onLoginPressed: () => showLoginDialog(context)),
-
-            /// **🔥 Hero Section**
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 80, horizontal: 30),
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [Color(0xFF15415F), Color(0xFF1A5C85)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    "Ball Analytics' Coaching Assistant",
+                    'Welcome to Ball Analytics',
                     style: TextStyle(
-                      fontSize: 40,
+                      fontSize: 32,
                       fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                      color: Color(0xFF15415F),
                     ),
-                    textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 20),
                   const Text(
-                    "The all-in-one platform for coaches to collaborate, analyze game film, and build playbooks effortlessly.",
-                    style: TextStyle(fontSize: 20, color: Colors.white70),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 35),
-                  ElevatedButton(
-                    onPressed: () {},
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.white,
-                      foregroundColor: const Color(0xFF15415F),
-                      padding: const EdgeInsets.symmetric(horizontal: 35, vertical: 18),
-                      textStyle: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(30),
-                      ),
-                      elevation: 5,
+                    'Your all-in-one coaching platform for football analytics, film study, and game planning.',
+                    style: TextStyle(
+                      fontSize: 18,
+                      color: Colors.black87,
                     ),
-                    child: const Text("Download Now"),
                   ),
-                ],
-              ),
-            ),
-
-            /// **📌 Features Section**
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 60),
-              child: Column(
-                children: [
-                  contentSection(
-                    'Coaching Made Simple',
-                    'Streamline your coaching workflow and focus on what truly matters — coaching your team on the field. Our all-in-one platform lets you collaborate with multiple coaches, build playbooks from scratch, analyze game film seamlessly, and generate practice scripts and game plans effortlessly.',
-                    Icons.sports,
-                  ),
-                  const SizedBox(height: 25),
+                  const SizedBox(height: 40),
                   contentSection(
                     'Less Clicking, More Coaching',
                     'No more wrestling with complicated data or spending hours on endless spreadsheets. Our intuitive tools let you mark up film quickly, apply insights directly from your custom playbook, and export your annotations to platforms like Hudl, Thundercloud XOS, and more.',
@@ -124,7 +89,7 @@ class HomePage extends StatelessWidget {
                   const SizedBox(height: 25),
                   contentSection(
                     'A Return to What Matters',
-                    'Tired of software that’s heavy on analytics and light on practical application? We’re cutting out the fluff to bring you what you actually need: a streamlined coaching assistant that aligns with the way you work.',
+                    'Tired of software that\'s heavy on analytics and light on practical application? We\'re cutting out the fluff to bring you what you actually need: a streamlined coaching assistant that aligns with the way you work.',
                     Icons.tune,
                   ),
                   const SizedBox(height: 25),
